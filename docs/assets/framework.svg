@@ -1,0 +1,565 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="1190" viewBox="0 0 1800 1190">
+  <defs>
+    <style>
+      text { font-family: 'Liberation Sans', Arial, Helvetica, sans-serif; fill: #111; }
+      .title { font-size: 28px; font-weight: 700; }
+      .lbl { font-size: 19px; font-weight: 700; }
+      .stage { font-size: 21px; font-weight: 700; }
+      .sub { font-size: 15px; font-weight: 700; }
+      .txt { font-size: 14.5px; }
+      .sm { font-size: 12.5px; }
+      .xs { font-size: 11px; }
+      .mono { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 12px; }
+      .monob { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 12.5px; font-weight: 700; }
+      .cap { font-size: 17px; font-weight: 700; }
+      .it { font-style: italic; }
+      .w { fill: #fff; }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+
+    <!-- reusable document sheet (w 70 h 90) -->
+    <g id="sheet">
+      <rect x="0" y="0" width="70" height="90" rx="6" fill="#fff" stroke="#555" stroke-width="2"/>
+      <rect x="9" y="22" width="52" height="4" rx="2" fill="#c9c9c9"/>
+      <rect x="9" y="32" width="44" height="4" rx="2" fill="#c9c9c9"/>
+      <rect x="9" y="42" width="52" height="4" rx="2" fill="#c9c9c9"/>
+      <rect x="9" y="52" width="36" height="4" rx="2" fill="#c9c9c9"/>
+      <rect x="9" y="62" width="48" height="4" rx="2" fill="#c9c9c9"/>
+      <rect x="9" y="72" width="30" height="4" rx="2" fill="#c9c9c9"/>
+    </g>
+    <!-- database cylinder (w 44 h 46) -->
+    <g id="db">
+      <path d="M0,8 v30 a22,8 0 0 0 44,0 v-30" fill="#eaf0fb" stroke="#2f6fd6" stroke-width="2"/>
+      <ellipse cx="22" cy="8" rx="22" ry="8" fill="#cfdcf6" stroke="#2f6fd6" stroke-width="2"/>
+      <path d="M0,22 a22,8 0 0 0 44,0" fill="none" stroke="#2f6fd6" stroke-width="1.6"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1190" fill="#fff"/>
+
+  <!-- ════════════════════════════ DIAGNOSED PROBLEM ════════════════════════════ -->
+  <text x="900" y="42" text-anchor="middle" class="title">Diagnosed Problem: Claim Inflation in Autonomous Research Agents</text>
+  <rect x="18" y="62" width="1764" height="352" rx="24" fill="none" stroke="#8c8c8c" stroke-width="2.6" stroke-dasharray="11 8"/>
+
+  <!-- component labels -->
+  <text x="140" y="100" text-anchor="middle" class="lbl">Literature Corpus</text>
+  <text x="437" y="100" text-anchor="middle" class="lbl">LLM Ideator</text>
+  <text x="737" y="100" text-anchor="middle" class="lbl">Experiment Agent</text>
+  <text x="1035" y="100" text-anchor="middle" class="lbl">Result Files</text>
+  <text x="1330" y="100" text-anchor="middle" class="lbl">LLM Paper Writer</text>
+  <text x="1632" y="100" text-anchor="middle" class="lbl">"Accepted" Paper</text>
+
+  <!-- 1. literature corpus: fanned sheets with coloured headers -->
+  <g transform="translate(78,118)">
+    <g transform="rotate(-8 35 45)"><use href="#sheet"/><rect x="0" y="0" width="70" height="14" rx="6" fill="#1f9e95"/></g>
+    <g transform="translate(26,4)"><use href="#sheet"/><rect x="0" y="0" width="70" height="14" rx="6" fill="#f08c2e"/></g>
+    <g transform="translate(52,10) rotate(7 35 45)"><use href="#sheet"/><rect x="0" y="0" width="70" height="14" rx="6" fill="#2f6fd6"/></g>
+  </g>
+
+  <!-- 2. LLM ideator: lightbulb + idea cards -->
+  <rect x="334" y="116" width="206" height="118" rx="16" fill="#fff" stroke="#111" stroke-width="2.8"/>
+  <g transform="translate(352,128)">
+    <circle cx="34" cy="34" r="26" fill="#fff6d6" stroke="#e0a800" stroke-width="2.6"/>
+    <path d="M24,40 q10,-22 20,0" fill="none" stroke="#e0a800" stroke-width="2.4"/>
+    <rect x="23" y="60" width="22" height="9" rx="2" fill="#bdbdbd" stroke="#666" stroke-width="1.6"/>
+    <rect x="25" y="70" width="18" height="7" rx="2" fill="#bdbdbd" stroke="#666" stroke-width="1.6"/>
+    <path d="M34,0 v-4 M62,10 l4,-4 M6,10 l-4,-4 M70,34 h5 M-2,34 h-5" stroke="#e0a800" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g stroke="#555" stroke-width="1.6" fill="none">
+    <path d="M430,175 C448,175 448,142 468,142"/>
+    <path d="M430,175 L468,175"/>
+    <path d="M430,175 C448,175 448,208 468,208"/>
+  </g>
+  <g>
+    <rect x="468" y="130" width="58" height="24" rx="5" fill="#fff" stroke="#555" stroke-width="1.8"/><rect x="468" y="130" width="10" height="24" rx="3" fill="#1f9e95"/>
+    <rect x="468" y="163" width="58" height="24" rx="5" fill="#fff" stroke="#555" stroke-width="1.8"/><rect x="468" y="163" width="10" height="24" rx="3" fill="#f08c2e"/>
+    <rect x="468" y="196" width="58" height="24" rx="5" fill="#fff" stroke="#555" stroke-width="1.8"/><rect x="468" y="196" width="10" height="24" rx="3" fill="#7b5cc4"/>
+    <rect x="483" y="139" width="34" height="5" rx="2" fill="#cfcfcf"/><rect x="483" y="172" width="34" height="5" rx="2" fill="#cfcfcf"/><rect x="483" y="205" width="34" height="5" rx="2" fill="#cfcfcf"/>
+  </g>
+
+  <!-- 3. experiment agent: terminal + gear -->
+  <rect x="640" y="116" width="194" height="118" rx="16" fill="#fff" stroke="#111" stroke-width="2.8"/>
+  <g transform="translate(660,130)">
+    <rect x="0" y="0" width="128" height="88" rx="8" fill="#22303c" stroke="#111" stroke-width="2"/>
+    <rect x="0" y="0" width="128" height="18" rx="8" fill="#3d4f5e"/>
+    <circle cx="12" cy="9" r="3.5" fill="#e0483e"/><circle cx="24" cy="9" r="3.5" fill="#f4c430"/><circle cx="36" cy="9" r="3.5" fill="#2e9e4f"/>
+    <text x="10" y="38" class="mono" style="fill:#7ee0a1">$ train --seed 3</text>
+    <rect x="10" y="48" width="70" height="5" rx="2" fill="#6b8596"/>
+    <rect x="10" y="60" width="92" height="5" rx="2" fill="#6b8596"/>
+    <rect x="10" y="72" width="52" height="5" rx="2" fill="#6b8596"/>
+  </g>
+  <g transform="translate(800,196)">
+    <circle cx="0" cy="0" r="17" fill="#f08c2e" stroke="#a85a14" stroke-width="2"/>
+    <g stroke="#a85a14" stroke-width="6" stroke-linecap="round">
+      <path d="M0,-22 v4 M0,18 v4 M-22,0 h4 M18,0 h4 M-15.5,-15.5 l3,3 M12.5,12.5 l3,3 M15.5,-15.5 l-3,3 M-12.5,12.5 l-3,3"/>
+    </g>
+    <circle cx="0" cy="0" r="6" fill="#fff"/>
+  </g>
+
+  <!-- 4. result files: stacked JSON sheets with bars -->
+  <g transform="translate(980,116)">
+    <g transform="translate(0,0)"><use href="#sheet"/></g>
+    <g transform="translate(16,10)"><use href="#sheet"/></g>
+    <g transform="translate(32,20)">
+      <rect x="0" y="0" width="70" height="90" rx="6" fill="#fff" stroke="#555" stroke-width="2"/>
+      <text x="8" y="20" class="monob" style="fill:#2f6fd6">{ }</text>
+      <text x="34" y="20" class="mono" style="fill:#777">.json</text>
+      <rect x="12" y="58" width="10" height="22" fill="#1f9e95"/>
+      <rect x="27" y="44" width="10" height="36" fill="#2f6fd6"/>
+      <rect x="42" y="50" width="10" height="30" fill="#f08c2e"/>
+      <path d="M8,80 h56" stroke="#555" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <!-- 5. paper writer: pen nib over document -->
+  <rect x="1234" y="116" width="194" height="118" rx="16" fill="#fff" stroke="#111" stroke-width="2.8"/>
+  <g transform="translate(1262,128)">
+    <rect x="0" y="0" width="84" height="94" rx="6" fill="#fff" stroke="#555" stroke-width="2"/>
+    <rect x="10" y="12" width="64" height="7" rx="2" fill="#2f6fd6"/>
+    <rect x="10" y="28" width="60" height="4" rx="2" fill="#c9c9c9"/>
+    <rect x="10" y="38" width="64" height="4" rx="2" fill="#c9c9c9"/>
+    <rect x="10" y="48" width="50" height="4" rx="2" fill="#c9c9c9"/>
+    <rect x="10" y="58" width="62" height="4" rx="2" fill="#c9c9c9"/>
+    <rect x="10" y="68" width="40" height="4" rx="2" fill="#c9c9c9"/>
+  </g>
+  <g transform="translate(1378,148) rotate(35)">
+    <path d="M0,0 L14,0 L14,44 L7,62 L0,44 Z" fill="#2f6fd6" stroke="#173f80" stroke-width="2"/>
+    <rect x="-2" y="-14" width="18" height="16" rx="3" fill="#173f80"/>
+    <path d="M7,46 v14" stroke="#fff" stroke-width="1.6"/>
+    <circle cx="7" cy="44" r="2.4" fill="#fff"/>
+  </g>
+
+  <!-- 6. accepted paper with SOTA burst -->
+  <g transform="translate(1582,116)">
+    <rect x="0" y="0" width="84" height="110" rx="6" fill="#fff" stroke="#555" stroke-width="2"/>
+    <rect x="10" y="12" width="64" height="7" rx="2" fill="#555"/>
+    <rect x="10" y="28" width="58" height="4" rx="2" fill="#c9c9c9"/>
+    <rect x="10" y="38" width="64" height="4" rx="2" fill="#c9c9c9"/>
+    <polyline points="12,92 28,82 42,86 60,60" fill="none" stroke="#2e9e4f" stroke-width="3"/>
+    <path d="M60,60 l-9,2 M60,60 l-1,9" stroke="#2e9e4f" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(78,26)">
+      <path d="M0,-30 L8,-12 L27,-18 L17,-1 L30,12 L11,14 L8,32 L-3,17 L-20,25 L-14,7 L-30,-4 L-11,-10 Z" fill="#e0483e" stroke="#9e2a22" stroke-width="2"/>
+      <text x="0" y="5" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#fff">SOTA</text>
+    </g>
+  </g>
+
+  <!-- pipeline arrows -->
+  <g stroke="#111" stroke-width="3.2" fill="none" marker-end="url(#ah)">
+    <path d="M222,176 H326"/>
+    <path d="M542,176 H632"/>
+    <path d="M836,176 H972"/>
+    <path d="M1088,176 H1226"/>
+    <path d="M1430,176 H1572"/>
+  </g>
+
+  <!-- failure-mode callouts -->
+  <g stroke="#111" stroke-width="2.2" fill="none" stroke-dasharray="7 6" marker-end="url(#ahs)">
+    <path d="M340,292 L420,240"/>
+    <path d="M900,292 L1010,248"/>
+    <path d="M1420,292 L1340,240"/>
+  </g>
+  <g fill="#fff" stroke="#222" stroke-width="2.2" stroke-dasharray="8 6">
+    <rect x="80" y="292" width="500" height="98" rx="16"/>
+    <rect x="642" y="292" width="520" height="98" rx="16"/>
+    <rect x="1226" y="292" width="516" height="98" rx="16"/>
+  </g>
+  <!-- A: derivative conjecture icon (near-identical overlapping sets) -->
+  <g transform="translate(128,341)">
+    <circle cx="-9" cy="0" r="25" fill="#2f6fd6" fill-opacity="0.35" stroke="#2f6fd6" stroke-width="2.2"/>
+    <circle cx="9" cy="0" r="25" fill="#1f9e95" fill-opacity="0.35" stroke="#1f9e95" stroke-width="2.2"/>
+    <text x="0" y="6" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#173f80">≈</text>
+  </g>
+  <text x="172" y="328" class="lbl">Derivative Conjecture</text>
+  <text x="172" y="352" class="txt">Ideas recombine retrieved abstracts; novelty is</text>
+  <text x="172" y="372" class="txt">self-judged by the same model that proposed them</text>
+  <!-- B: moved goalpost (target re-centred after the shot) -->
+  <g transform="translate(692,341)">
+    <g opacity="0.45" stroke-dasharray="3 3">
+      <circle cx="-8" cy="-6" r="22" fill="none" stroke="#999" stroke-width="2"/>
+      <circle cx="-8" cy="-6" r="10" fill="none" stroke="#999" stroke-width="2"/>
+    </g>
+    <circle cx="8" cy="6" r="22" fill="#fff" stroke="#e0483e" stroke-width="2.6"/>
+    <circle cx="8" cy="6" r="13" fill="#fff" stroke="#e0483e" stroke-width="2.6"/>
+    <circle cx="8" cy="6" r="5" fill="#e0483e"/>
+    <path d="M-26,-24 Q-14,-30 0,-14" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#ahg)"/>
+  </g>
+  <text x="736" y="328" class="lbl">Post-hoc Hypothesis Drift</text>
+  <text x="736" y="352" class="txt">Metrics, baselines and even the hypothesis are</text>
+  <text x="736" y="372" class="txt">chosen after results are seen (HARKing, p-hacking)</text>
+  <!-- C: tilted balance -->
+  <g transform="translate(1276,345)">
+    <path d="M0,-30 v52 M-14,24 h28" stroke="#555" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-28,-14 L28,-30" stroke="#555" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-28,-14 l-9,18 h18 z" fill="#eaf0fb" stroke="#2f6fd6" stroke-width="2"/>
+    <path d="M28,-30 l-9,18 h18 z" fill="#fde6e4" stroke="#e0483e" stroke-width="2"/>
+    <text x="-28" y="1" text-anchor="middle" class="xs" style="font-weight:700;fill:#2f6fd6">n=3</text>
+    <text x="28" y="-15" text-anchor="middle" class="xs" style="font-weight:700;fill:#e0483e">!!</text>
+  </g>
+  <text x="1320" y="328" class="lbl">Evidence–Claim Gap</text>
+  <text x="1320" y="352" class="txt">Verbs like "outperforms" or "SOTA" exceed what</text>
+  <text x="1320" y="372" class="txt">seeds, p-values and confidence intervals support</text>
+
+  <!-- ════════════════════════════ PROPOSED FRAMEWORK ════════════════════════════ -->
+  <text x="900" y="458" text-anchor="middle" class="title">Proposed Framework: ExAnte</text>
+  <rect x="18" y="478" width="1764" height="700" rx="24" fill="none" stroke="#8c8c8c" stroke-width="2.6" stroke-dasharray="11 8"/>
+
+  <!-- stage panels -->
+  <g fill="#fff" stroke="#6e6e6e" stroke-width="2.6">
+    <rect x="38" y="498" width="572" height="612" rx="18"/>
+    <rect x="642" y="498" width="526" height="612" rx="18"/>
+    <rect x="1200" y="498" width="562" height="612" rx="18"/>
+  </g>
+  <text x="324" y="528" text-anchor="middle" class="stage">Stage 1</text>
+  <text x="324" y="553" text-anchor="middle" class="stage">Anomaly-Grounded Conjecture</text>
+  <text x="905" y="528" text-anchor="middle" class="stage">Stage 2</text>
+  <text x="905" y="553" text-anchor="middle" class="stage">Ex-Ante Lock</text>
+  <text x="1481" y="528" text-anchor="middle" class="stage">Stage 3</text>
+  <text x="1481" y="553" text-anchor="middle" class="stage">Evidence Ledger &amp; Claim Calibration</text>
+
+  <!-- ───────────── Stage 1 ───────────── -->
+  <rect x="54" y="570" width="150" height="300" rx="14" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="129" y="592" text-anchor="middle" class="sub">Entry Modes</text>
+  <!-- discover: compass -->
+  <g transform="translate(129,630)">
+    <circle r="20" fill="#eaf6f5" stroke="#1f9e95" stroke-width="2.4"/>
+    <path d="M0,-14 L5,0 L0,14 L-5,0 Z" fill="#1f9e95"/>
+    <path d="M0,-14 L5,0 L-5,0 Z" fill="#e0483e"/>
+  </g>
+  <text x="129" y="668" text-anchor="middle" class="sub">discover</text>
+  <text x="129" y="684" text-anchor="middle" class="sm">a research domain</text>
+  <!-- extend: puzzle piece -->
+  <g transform="translate(110,700)">
+    <path d="M4,8 h10 a6,6 0 1 1 12,0 h10 v10 a6,6 0 1 1 0,12 v10 h-32 z" fill="#fff3e6" stroke="#f08c2e" stroke-width="2.4"/>
+  </g>
+  <text x="129" y="764" text-anchor="middle" class="sub">extend</text>
+  <text x="129" y="780" text-anchor="middle" class="sm">your own project</text>
+  <!-- transfer: two nodes and bridge -->
+  <g transform="translate(129,806)">
+    <circle cx="-26" cy="0" r="9" fill="#eaf0fb" stroke="#2f6fd6" stroke-width="2.2"/>
+    <circle cx="26" cy="0" r="9" fill="#f1ecfa" stroke="#7b5cc4" stroke-width="2.2"/>
+    <path d="M-16,-2 Q0,-18 16,-2" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ahg)"/>
+  </g>
+  <text x="129" y="836" text-anchor="middle" class="sub">transfer</text>
+  <text x="129" y="852" text-anchor="middle" class="sm">source → target</text>
+  <path d="M204,620 H232" stroke="#111" stroke-width="2.4" marker-end="url(#ah)"/>
+
+  <!-- retrieval -->
+  <text x="236" y="588" class="sub">Literature Retrieval</text>
+  <use href="#db" x="238" y="598"/>
+  <use href="#db" x="292" y="598"/>
+  <use href="#db" x="346" y="598"/>
+  <text x="260" y="660" text-anchor="middle" class="xs">OpenAlex</text>
+  <text x="314" y="660" text-anchor="middle" class="xs">arXiv</text>
+  <text x="368" y="660" text-anchor="middle" class="xs">S2</text>
+  <path d="M396,622 H424" stroke="#111" stroke-width="2.4" marker-end="url(#ah)"/>
+  <g transform="translate(430,598) scale(0.5)"><use href="#sheet"/><rect x="0" y="0" width="70" height="14" rx="6" fill="#1f9e95"/></g>
+  <g transform="translate(444,604) scale(0.5)"><use href="#sheet"/><rect x="0" y="0" width="70" height="14" rx="6" fill="#f08c2e"/></g>
+  <text x="490" y="616" class="sub">Corpus 𝒞</text>
+  <text x="490" y="634" class="sm">deduplicated</text>
+  <text x="490" y="650" class="sm">abstracts</text>
+
+  <!-- verified claim tuples -->
+  <rect x="232" y="672" width="360" height="64" rx="10" fill="#fff" stroke="#555" stroke-width="1.8"/>
+  <text x="246" y="694" class="sub">Verified Claim Tuples</text>
+  <text x="246" y="714" class="mono">(method, setting, metric, direction)</text>
+  <text x="246" y="729" class="sm">kept only if evidence span ⊂ abstract</text>
+  <g transform="translate(560,704)">
+    <circle r="15" fill="#2e9e4f"/>
+    <path d="M-7,0 l5,5 l9,-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M460,656 V668" stroke="#111" stroke-width="2.2" marker-end="url(#ah)"/>
+
+  <!-- anomaly graph -->
+  <text x="236" y="762" class="sub">Anomaly Graph</text>
+  <g>
+    <!-- papers -->
+    <rect x="240" y="776" width="20" height="24" rx="3" fill="#f2f2f2" stroke="#555" stroke-width="1.6"/>
+    <rect x="240" y="808" width="20" height="24" rx="3" fill="#f2f2f2" stroke="#555" stroke-width="1.6"/>
+    <rect x="240" y="840" width="20" height="24" rx="3" fill="#f2f2f2" stroke="#555" stroke-width="1.6"/>
+    <!-- claims -->
+    <g stroke="#777" stroke-width="1.5"><path d="M260,788 L296,790"/><path d="M260,820 L296,820"/><path d="M260,852 L296,850"/></g>
+    <circle cx="306" cy="790" r="10" fill="#e3f4e8" stroke="#2e9e4f" stroke-width="2"/><text x="306" y="795" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e9e4f">+</text>
+    <circle cx="306" cy="820" r="10" fill="#e3f4e8" stroke="#2e9e4f" stroke-width="2"/><text x="306" y="825" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e9e4f">+</text>
+    <circle cx="306" cy="850" r="10" fill="#fde6e4" stroke="#e0483e" stroke-width="2"/><text x="306" y="855" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#e0483e">−</text>
+    <g stroke="#777" stroke-width="1.5"><path d="M316,790 L352,816"/><path d="M316,820 L350,820"/><path d="M316,850 L352,826"/></g>
+    <path d="M362,804 l14,0 l8,16 l-8,16 l-14,0 l-8,-16 z" fill="#fff3e6" stroke="#f08c2e" stroke-width="2.4"/>
+    <text x="369" y="825" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#a85a14">a₁</text>
+  </g>
+  <text x="398" y="786" class="sm">conflict: improves vs. degrades /</text>
+  <text x="398" y="802" class="sm">no-effect, from ≥ 2 papers</text>
+  <text x="398" y="826" class="mono">sev = 2·min(P,C)/(P+C)</text>
+  <text x="398" y="842" class="mono">      · log₂(1 + #papers)</text>
+  <text x="398" y="862" class="sm">hypotheses must cite aᵢ</text>
+  <path d="M460,740 V750" stroke="#111" stroke-width="2.2"/>
+
+  <!-- kill-first filter -->
+  <rect x="54" y="884" width="540" height="164" rx="14" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="324" y="906" text-anchor="middle" class="sub">Kill-First Filter (proposer ≠ adversary ≠ judge family)</text>
+  <!-- grounded hypotheses -->
+  <g transform="translate(78,922)">
+    <rect x="8" y="0" width="56" height="40" rx="6" fill="#fff" stroke="#777" stroke-width="1.6"/>
+    <rect x="4" y="5" width="56" height="40" rx="6" fill="#fff" stroke="#777" stroke-width="1.6"/>
+    <rect x="0" y="10" width="56" height="40" rx="6" fill="#fff" stroke="#555" stroke-width="2"/>
+    <rect x="0" y="10" width="9" height="40" rx="3" fill="#7b5cc4"/>
+    <text x="32" y="35" text-anchor="middle" style="font-size:13px;font-weight:700">h₁…hₖ</text>
+  </g>
+  <text x="112" y="994" text-anchor="middle" class="sm" style="font-weight:700">Grounded</text>
+  <text x="112" y="1009" text-anchor="middle" class="sm" style="font-weight:700">hypotheses</text>
+  <text x="112" y="1026" text-anchor="middle" class="xs">cite anomaly IDs</text>
+  <!-- novelty -->
+  <g transform="translate(214,945)">
+    <circle cx="0" cy="0" r="17" fill="#eaf0fb" stroke="#2f6fd6" stroke-width="3"/>
+    <path d="M12,12 l14,14" stroke="#2f6fd6" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="222" y="994" text-anchor="middle" class="sm" style="font-weight:700">Novelty</text>
+  <text x="222" y="1009" text-anchor="middle" class="xs">TF-IDF sim &lt; τ</text>
+  <text x="222" y="1024" text-anchor="middle" class="xs">BM25 prior work</text>
+  <!-- adversary kill test -->
+  <g transform="translate(340,942)">
+    <path d="M0,-24 L20,-16 V2 Q20,18 0,28 Q-20,18 -20,2 V-16 Z" fill="#fde6e4" stroke="#c0392b" stroke-width="2.4"/>
+    <path d="M-8,-6 l16,16 M8,-6 l-16,16" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+  <text x="340" y="994" text-anchor="middle" class="sm" style="font-weight:700">Adversary</text>
+  <text x="340" y="1009" text-anchor="middle" class="sm" style="font-weight:700">kill test</text>
+  <text x="340" y="1024" text-anchor="middle" class="xs">cited IDs ∈ 𝒞, else void</text>
+  <!-- tournament -->
+  <g transform="translate(436,922)" fill="none" stroke="#555" stroke-width="2.2">
+    <path d="M0,6 h18 v16 h-18 M0,38 h18 v-16 M18,22 h18"/>
+    <path d="M0,48 h18 v-10" opacity="0"/>
+    <path d="M36,22 v-10 h18 M36,22 v22 h18" opacity="0"/>
+    <circle cx="4" cy="6" r="4" fill="#7b5cc4" stroke="none"/>
+    <circle cx="4" cy="38" r="4" fill="#1f9e95" stroke="none"/>
+    <circle cx="40" cy="22" r="5" fill="#f4c430" stroke="#a88300"/>
+  </g>
+  <text x="460" y="994" text-anchor="middle" class="sm" style="font-weight:700">Bradley–Terry</text>
+  <text x="460" y="1009" text-anchor="middle" class="xs">judged in both orders;</text>
+  <text x="460" y="1024" text-anchor="middle" class="xs">disagreement = tie</text>
+  <g stroke="#111" stroke-width="2.2" marker-end="url(#ah)">
+    <path d="M148,946 H188"/>
+    <path d="M254,946 H306"/>
+    <path d="M372,946 H424"/>
+    <path d="M500,944 H530"/>
+  </g>
+  <rect x="532" y="928" width="50" height="32" rx="8" fill="#fff6d6" stroke="#a88300" stroke-width="2"/>
+  <text x="557" y="950" text-anchor="middle" style="font-size:15px;font-weight:700">h*</text>
+  <text x="557" y="980" text-anchor="middle" class="xs">winner</text>
+  <path d="M324,870 V880" stroke="#111" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="324" y="1092" text-anchor="middle" class="cap">Idea Phase (ungrounded or prior ideas die here)</text>
+
+  <!-- ───────────── Stage 2 ───────────── -->
+  <rect x="658" y="570" width="252" height="196" rx="14" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="784" y="592" text-anchor="middle" class="sub">Pre-registration Compiler</text>
+  <g transform="translate(672,606)">
+    <rect x="0" y="0" width="58" height="74" rx="6" fill="#fff" stroke="#555" stroke-width="2"/>
+    <rect x="0" y="0" width="58" height="12" rx="6" fill="#7b5cc4"/>
+    <text x="8" y="30" class="monob" style="fill:#2e9e4f">P1 ≻</text>
+    <text x="8" y="46" class="monob" style="fill:#2e9e4f">P2 ≻</text>
+    <text x="8" y="64" class="monob" style="fill:#c0392b">K1 ✗</text>
+  </g>
+  <text x="742" y="620" class="sm" style="font-weight:700">Predictions Pₖ</text>
+  <text x="742" y="636" class="mono">metric, treat ≻ comp,</text>
+  <text x="742" y="651" class="mono">δₖ (min effect), σₖ</text>
+  <text x="742" y="672" class="sm" style="font-weight:700">Kill criteria Kⱼ</text>
+  <text x="742" y="688" class="xs">"Pₖ refuted" or mean(arm) op v</text>
+  <text x="672" y="712" class="xs">✓ ≥ 2 baselines  ✓ ≥ 1 kill criterion</text>
+  <text x="672" y="728" class="xs">✓ argv-only commands (no shells)</text>
+  <text x="672" y="744" class="xs">LLM draft or human file → validated</text>
+
+  <!-- power analysis -->
+  <text x="1036" y="592" text-anchor="middle" class="sub">A-priori Power</text>
+  <rect x="926" y="604" width="222" height="58" rx="12" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="1037" y="628" text-anchor="middle" style="font-size:15px;font-style:italic">n = ⌈2 ((z₁₋α/ₘ + z₁₋β) / d)²⌉</text>
+  <text x="1037" y="650" text-anchor="middle" style="font-size:14px;font-style:italic">d = δ / σ,  m = #confirmatory</text>
+  <text x="1037" y="680" text-anchor="middle" class="xs">seeds/arm = max(nₖ, min_seeds);</text>
+  <text x="1037" y="694" text-anchor="middle" class="xs">infeasible if nₖ &gt; max_seeds</text>
+  <path d="M910,632 H922" stroke="#111" stroke-width="2.2" marker-end="url(#ah)"/>
+
+  <!-- sha-256 lock -->
+  <g transform="translate(944,730)">
+    <path d="M6,0 v-12 a14,14 0 0 1 28,0 v12" fill="none" stroke="#555" stroke-width="5"/>
+    <rect x="0" y="0" width="40" height="34" rx="6" fill="#1f9e95" stroke="#11665f" stroke-width="2"/>
+    <circle cx="20" cy="14" r="5" fill="#fff"/><rect x="18" y="16" width="4" height="10" fill="#fff"/>
+  </g>
+  <text x="996" y="733" class="sub">SHA-256 Lock</text>
+  <text x="996" y="749" class="mono">canonical JSON</text>
+  <text x="996" y="763" class="mono">prereg.vN + LOCK</text>
+  <path d="M910,748 H936" stroke="#111" stroke-width="2.2" marker-end="url(#ah)"/>
+
+  <!-- journal -->
+  <rect x="658" y="784" width="490" height="128" rx="14" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="903" y="806" text-anchor="middle" class="sub">Hash-Chained Journal (append-only)</text>
+  <g>
+    <rect x="674" y="820" width="100" height="40" rx="8" fill="#eaf6f5" stroke="#1f9e95" stroke-width="2"/>
+    <text x="724" y="837" text-anchor="middle" class="xs" style="font-weight:700">prereg.locked</text>
+    <text x="724" y="852" text-anchor="middle" class="mono" style="font-size:10px">e₃ 3e32…</text>
+    <rect x="794" y="820" width="100" height="40" rx="8" fill="#f1ecfa" stroke="#7b5cc4" stroke-width="2"/>
+    <text x="844" y="837" text-anchor="middle" class="xs" style="font-weight:700">prereg.amended</text>
+    <text x="844" y="852" text-anchor="middle" class="mono" style="font-size:10px">e₄ 9a0c…</text>
+    <rect x="914" y="820" width="100" height="40" rx="8" fill="#fff3e6" stroke="#f08c2e" stroke-width="2"/>
+    <text x="964" y="837" text-anchor="middle" class="xs" style="font-weight:700">run.completed</text>
+    <text x="964" y="852" text-anchor="middle" class="mono" style="font-size:10px">e₅ 71bd…</text>
+    <rect x="1034" y="820" width="100" height="40" rx="8" fill="#eaf0fb" stroke="#2f6fd6" stroke-width="2"/>
+    <text x="1084" y="837" text-anchor="middle" class="xs" style="font-weight:700">ledger.built</text>
+    <text x="1084" y="852" text-anchor="middle" class="mono" style="font-size:10px">e₆ c4e8…</text>
+    <g fill="none" stroke="#555" stroke-width="2.4">
+      <rect x="774" y="835" width="20" height="10" rx="5"/>
+      <rect x="894" y="835" width="20" height="10" rx="5"/>
+      <rect x="1014" y="835" width="20" height="10" rx="5"/>
+    </g>
+  </g>
+  <text x="903" y="882" text-anchor="middle" style="font-size:14.5px;font-style:italic">eₜ = SHA-256( eₜ₋₁ ‖ seqₜ, eventₜ, payloadₜ )</text>
+  <text x="903" y="901" text-anchor="middle" class="xs">editing, reordering or deleting any entry breaks the chain; head digest is anchored externally</text>
+  <path d="M964,766 V780" stroke="#111" stroke-width="2.2"/>
+
+  <!-- amendments -->
+  <g transform="translate(676,946)" fill="none" stroke="#7b5cc4" stroke-width="2.6">
+    <circle cx="0" cy="0" r="6" fill="#f1ecfa"/>
+    <circle cx="0" cy="40" r="6" fill="#f1ecfa"/>
+    <circle cx="26" cy="20" r="6" fill="#7b5cc4"/>
+    <path d="M0,6 V34 M0,10 Q0,20 20,20"/>
+  </g>
+  <text x="712" y="944" class="sub">Amend → v(n+1)</text>
+  <text x="712" y="963" class="sm">every diff is a Deviation</text>
+  <text x="712" y="980" class="sm">after results: changed</text>
+  <text x="712" y="996" class="sm">predictions → exploratory;</text>
+  <text x="712" y="1012" class="sm">no removals; loosened α /</text>
+  <text x="712" y="1028" class="sm">arms → all exploratory</text>
+
+  <!-- result channels -->
+  <text x="912" y="944" class="sub">Result Channels</text>
+  <g transform="translate(914,958)">
+    <rect x="0" y="0" width="30" height="24" rx="4" fill="#22303c"/>
+    <text x="5" y="16" class="mono" style="fill:#7ee0a1;font-size:11px">&gt;_</text>
+  </g>
+  <text x="952" y="968" class="sm" style="font-weight:700">Attested runner</text>
+  <text x="952" y="984" class="xs">frozen argv, scrubbed env, journaled sha,</text>
+  <text x="952" y="998" class="xs">re-runs refused (p-hacking guard)</text>
+  <g transform="translate(914,1012)">
+    <path d="M4,0 h16 l8,8 v18 h-24 z" fill="#fff6d6" stroke="#a88300" stroke-width="2"/>
+    <path d="M16,22 v-12 M11,15 l5,-5 l5,5" stroke="#a88300" stroke-width="2" fill="none"/>
+  </g>
+  <text x="952" y="1022" class="sm" style="font-weight:700">External result file</text>
+  <text x="952" y="1038" class="xs">bound to the locked digest; unattested,</text>
+  <text x="952" y="1052" class="xs">so claims are capped at L3</text>
+  <text x="905" y="1092" text-anchor="middle" class="cap">Commitment Phase (before any result exists)</text>
+
+  <!-- ───────────── Stage 3 ───────────── -->
+  <!-- ingest -->
+  <g transform="translate(1222,584)">
+    <path d="M0,0 h44 l-16,20 v20 l-12,8 v-28 z" fill="#eaf0fb" stroke="#2f6fd6" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+  <text x="1280" y="594" class="sub">Untrusted Ingest (result contract 2.0)</text>
+  <text x="1280" y="612" class="sm">only journaled, unmodified files bound to a locked digest;</text>
+  <text x="1280" y="628" class="mono">raw per-seed {arm, metric, seed, value}</text>
+  <text x="1280" y="645" class="sm">producer p-values, verdicts, "attested" flags: ignored</text>
+
+  <!-- stats -->
+  <rect x="1216" y="660" width="262" height="134" rx="14" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1347" y="682" text-anchor="middle" class="sub">Recomputed Statistics</text>
+  <g transform="translate(1232,694)">
+    <path d="M0,58 C14,58 18,10 32,10 C46,10 50,58 64,58" fill="#eaf0fb" stroke="#2f6fd6" stroke-width="2"/>
+    <path d="M26,58 C40,58 44,4 58,4 C72,4 76,58 90,58" fill="#e3f4e8" fill-opacity="0.8" stroke="#2e9e4f" stroke-width="2"/>
+    <path d="M0,58 H92" stroke="#555" stroke-width="1.6"/>
+    <path d="M18,72 H70" stroke="#111" stroke-width="2.4"/>
+    <path d="M18,66 v12 M70,66 v12" stroke="#111" stroke-width="2.4"/>
+    <circle cx="44" cy="72" r="3.5" fill="#111"/>
+  </g>
+  <text x="1338" y="712" class="sm">one-sided Welch t</text>
+  <text x="1338" y="730" class="sm">bootstrap CI (1 − α),</text>
+  <text x="1338" y="746" class="sm">seeded from digest</text>
+  <text x="1338" y="764" class="sm">Hedges g</text>
+  <text x="1338" y="782" class="sm">Holm over confirmatory</text>
+
+  <!-- verdict rules -->
+  <text x="1492" y="682" class="sub">Verdict per Prediction</text>
+  <g>
+    <rect x="1492" y="692" width="118" height="22" rx="11" fill="#2e9e4f"/>
+    <text x="1551" y="707" text-anchor="middle" class="xs" style="font-weight:700;fill:#fff">CORROBORATED</text>
+    <text x="1618" y="707" class="mono" style="font-size:11px">p_Holm&lt;α ∧ CI_lo&gt;0</text>
+    <rect x="1492" y="720" width="118" height="22" rx="11" fill="#e0483e"/>
+    <text x="1551" y="735" text-anchor="middle" class="xs" style="font-weight:700;fill:#fff">REFUTED</text>
+    <text x="1618" y="735" class="mono" style="font-size:11px">CI_hi &lt; δ</text>
+    <rect x="1492" y="748" width="118" height="22" rx="11" fill="#f0a020"/>
+    <text x="1551" y="763" text-anchor="middle" class="xs" style="font-weight:700;fill:#fff">INCONCLUSIVE</text>
+    <text x="1618" y="763" class="mono" style="font-size:11px">otherwise</text>
+    <rect x="1492" y="776" width="118" height="22" rx="11" fill="#9a9a9a"/>
+    <text x="1551" y="791" text-anchor="middle" class="xs" style="font-weight:700;fill:#fff">MISSING</text>
+    <text x="1618" y="791" class="mono" style="font-size:11px">n &lt; 2 per arm</text>
+  </g>
+  <path d="M1478,728 H1488" stroke="#111" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path d="M1347,650 V656" stroke="#111" stroke-width="2.2" marker-end="url(#ah)"/>
+
+  <!-- ledger levels -->
+  <text x="1216" y="826" class="sub">Evidence Ledger: claim level = min over caps</text>
+  <g>
+    <rect x="1216" y="836" width="190" height="20" rx="4" fill="#1e7a3c"/>
+    <text x="1224" y="851" class="xs" style="font-weight:700;fill:#fff">L4  establishes</text>
+    <text x="1414" y="851" class="xs">confirmatory · corroborated · attested · powered · provenance</text>
+    <rect x="1216" y="860" width="160" height="20" rx="4" fill="#3aa35a"/>
+    <text x="1224" y="875" class="xs" style="font-weight:700;fill:#fff">L3  indicates</text>
+    <text x="1414" y="875" class="xs">external (unattested) results</text>
+    <rect x="1216" y="884" width="130" height="20" rx="4" fill="#9cc74a"/>
+    <text x="1224" y="899" class="xs" style="font-weight:700;fill:#fff">L2  suggests</text>
+    <text x="1414" y="899" class="xs">n &lt; planned seeds, or incomplete provenance</text>
+    <rect x="1216" y="908" width="100" height="20" rx="4" fill="#f0a020"/>
+    <text x="1224" y="923" class="xs" style="font-weight:700;fill:#fff">L1  exploratory</text>
+    <text x="1414" y="923" class="xs">exploratory prediction, or synthetic demo</text>
+    <rect x="1216" y="932" width="70" height="20" rx="4" fill="#9a9a9a"/>
+    <text x="1224" y="947" class="xs" style="font-weight:700;fill:#fff">L0  none</text>
+    <text x="1414" y="947" class="xs">refuted / inconclusive / missing: no positive claim</text>
+  </g>
+  <path d="M1551,800 V812" stroke="#111" stroke-width="2.2" marker-end="url(#ah)"/>
+
+  <!-- linter -->
+  <g transform="translate(1218,970)">
+    <rect x="0" y="0" width="42" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="2"/>
+    <rect x="6" y="8" width="14" height="5" rx="2" fill="#c9c9c9"/>
+    <rect x="22" y="7" width="14" height="7" rx="2" fill="#e0483e"/>
+    <rect x="6" y="18" width="30" height="5" rx="2" fill="#c9c9c9"/>
+  </g>
+  <text x="1268" y="980" class="sub">Claim Linter</text>
+  <text x="1268" y="998" class="sm">every sentence cites [[Pₖ]];</text>
+  <text x="1268" y="1014" class="sm">verb strength ≤ level, else replaced</text>
+  <text x="1268" y="1030" class="sm">by a ledger template sentence</text>
+  <text x="1268" y="1046" class="mono" style="font-size:11px;fill:#c0392b">"outperforms" [[P1]] needs L4</text>
+
+  <!-- report & verify -->
+  <g transform="translate(1512,966)">
+    <rect x="0" y="0" width="38" height="50" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+    <rect x="6" y="8" width="26" height="5" rx="2" fill="#2f6fd6"/>
+    <rect x="6" y="18" width="26" height="4" rx="2" fill="#e0483e"/>
+    <rect x="6" y="26" width="20" height="4" rx="2" fill="#7b5cc4"/>
+    <rect x="6" y="34" width="26" height="4" rx="2" fill="#c9c9c9"/>
+  </g>
+  <text x="1558" y="980" class="sub">Report &amp; Verify</text>
+  <text x="1558" y="998" class="sm">Markdown + LaTeX with forced</text>
+  <text x="1558" y="1014" class="sm">Negative Results &amp; Deviations</text>
+  <text x="1558" y="1030" class="mono" style="font-size:11px">exante verify: recompute</text>
+  <text x="1558" y="1046" class="mono" style="font-size:11px">ledger, compare all digests</text>
+  <path d="M1480,1004 H1504" stroke="#111" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="1481" y="1092" text-anchor="middle" class="cap">Evidence Phase (no claim outruns its evidence)</text>
+
+  <!-- inter-stage arrows -->
+  <g stroke="#111" stroke-width="3.4" fill="none" marker-end="url(#ah)">
+    <path d="M582,944 C606,944 610,690 652,690"/>
+    <path d="M1124,748 C1176,748 1178,624 1214,624"/>
+  </g>
+  <text x="626" y="676" text-anchor="middle" class="sm" style="font-weight:700">h*</text>
+  <text x="1188" y="800" text-anchor="middle" class="xs" style="font-weight:700" transform="rotate(-90 1188 800)">digest</text>
+
+  <!-- feedback loop -->
+  <path d="M1481,1110 V1146 H324 V1116" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-dasharray="9 6" marker-end="url(#ahr)"/>
+  <rect x="540" y="1134" width="720" height="24" fill="#fff"/>
+  <text x="900" y="1151" text-anchor="middle" class="txt" style="font-weight:700;fill:#c0392b">kill criterion tripped (falsified) → exante fork: pre-register the next surviving hypothesis</text>
+</svg>

@@ -1,24 +1,37 @@
-# WEIPING_LAB
+# ExAnte
 
-.PHONY: install test lint release-scan ui-lint ui-build ui-audit verify clean run-discover run-status
+PY ?= python
+SRC = exante tests scripts
+
+.PHONY: help install test lint format release-scan ui-lint ui-build ui-audit verify demo clean
+
+help:
+	@echo "make install       install exante + dev extras, copy .env.example"
+	@echo "make demo          offline end-to-end demo on synthetic data"
+	@echo "make test          run the test suite"
+	@echo "make lint          ruff check + format check"
+	@echo "make verify        full release gate (tests, lint, scan, UI lint/build/audit, pip-audit)"
 
 install:
-	python -m pip install --upgrade "pip>=26.2.1" "setuptools>=84.0.0"
-	python -m pip install -e ".[dev]"
+	$(PY) -m pip install -e ".[dev]"
 	cp -n .env.example .env || true
-	@echo ""
-	@echo "  Add ANTHROPIC_API_KEY to .env"
-	@echo "  Then: make run-status"
+
+demo:
+	exante demo
 
 test:
-	python -m pytest -q
+	$(PY) -m pytest -q
 
 lint:
-	python scripts/run_ruff.py check lab/ cli/ api/ tests/ scripts/
-	python scripts/run_ruff.py format --check lab/ cli/ api/ tests/ scripts/
+	$(PY) scripts/run_ruff.py check $(SRC)
+	$(PY) scripts/run_ruff.py format --check $(SRC)
+
+format:
+	$(PY) scripts/run_ruff.py format $(SRC)
+	$(PY) scripts/run_ruff.py check --fix $(SRC)
 
 release-scan:
-	python scripts/release_scan.py
+	$(PY) scripts/release_scan.py
 
 ui-lint:
 	npm --prefix ui run lint
@@ -30,34 +43,10 @@ ui-audit:
 	npm --prefix ui audit --audit-level=low --registry=https://registry.npmjs.org
 
 verify: test lint release-scan ui-lint ui-build ui-audit
-	python -m pip check
-	python -m pip_audit
-
-format:
-	python scripts/run_ruff.py format lab/ cli/ api/ tests/ scripts/
+	$(PY) -m pip check
+	$(PY) -m pip_audit --skip-editable
+	git diff --check
 
 clean:
-	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
-	find . -name "*.pyc" -delete 2>/dev/null || true
-	rm -rf .ruff_cache .mypy_cache
-
-run-status:
-	python -m cli.main status
-
-run-discover:
-	@read -p "Domain (e.g. LLM4Rec): " domain; \
-	python -m cli.main discover "$$domain"
-
-run-extend:
-	@echo "Usage: python -m cli.main extend <domain> --method '...' --limits '...'"
-
-help:
-	@echo ""
-	@echo "  make install      Install dependencies and copy .env.example"
-	@echo "  make test         Run test suite"
-	@echo "  make lint         Check code style"
-	@echo "  make verify       Run tests, release scan, UI lint/build, and UI audit"
-	@echo "  make format       Auto-format code"
-	@echo "  make run-status   Check API key configuration"
-	@echo "  make run-discover Start a discovery session"
-	@echo ""
+	find . -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
+	rm -rf .ruff_cache .pytest_cache

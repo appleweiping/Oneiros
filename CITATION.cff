@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use ExAnte, please cite it as below."
+title: "ExAnte: a pre-registration-first AI research agent"
+abstract: >-
+  ExAnte grounds hypotheses in verified contradictions from the literature, hash-locks
+  predictions, analyses and kill criteria before any evidence exists, recomputes every statistic
+  from raw observations, and bounds every claim in its report by a deterministic evidence level.
+type: software
+authors:
+  - family-names: "Yan"
+    given-names: "Weiping"
+version: 2.0.0
+date-released: "2026-12-05"
+license: MIT
+repository-code: "https://github.com/appleweiping/ExAnte"
+keywords:
+  - research agent
+  - pre-registration
+  - falsification
+  - reproducibility
+  - large language models
+  - scientific discovery

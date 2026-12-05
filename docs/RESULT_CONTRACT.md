@@ -1,92 +1,91 @@
-# WEIPING_LAB Result Contract v1.0
+# ExAnte Result Contract 2.0
 
-Experiment results are untrusted handoff artifacts. Their presence does not prove that an
-experiment ran, and a label written by a producer is not evidence. `vlab resume` validates and
-reclassifies every result before the writing phase can start.
+Result files are **untrusted input**. A file existing does not prove an experiment ran, and
+anything a producer writes about its own statistics, verdicts or trustworthiness is ignored.
+ExAnte only accepts raw per-seed observations bound to a locked pre-registration, then
+recomputes every statistic itself (`exante/ledger/ingest.py`, `exante/ledger/scorer.py`).
 
-## Canonical aggregate format
+## Two channels
 
-Store one `results.json` under
-`workspace/ideas/<idea_id>/experiments/results/`:
+| Channel | How a file enters | Attested? | Highest claim level |
+|---|---|---|---|
+| Attested runner | `exante run <run_id> --project-root <dir>` executes the commands frozen in the lock and writes the envelope itself | yes: the file's SHA-256 is recorded in a `run.completed` journal entry | L4 |
+| External file | `exante ingest <run_id> <file.json>` validates and copies the file into the run | no, never (a self-declared `attestation` block is ignored) | L3 |
+
+A file is used only if it is journaled (`run.completed` or `results.ingested`) **and** its bytes
+still hash to the journaled SHA-256. Files dropped into `stage3/results/` by hand, or edited
+after journaling, are reported and ignored.
+
+## Schema
 
 ```json
 {
-  "schema_version": "1.0",
-  "idea_id": "idea-1234",
+  "schema_version": "2.0",
+  "run_id": "20260101-my-study-1a2b3c",
+  "prereg_digest": "sha256:<64 hex of the locked pre-registration version>",
+  "prereg_version": 1,
   "provenance": {
-    "code_revision": "abc1234",
-    "dataset_version": "dataset-v1",
-    "config_digest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
-    "command": "python -m experiments.run --config configs/block_1.yaml",
-    "seed_values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    "code_revision": "3f9c2e1",
+    "working_tree_dirty": false,
+    "config_digest": "sha256:<64 hex>",
+    "dataset_version": "my-dataset-v2"
   },
-  "blocks": [
-    {
-      "block_id": 1,
-      "results": {
-        "metrics": {
-          "accuracy": 0.91,
-          "f1": 0.89
-        },
-        "baselines": {
-          "baseline-1": {"accuracy": 0.84},
-          "baseline-2": {"accuracy": 0.85},
-          "baseline-3": {"accuracy": 0.83},
-          "baseline-4": {"accuracy": 0.86},
-          "baseline-5": {"accuracy": 0.82},
-          "baseline-6": {"accuracy": 0.85},
-          "baseline-7": {"accuracy": 0.81},
-          "baseline-8": {"accuracy": 0.84}
-        },
-        "statistics": {
-          "p_value": 0.01,
-          "confidence_interval": [0.03, 0.08],
-          "effect_size": 0.52
-        },
-        "seeds_used": 20,
-        "fair_comparison": true
-      }
-    }
+  "observations": [
+    {"arm": "treatment_arm", "metric": "accuracy", "seed": 0, "value": 0.713},
+    {"arm": "baseline_arm",  "metric": "accuracy", "seed": 0, "value": 0.698}
   ]
 }
 ```
 
-One file per block is also supported. Use `block_<id>.json` and include the same
-`schema_version`, `idea_id`, `block_id`, `provenance`, and `results` fields. When a plan contains
-multiple blocks, an unnumbered flat file is rejected because its target is ambiguous.
+| Field | Rule |
+|---|---|
+| file | ≤ 5 MiB, strict UTF-8 JSON, no `NaN`/`Infinity`, top level is an object |
+| `schema_version` | exactly `"2.0"` |
+| `run_id` | must equal the run the file is ingested into |
+| `prereg_digest` | must equal the digest of a **locked** version, so results cannot be produced against an unregistered design |
+| `prereg_version` | optional; if present it must agree with `prereg_digest` |
+| `observations` | non-empty list, ≤ 200 000 rows; `arm` and `metric` must be registered in that version; `seed` is a non-negative integer; `value` is a finite number |
+| `provenance` | optional; *complete* only if `code_revision` is a 7–64 char hex revision, `working_tree_dirty` is not `true`, `config_digest` is a `sha256:` digest and `dataset_version` is not a placeholder (`unknown`, `latest`, `n/a`, …). Incomplete provenance caps claims at L2 |
 
-## Deterministic evidence levels
+### Ignored fields
 
-`paper_result` requires all of the following:
+`statistics`, `p_value`, `confidence_interval`, `verdict`, `level` and `attestation` are never
+read. When present they produce a warning that is journaled with the ingest.
 
-- schema version `1.0`;
-- at least the configured number of distinct `seed_values` (20 by default), matching
-  `seeds_used`;
-- a finite p-value in `[0, 1]` or a finite ordered confidence interval;
-- a finite effect size;
-- observed numeric values for every planned primary metric;
-- observed numeric results for every planned baseline and at least eight baselines by default;
-- `fair_comparison` exactly equal to JSON `true`;
-- an immutable Git-style `code_revision`, a non-placeholder `dataset_version`, and a full
-  `sha256:<64 hex>` `config_digest` provenance value.
+## Version binding
 
-`official` has the full seed count and statistical support but misses at least one
-paper-result check. `diagnostic` has at least three effective seeds. Everything else is `pilot`.
-Legacy flat JSON is accepted for continuity but cannot become `paper_result` because it has no
-versioned schema.
+A prediction added or changed in pre-registration version *v* (its `added_in_version`) only
+uses observations from files bound to version ≥ *v*. Evidence collected under an older design
+cannot be reused to support a prediction written later.
 
-An optional `_evidence_label` can only lower the computed level. It cannot promote evidence.
+## Duplicates (anti-cherry-picking)
 
-## Pipeline gates
+* Within one file, an `(arm, metric, seed)` key that appears more than once is ambiguous, and
+  every copy is dropped.
+* Across files, the **first journaled** observation for a key wins. Later files can add new
+  seeds but cannot overwrite existing evidence.
+* The runner refuses to re-run a command that already completed for the same pre-registration
+  version. To run it again you have to `exante amend`, and the amendment is reported as a
+  Deviation.
 
-- Every planned block must resolve to exactly one valid result entry.
-- Duplicate block results, mismatched `idea_id`, unknown schema versions, invalid UTF-8/JSON,
-  `NaN`/`Infinity`, and files over 5 MiB are rejected.
-- At least one block must be `paper_result` before paper writing starts.
-- The loader records the source filename and SHA-256 digest in `plan.json` under
-  `_weiping_validation`.
-- Extracted empirical claims must cite concrete block IDs, and every cited block must be
-  `paper_result`. The final LLM audit cannot override this deterministic gate.
+## Runner environment
 
-The bridge creates a plan-specific `experiments/result.example.json`. Replace every placeholder
-with observed values; do not move the untouched example into `results/`.
+The attested runner starts each frozen command with `shell=False`, stdin closed, a per-command
+timeout, the working directory confined to `--project-root`, and an environment with secret-like
+variables removed. The command receives:
+
+| Variable | Meaning |
+|---|---|
+| `EXANTE_OUTPUT` | path where the command writes `{"observations": [...]}` |
+| `EXANTE_SEEDS` | comma-separated seeds (`seeds_per_arm` from the power analysis) |
+| `EXANTE_ARMS` | comma-separated registered arms |
+| `EXANTE_METRICS` | comma-separated registered metrics |
+| `EXANTE_PREREG_DIGEST` | digest of the locked version being executed |
+| `EXANTE_PREREG_VERSION` | its version number |
+
+The experiment writes only observations. The runner wraps them in the envelope above and
+stamps the digest, git revision and dirty flag, config digest, stdout/stderr digests and timing.
+It then journals the file's SHA-256. A non-zero exit, or a run that writes no observations, is
+journaled as a failure and produces no evidence.
+
+A minimal compatible experiment is [`exante/demo/toy_experiment.py`](../exante/demo/toy_experiment.py).

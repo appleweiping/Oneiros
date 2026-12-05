@@ -1,43 +1,44 @@
-# WEIPING_LAB Agent Instructions
+# ExAnte Agent Instructions
 
-`WEIPING_LAB` is an honest research workbench for phenomenon-driven discovery, kill-first ideation, experiment planning, evidence-gated writing, and audit support.
+ExAnte is a research agent built around pre-registration. Hypotheses come from verified
+contradictions in the literature. Predictions, analyses and kill criteria are hash-locked before
+any result exists. Every statistic is recomputed from raw observations, and no sentence in a
+report may claim more than its evidence level allows.
 
-## Source Of Truth
+## Read first
 
-Read `AGENTS.md`, `README.md`, `CLAUDE.md`, `pyproject.toml`, `lab/runtime.py`, `lab/core/config.py`, and `.codex/skills/weiping-lab/SKILL.md` before non-trivial work. The project skill is mandatory for implementation, release, maintenance, monitoring, or upgrade tasks.
+Before non-trivial work, read `README.md`, `docs/RESULT_CONTRACT.md`, `pyproject.toml`,
+`exante/config.py` and `.codex/skills/exante/SKILL.md`. The project skill is mandatory for
+implementation, release and maintenance tasks.
 
-## Boundaries
+## Invariants (do not weaken)
 
-- Do not fabricate experiments, paper results, baselines, or citations.
-- Do not treat bridge scaffolds as completed experiments.
-- Keep config environment-driven; never add real keys, private endpoints, account names, or secret-shaped placeholders to tracked source.
-- Keep `lab/workspace/` source tracked, but generated root `workspace/` content stays local/ignored.
-- Use `agentmemory` through `AGENTMEMORY_URL` for active memory; local outbox fallback must be redacted.
-- Preserve legacy `VIPIN_LAB_*` compatibility only as explicit fallbacks; new docs and variables should use `WEIPING_LAB_*`.
-- Treat `experiments/results/*.json` as untrusted input. Preserve the v1.0 result contract,
-  deterministic evidence classification, source digests, and claim-to-block links; an LLM or
-  producer-supplied label must never promote evidence.
-
-## WEIPING Constellation
-
-`WEIPING_WIKI` is the public durable route map, not a runtime dependency. `WEIPING_COUNCIL` is the companion deliberation/review layer. Lab may consume council session artifacts, but it must not require council private state, local DBs, caches, `.env`, or active server processes to run its own verification.
-
-Recurring WEIPING maintenance may inspect entry evidence, status commands, docs, and git state. It should not edit lab code, workspace outputs, datasets, experiment results, or generated artifacts unless the user explicitly scopes lab work.
-
-Artifact handoffs are path-and-schema contracts, not shared runtime state. The main handoff files are `workspace/*/session.json`, `workspace/ideas/<idea_id>/idea.json`, `plan.json`, `paper.json`, `EXPERIMENT_PLAN.md`, `EXPERIMENT_TRACKER.md`, `experiments/results/*.json`, and redacted `agentmemory-outbox.jsonl`.
-The result schema is documented in `docs/RESULT_CONTRACT.md`; bridge-generated workspaces include
-a plan-specific copy and example.
-
-Optional context inputs such as `WEIPING_LAB_CONTEXT_FILE`, `WEIPING_LAB_RULES_FILE`, and `WEIPING_WIKI_ROOT` may enrich prompts with maintained public-safe context. They are not required runtime dependencies.
+- **Never fabricate** experiments, results, baselines, benchmark numbers or citations, in code,
+  tests, docs or fixtures. Synthetic demo data must stay labelled synthetic, and the ledger caps
+  it at L1.
+- **Locks are final.** Do not add code paths that edit a locked `prereg.vN.json` or rewrite
+  journal entries. Changes go through `amend`, which records each one as a Deviation.
+- **Result files are untrusted.** Producer-supplied statistics, verdicts, levels and attestation
+  flags must never influence the ledger. Only runner-journaled files are attested.
+- **The ledger is a pure function** of the locked pre-registration, the journaled result files and
+  the analysis parameters. `exante verify` must be able to recompute it byte for byte.
+- **Language is bounded by evidence.** Keep the calibrator lexicon and the level caps (unattested
+  ≤ L3, underpowered or incomplete provenance ≤ L2, exploratory or synthetic ≤ L1,
+  non-corroborated = L0) monotone: do not loosen them.
+- **LLMs only propose.** Claims need verbatim evidence spans, hypotheses must cite existing
+  anomaly ids, kills must cite existing papers, and verdicts are computed deterministically.
+- Keep configuration environment-driven (`EXANTE_*`, provider `*_API_KEY`). Never commit real
+  keys, private endpoints, account names or secret-shaped placeholders. Generated runs
+  (`exante_runs/`, `EXANTE_HOME`) stay out of git.
 
 ## Validation
 
-Before commit or release:
+Before any commit or release:
 
-```powershell
+```bash
 python -m pytest -q
-python scripts/run_ruff.py check lab cli api tests scripts
-python scripts/run_ruff.py format --check lab cli api tests scripts
+python scripts/run_ruff.py check exante tests scripts
+python scripts/run_ruff.py format --check exante tests scripts
 python scripts/release_scan.py
 npm --prefix ui run lint
 npm --prefix ui run build
@@ -45,4 +46,5 @@ npm --prefix ui audit --audit-level=low --registry=https://registry.npmjs.org
 git diff --check
 ```
 
-On Windows, `powershell -ExecutionPolicy Bypass -File scripts\verify.ps1` is the preferred full local gate.
+`make verify` runs the same gate on POSIX shells. On Windows, run
+`powershell -ExecutionPolicy Bypass -File scripts\verify.ps1`.

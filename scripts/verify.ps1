@@ -6,8 +6,8 @@ $ErrorActionPreference = "Stop"
 $Root = Resolve-Path (Join-Path $PSScriptRoot "..")
 $VerificationFailure = $null
 $ProjectPython = Join-Path $Root ".venv\Scripts\python.exe"
-if ($env:WEIPING_LAB_VERIFY_PYTHON) {
-    $Python = $env:WEIPING_LAB_VERIFY_PYTHON
+if ($env:EXANTE_VERIFY_PYTHON) {
+    $Python = $env:EXANTE_VERIFY_PYTHON
 } elseif (Test-Path -LiteralPath $ProjectPython) {
     $Python = $ProjectPython
 } else {
@@ -34,10 +34,10 @@ function Invoke-ExternalGate {
 Push-Location $Root
 try {
     Invoke-ExternalGate "Python dependency consistency" { & $Python -m pip check }
-    Invoke-ExternalGate "Python dependency audit" { & $Python -m pip_audit }
+    Invoke-ExternalGate "Python dependency audit" { & $Python -m pip_audit --skip-editable }
     Invoke-ExternalGate "pytest" { & $Python -m pytest -q }
-    Invoke-ExternalGate "ruff check" { & $Python scripts\run_ruff.py check lab cli api tests scripts }
-    Invoke-ExternalGate "ruff format" { & $Python scripts\run_ruff.py format --check lab cli api tests scripts }
+    Invoke-ExternalGate "ruff check" { & $Python scripts\run_ruff.py check exante tests scripts }
+    Invoke-ExternalGate "ruff format" { & $Python scripts\run_ruff.py format --check exante tests scripts }
     Invoke-ExternalGate "release scan" { & $Python scripts\release_scan.py }
 
     if (-not $SkipUi) {
