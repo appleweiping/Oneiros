@@ -1,0 +1,74 @@
+[
+  {
+    "original_phrase": "[claim:C1]",
+    "reason": "Claim C1 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C1 (non-significant)]",
+    "section": "abstract"
+  },
+  {
+    "original_phrase": "[claim:C2]",
+    "reason": "Claim C2 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C2 (non-significant)]",
+    "section": "abstract"
+  },
+  {
+    "original_phrase": "[claim:C3]",
+    "reason": "Claim C3 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C3 (non-significant)]",
+    "section": "abstract"
+  },
+  {
+    "original_phrase": "[claim:C4]",
+    "reason": "Claim C4 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C4 (non-significant)]",
+    "section": "abstract"
+  },
+  {
+    "original_phrase": "[claim:C1]",
+    "reason": "Claim C1 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C1 (non-significant)]",
+    "section": "introduction"
+  },
+  {
+    "original_phrase": "[claim:C2]",
+    "reason": "Claim C2 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C2 (non-significant)]",
+    "section": "introduction"
+  },
+  {
+    "original_phrase": "[claim:C3]",
+    "reason": "Claim C3 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C3 (non-significant)]",
+    "section": "introduction"
+  },
+  {
+    "original_phrase": "[claim:C4]",
+    "reason": "Claim C4 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C4 (non-significant)]",
+    "section": "introduction"
+  },
+  {
+    "original_phrase": "[claim:C1]",
+    "reason": "Claim C1 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C1 (non-significant)]",
+    "section": "discussion"
+  },
+  {
+    "original_phrase": "[claim:C2]",
+    "reason": "Claim C2 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C2 (non-significant)]",
+    "section": "discussion"
+  },
+  {
+    "original_phrase": "[claim:C3]",
+    "reason": "Claim C3 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C3 (non-significant)]",
+    "section": "discussion"
+  },
+  {
+    "original_phrase": "[claim:C4]",
+    "reason": "Claim C4 was not statistically supported and is explicitly qualified",
+    "repaired_phrase": "[claim:C4 (non-significant)]",
+    "section": "discussion"
+  }
+]

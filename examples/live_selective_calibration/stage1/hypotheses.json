@@ -1,0 +1,128 @@
+{
+  "hypotheses": [
+    {
+      "ablation_plan": [
+        "Ablation 1: Set α=0 (removes importance weighting dependence, reducing to no calibration) — predicts ECE under shift should remain identical to baseline",
+        "Ablation 2: Set exponential kernel to 1 everywhere (global weight applied uniformly) — reverts to dead-001 and should fail on high-shift subpopulations"
+      ],
+      "closest_papers": [
+        "arxiv:2206.02435",
+        "arxiv:2006.16405",
+        "arxiv:2302.02622"
+      ],
+      "critic_verdict": {
+        "cold_thread_nonce": "d135126936211abf",
+        "critic_family": "openai",
+        "critic_model": "compat:gpt-6-astra",
+        "critique": "Pampari and Ermon already propose importance-sampling-based calibration under covariate shift; the supplied literature does not establish this exact local temperature formula, but its novelty rests on an unsupported heuristic. Under pure covariate shift, p(y|x) remains unchanged, so a high density ratio need not imply overconfidence, and an already conditionally calibrated predictor can be harmed by this transformation. Setting the kernel to one still yields a sample-dependent temperature through w(x), making the claimed global-weighting ablation invalid and its interpretation unable to establish the benefit of locality. The method also lacks a positivity constraint on temperature, cannot guarantee cross-sample confidence ranking preservation even with positive temperatures, and requires comparison against importance-weighted global temperature scaling plus repeated, uncertainty-aware evaluation beyond a single subgroup ECE threshold.",
+        "fatal_flaw": "The density ratio does not identify the sign or magnitude of conditional calibration error, so the proposed temperature rule lacks a justified connection to the correction required; its key ablation also fails to isolate locality.",
+        "feasibility_score": 0.6,
+        "novelty_score": 0.25,
+        "verdict": "kill",
+        "verified_prior_ids": [
+          "arxiv:2006.16405"
+        ]
+      },
+      "falsification_test": "If a high-shift subpopulation (e.g., simulated domain shift on 30% of test samples) exhibits ECE reduction > 0.05 while maintaining AURC within 1% of baseline, and ablation 2 shows no improvement over dead-001 while ablation 1 shows no calibration, the hypothesis is supported; if ablation 2 matches LA-IWTS performance, the hypothesis is refuted (global weighting suffices)",
+      "gap_ids": [
+        "G1"
+      ],
+      "id": "H1",
+      "key_equations": "T_{{local}}(x) = 1 + \\alpha \\cdot \\left(\\frac{p_{{shift}}(x)}{p_{{source}}(x)} - 1\\right) \\cdot \\exp\\left(-\\frac{{\\|x - x_{{nn}}\\|}^2}{2\\sigma^2}\\right)",
+      "mechanism": "Covariate shift induces sample-dependent calibration errors that correlate with local feature density ratios p_shift(x)/p_source(x). By estimating local importance weights and applying sample-adaptive temperature scaling, we can correct for the mismatched confidence distributions in shifted regions without perturbing ranking structure in local neighborhoods.",
+      "method_design": "['1. Pre-compute importance weights w(x_i) = p_shift(x_i)/p_source(x_i) using density ratio estimation (e.g., classifier two-sample test approach with logistic regression on features)', \"2. For each sample x, estimate local bandwidth σ using k-NN distance to x's nearest neighbors in source training set\", '3. Compute local effective temperature: T_local(x) = 1 + α·(w(x) - 1)·exp(-||x - x_nn||²/2σ²) where α is a global hyperparameter', '4. Apply calibrated logits: s_calibrated(x) = s_raw(x) / T_local(x)', '5. Optimize α on validation set using ECE minimization with covariate shift simulation']",
+      "novelty_similarity": 0.1815,
+      "pilot": {
+        "baseline_mean": 0.96458,
+        "idea_id": "H1",
+        "passed": true,
+        "pilot_gain": -0.0125,
+        "pilot_sd": 0.004,
+        "runtime_s": 16.218,
+        "script_sha256": "sha256:c7994bad74338653046af58eb8d425c02e27c94ecd27684e80d4dc9b824f0f57",
+        "summary": "selective_acc_at_80cov: 0.9646 -> 0.9521 (gain -0.0125, U=-2.95)",
+        "treatment_mean": 0.95208,
+        "utility_score": -2.95
+      },
+      "problem_statement": "Global temperature scaling fails under covariate shift because it applies a single scaling factor to all samples, leaving high-shift subpopulations overconfident while potentially underconfusing low-shift regions.",
+      "status": "selected",
+      "title": "Local Adaptive Importance Weighted Temperature Scaling (LA-IWTS)",
+      "wiki_conflict": ""
+    },
+    {
+      "ablation_plan": [
+        "Ablation 1: Use global bootstrap ensemble (all source samples regardless of margin proximity) — predicts calibration improvement should be uniform across margin bins, which is empirically false under shift",
+        "Ablation 2: Set β=0 (no calibration applied) — predicts calibrated confidence equals raw confidence, making selective classification AURC identical to baseline under shift"
+      ],
+      "closest_papers": [
+        "arxiv:2206.02435",
+        "arxiv:1012.2631",
+        "arxiv:2006.16405"
+      ],
+      "critic_verdict": {
+        "cold_thread_nonce": "af46eef18cbeedca",
+        "critic_family": "openai",
+        "critic_model": "compat:gpt-6-astra",
+        "critique": "As written, b_local(x)=0 and the proposed correction is the identity for every β, preventing the claimed calibration and AURC improvements. Even after repairing that equation, proximity in scalar margin does not establish proximity in feature space or transport source conditional accuracy to the target distribution; an explicit invariance assumption or shift correction is missing. Preserving the ranking used for selection makes AURC unchanged, whereas sample-dependent temperatures can change that ranking and therefore invalidate the claimed preservation guarantee. The supplied literature establishes prior work on calibration under covariate shift but does not establish duplication of this specific method; the irrelevant wavelength-calibration retrieval also leaves novelty poorly assessed.",
+        "fatal_flaw": "The stated local-bias estimator subtracts the same mean confidence from itself, yielding zero under its natural interpretation; it contains neither observed correctness nor a defined use of bootstrap variance, so it cannot estimate calibration bias.",
+        "feasibility_score": 0.15,
+        "novelty_score": 0.25,
+        "verdict": "kill",
+        "verified_prior_ids": []
+      },
+      "falsification_test": "If low-margin samples under shift show calibration error reduction > 40% while maintaining AURC improvement > 5%, and ablation 1 shows marginal improvement (<5%) while ablation 2 matches baseline, the hypothesis is supported; if ablation 1 performs comparably, margin-locality is unnecessary and the hypothesis is refuted",
+      "gap_ids": [
+        "G1"
+      ],
+      "id": "H2",
+      "key_equations": "b_{{local}}(x) = \\mathbb{E}_{{y_{{max}}}}[p(y_{{max}}|x_i)] - \\frac{1}{k}\\sum_{{i=1}}^{k} p(y_{{max}}|x_i), \\quad p_{{cal}}(x) = \\text{softmax}\\left(\\frac{{s(x)}}{{1 + \\beta \\cdot b_{{local}}(x)}}\\right)",
+      "mechanism": "The calibration degradation under shift is driven by local entropy of the predictive distribution in the feature space. By constructing a bootstrap ensemble locally around each test sample using only source-domain neighbors with similar margin values, we can estimate sample-local calibration bias and apply targeted correction that preserves the margin ranking structure critical for selective classification.",
+      "method_design": "['1. For each test sample x, compute margin m(x) = |p(y_max|x) - p(y_other|x)|', '2. Select k source-domain training samples with closest margins (|m(x_i) - m(x)|) and compute their predictive variances across B bootstrap models', '3. Estimate local calibration bias: b_local(x) = mean(p(y_max|x_i)) - 1/k * Σ_i p(y_max|x_i) for selected samples', '4. Apply calibrated confidence: p_calibrated(x) = softmax(s(x) / (1 + β·b_local(x)))', '5. For selective classification, use threshold τ on calibrated confidence with margin-based abstention']",
+      "novelty_similarity": 0.1371,
+      "pilot": {},
+      "problem_statement": "Calibration error under covariate shift varies non-uniformly across the margin distribution: high-margin samples remain well-calibrated while low-margin (ambiguous) samples become severely miscalibrated, and uniform calibration worsens selective classification performance.",
+      "status": "killed",
+      "title": "Margin-Aware Selective Calibration via Local Bootstrap Ensemble",
+      "wiki_conflict": ""
+    },
+    {
+      "ablation_plan": [
+        "Ablation 1: Use entropy-based correction instead of f-divergence estimate (i.e., p_cal = (1-γ·H(q))·q + γ·H(q)·Uniform) — predicts calibration should track entropy monotonically, which fails when entropy and true calibration diverge under shift",
+        "Ablation 2: Set γ=0 (no correction) — predicts ECE should match uncalibrated baseline, and any improvement would refute the hypothesis"
+      ],
+      "closest_papers": [
+        "arxiv:2206.02435",
+        "arxiv:2302.02622",
+        "arxiv:2006.16405"
+      ],
+      "critic_verdict": {
+        "cold_thread_nonce": "401d89c6d8673801",
+        "critic_family": "openai",
+        "critic_model": "compat:gpt-6-astra",
+        "critique": "The supplied literature establishes calibration under covariate shift, including importance-weighted calibration in arxiv:2006.16405, but does not establish this exact mechanism; the central weakness is validity rather than demonstrated duplication. An f-GAN critic trained to distinguish prediction vectors estimates a variational objective between their induced distributions, not automatically the per-input conditional divergence D_f(q(·|x)||p(·|x)); its raw output is neither that divergence nor necessarily nonnegative. The uniform-mixture correction also requires a weight constrained to [0,1] and only flattens predictions, which cannot generally fix underconfidence or incorrect class allocation. The proposed falsification test assumes access to the true conditional posterior, conflates posterior estimation error with calibration error, and lacks reference-disagreement, direct q–p_ref divergence, and tuned temperature-scaling baselines needed to isolate any benefit from the discriminator.",
+        "fatal_flaw": "Predictor–reference disagreement does not identify divergence from the true posterior: q and p_ref can agree perfectly while both are arbitrarily wrong, so the claimed mixture-based bound lacks necessary assumptions.",
+        "feasibility_score": 0.25,
+        "novelty_score": 0.3,
+        "verdict": "kill",
+        "verified_prior_ids": []
+      },
+      "falsification_test": "If the estimated f-divergence correlates with actual calibration error (|p(y|x) - q(y|x)|) at r > 0.4 on shifted data, and the correction achieves ECE reduction > 30% while ablation 1 shows r < 0.1 correlation, the hypothesis is supported; if ablation 1 matches performance, entropy alone suffices and the hypothesis is refuted",
+      "gap_ids": [
+        "G1"
+      ],
+      "id": "H3",
+      "key_equations": "D_f(q\\|p) \\approx \\hat{{D}}(x, q(\\cdot|x), p_{{ref}}(\\cdot|x)), \\quad p_{{cal}}(x) = (1 - \\gamma \\cdot \\hat{{D}}_f) \\cdot q(\\cdot|x) + \\gamma \\cdot \\hat{{D}}_f \\cdot \\text{Uniform}(K)",
+      "mechanism": "The f-divergence between predicted distribution q(·|x) and true posterior p(·|x) under shift can be bounded by the mixture distribution m(·|x) = (q(·|x) + p_{{ref}}(·|x))/2 where p_ref is a reference model trained on shifted data. By estimating this divergence via an f-GAN discriminator and applying a correction factor that penalizes overconfidence proportional to the estimated divergence, we can achieve calibration without relying on entropy alone.",
+      "method_design": "['1. Train a reference model f_ref on augmented source data with synthetic shift (e.g., Gaussian noise, rotation)', '2. Train an f-GAN discriminator D(x, p, r) that distinguishes between predictive distributions q(·|x) and reference predictions f_ref(·|x)', '3. For each test sample, estimate f-divergence: D_f(q||p) ≈ D(x, q(·|x), f_ref(·|x))', '4. Apply correction: p_calibrated(x) = (1 - γ·D̂_f)·q(·|x) + γ·D̂_f·Uniform(K)', '5. Select γ on validation set to minimize ECE under covariate shift simulation']",
+      "novelty_similarity": 0.189,
+      "pilot": {},
+      "problem_statement": "Calibration methods implicitly assume the predictive distribution's entropy reflects uncertainty, but under covariate shift, the KL divergence between predictive and true posterior grows without corresponding entropy increase, creating a disconnect between confidence and calibration.",
+      "status": "killed",
+      "title": "Divergence-Constrained Calibration via f-GAN Estimated f-Divergence",
+      "wiki_conflict": ""
+    }
+  ],
+  "mode": "discover",
+  "selected_idea_id": "H1",
+  "topic": "Selective classification and uncertainty calibration under covariate shift"
+}

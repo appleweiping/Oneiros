@@ -1,0 +1,26 @@
+[
+  {
+    "attempt": 1,
+    "error_class": "audit_integrity_violation",
+    "error_excerpt": "Cross-family integrity audit caught methodological/metric bug\n{'type': 'incorrect_metric', 'severity': 'high', 'location': 'compute_ece; fit_alpha_laiwts', 'description': 'ECE compares the mean class-1 probability p with classification accuracy round(p) == y. These quantities are",
+    "fix_summary": "The ECE metric incorrectly compared mean class-1 probability p with classification correctness computed as round(p) == y. This is incompatible for class-0 predictions: for p=0.1 with y=0, confidence=0.1 but correctness=1 (since round(0.1)=0 predicts class-0 correctly), creating a spurious 0.9 gap. The fix: bin by max(p, 1-p) (max confidence) and compare with whether the argmax prediction matches y (i.e., max(p, 1-p) == p == y or max(p, 1-p) == 1-p == 1-y).",
+    "repaired_sha256": "sha256:cdfc01c37fa95b12ff43fab382685bba71d57b6832e0028648346363c112dfa8",
+    "succeeded": true
+  },
+  {
+    "attempt": 2,
+    "error_class": "audit_integrity_violation",
+    "error_excerpt": "Cross-family integrity audit caught methodological/metric bug\n{'category': 'incomplete_baseline_evaluation', 'location': 'run_regime: conformal_margin_baseline', 'description': 'The fitted conformal threshold is never used. cm_probs and cm_confs reproduce the max-softmax baseline",
+    "fix_summary": "Fixed conformal margin baseline to actually use the calibrated threshold for sample acceptance rather than ignoring it and using confidence ranking. Now reports achieved test coverage and selective accuracy on accepted samples. Also fixed AURC to start coverage from 0.0 instead of 0.1 to properly integrate the full risk-coverage curve.",
+    "repaired_sha256": "sha256:cc6eb37109d0f2d8b18f68213a12e040affec822319d43b50e8877a690957898",
+    "succeeded": true
+  },
+  {
+    "attempt": 3,
+    "error_class": "audit_integrity_violation",
+    "error_excerpt": "Cross-family integrity audit caught methodological/metric bug\n{'category': 'methodological_bug', 'severity': 'medium', 'location': 'evaluate_conformal_arm and main', 'description': \"The conformal baseline reports threshold-selected accuracy as 'selective_acc_80', although its ach",
+    "fix_summary": "The conformal arm computed selective_acc_80 using threshold-based acceptance (variable coverage), while every other arm computed it by taking the top-80% most-confident samples. This made the same metric name mean different things across arms, invalidating any direct comparison. The fix separates the two concepts: evaluate_conformal_arm now computes selective_acc_80 the same way as every other arm (top fixed-80% by confidence), and reports the threshold-based accuracy separately as conformal_threshold_acc alongside its achieved_coverage. The printed summary is updated to show achieved_coverage and conformal_threshold_acc for the conformal arm, so readers see both operating points without conflating them.",
+    "repaired_sha256": "sha256:1e413f04a64261d906b1e9ba6ac8e88a27670dd15a0c4cf88aa0d7234547ccbd",
+    "succeeded": true
+  }
+]

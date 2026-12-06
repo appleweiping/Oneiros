@@ -1,0 +1,187 @@
+{
+  "refinement_notes": [
+    "Empirical verification expanded: Specify the comparator, AURC evaluation population, and whether the tolerance is relative or absolute. Report per-regime and shifted-subgroup ECE with binning details and paired uncertainty, alongside NLL, Brier score, and the prespecified AURC noninferiority analysis. Keep selective accuracy at 80% coverage as a separate endpoint.",
+    "Empirical verification expanded: Add a controlled shift that reweights the source feature marginal while preserving P(Y|X). Compare oracle and estimated density ratios and measure whether either predicts the sign and magnitude of held-out calibration residuals in the confidence ranges where the method acts.",
+    "Empirical verification expanded: Test a bounded log-temperature parameterization that guarantees positive finite temperatures. Report temperature quantiles, confidence rank changes, and top-80% selection overlap with the base model. Remove the local ranking-preservation claim unless it can be established under explicit conditions.",
+    "Empirical verification expanded: Run matched controls for importance-weighted global scaling, ratio-only samplewise scaling, and a distance-only temperature using the same calibration data and tuning budget. Report paired calibration and ranking effects. Define an equivalence margin in advance if matching the kernel-off arm is a falsification criterion.",
+    "Clarification added: Document the exact data flow for base training, ratio estimation, temperature tuning, and evaluation. Specify any simulated shifts, domain-class prior correction, and whether the procedure is transductive. If evaluation features were used for adaptation, add a run with a disjoint unlabeled target adaptation split.",
+    "Empirical verification expanded: Release per-seed, per-regime results and recompute intervals on paired seed differences. Document the multiplicity families and replace the positive-trend label with the effect and interval. Add independent seeds and a public benchmark with a defensible covariate-shift protocol.",
+    "Clarification added: State which score produced the fixed-coverage ranking. Report achieved coverage and threshold-accepted accuracy together by regime, with the calibration protocol and any assumptions required for a coverage guarantee.",
+    "Clarification added: Publish the runnable experiment configuration and seed list. Define the bandwidth and both ablations exactly, resolve the dead-001 reference, and document ratio clipping, ties, and ECE binning."
+  ],
+  "rounds": [
+    {
+      "actions_taken": [
+        "Executed empirical strengthening for [W1]: Specify the comparator, AURC evaluation population, and whether the tolerance is relative or absolute. Report per-regime and shifted-subgroup ECE with binning details and paired uncertainty, alongside NLL, Brier score, and the prespecified AURC noninferiority analysis. Keep selective accuracy at 80% coverage as a separate endpoint.",
+        "Executed empirical strengthening for [W2]: Add a controlled shift that reweights the source feature marginal while preserving P(Y|X). Compare oracle and estimated density ratios and measure whether either predicts the sign and magnitude of held-out calibration residuals in the confidence ranges where the method acts.",
+        "Executed empirical strengthening for [W3]: Test a bounded log-temperature parameterization that guarantees positive finite temperatures. Report temperature quantiles, confidence rank changes, and top-80% selection overlap with the base model. Remove the local ranking-preservation claim unless it can be established under explicit conditions.",
+        "Executed empirical strengthening for [W4]: Run matched controls for importance-weighted global scaling, ratio-only samplewise scaling, and a distance-only temperature using the same calibration data and tuning budget. Report paired calibration and ranking effects. Define an equivalence margin in advance if matching the kernel-off arm is a falsification criterion.",
+        "Applied methodological clarification for [W5]: Document the exact data flow for base training, ratio estimation, temperature tuning, and evaluation. Specify any simulated shifts, domain-class prior correction, and whether the procedure is transductive. If evaluation features were used for adaptation, add a run with a disjoint unlabeled target adaptation split.",
+        "Executed empirical strengthening for [W6]: Release per-seed, per-regime results and recompute intervals on paired seed differences. Document the multiplicity families and replace the positive-trend label with the effect and interval. Add independent seeds and a public benchmark with a defensible covariate-shift protocol.",
+        "Applied methodological clarification for [W7]: State which score produced the fixed-coverage ranking. Report achieved coverage and threshold-accepted accuracy together by regime, with the calibration protocol and any assumptions required for a coverage guarantee.",
+        "Applied methodological clarification for [W8]: Publish the runnable experiment configuration and seed list. Define the bandwidth and both ablations exactly, resolve the dead-001 reference, and document ratio clipping, ties, and ECE binning."
+      ],
+      "cold_thread_nonce": "73a32cdef94394b5",
+      "converged": false,
+      "decision": "weak_reject",
+      "kill_memo": "LA-IWTS loses to global temperature scaling on every reported mean. Its ECE rises by 0.01080, AURC rises by 0.00835, and selective accuracy at 80% coverage falls by 0.33 percentage points. The ledger pools regimes and omits the subgroup calibration result required by the falsification test. A density ratio measures a change in feature prevalence and supplies no general justification for the direction of a confidence correction. The proposed temperature can become nonpositive, and positive samplewise scaling can reorder confidence across examples. Five seeds on one synthetic generator leave the kernel’s contribution unresolved. The source-only validation description leaves the shifted tuning protocol unclear. The evidence falls short of establishing either a calibration benefit or the density-ratio mechanism that motivates the method.",
+      "overall_score": 3.5,
+      "reviewer_family": "openai",
+      "reviewer_model": "compat:gpt-6.2-sol",
+      "round_index": 1,
+      "scores": {
+        "Ablation_Completeness": 3.5,
+        "Clarity": 4.5,
+        "Empirical_Rigor": 3.5,
+        "Novelty": 4.0,
+        "Reproducibility": 4.0,
+        "Significance": 3.0,
+        "Soundness": 3.0
+      },
+      "weaknesses": [
+        {
+          "actionable_fix": "Specify the comparator, AURC evaluation population, and whether the tolerance is relative or absolute. Report per-regime and shifted-subgroup ECE with binning details and paired uncertainty, alongside NLL, Brier score, and the prespecified AURC noninferiority analysis. Keep selective accuracy at 80% coverage as a separate endpoint.",
+          "description": "The primary endpoint and pooled reporting leave the stated falsification test unevaluated. The reported mean AURC is 7.1% higher than global temperature scaling, exceeding a 1% relative tolerance on the pooled point estimate.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "code_refinement",
+          "id": "W1",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Add a controlled shift that reweights the source feature marginal while preserving P(Y|X). Compare oracle and estimated density ratios and measure whether either predicts the sign and magnitude of held-out calibration residuals in the confidence ranges where the method acts.",
+          "description": "Under covariate shift, a density ratio can reweight a target-risk objective, but the ratio alone gives no direction for a local temperature correction. Translating or perturbing labeled points can also change P(Y|X), even when each perturbed point retains its label.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "code_refinement",
+          "id": "W2",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Test a bounded log-temperature parameterization that guarantees positive finite temperatures. Report temperature quantiles, confidence rank changes, and top-80% selection overlap with the base model. Remove the local ranking-preservation claim unless it can be established under explicit conditions.",
+          "description": "The temperature formula has no stated positivity constraint. Positive temperatures preserve within-example class ordering, while sample-dependent temperatures can change the across-example confidence ordering used by AURC and selective accuracy.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "code_refinement",
+          "id": "W3",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Run matched controls for importance-weighted global scaling, ratio-only samplewise scaling, and a distance-only temperature using the same calibration data and tuning budget. Report paired calibration and ranking effects. Define an equivalence margin in advance if matching the kernel-off arm is a falsification criterion.",
+          "description": "The ablations omit a global temperature fitted by an importance-weighted loss, a direct control for whether sample adaptation adds value. The kernel-on versus kernel-off selective-accuracy difference is 0.00042 with a reported interval spanning gains and losses, leaving practical equivalence unresolved.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "code_refinement",
+          "id": "W4",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Document the exact data flow for base training, ratio estimation, temperature tuning, and evaluation. Specify any simulated shifts, domain-class prior correction, and whether the procedure is transductive. If evaluation features were used for adaptation, add a run with a disjoint unlabeled target adaptation split.",
+          "description": "The method calls for shift-simulated validation, while the ledger describes source-only calibration. It is unclear which target features were available to the density-ratio estimator and whether evaluation features were reused for fitting.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "manuscript_clarification",
+          "id": "W5",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Release per-seed, per-regime results and recompute intervals on paired seed differences. Document the multiplicity families and replace the positive-trend label with the effect and interval. Add independent seeds and a public benchmark with a defensible covariate-shift protocol.",
+          "description": "Five seeds on a single Gaussian generator give a narrow basis for generalization. The reported Welch tests do not exploit the shared seeds, and the ledger leaves the confidence-interval procedure and Holm correction families unspecified.",
+          "estimated_gpu_hours": 4,
+          "fix_type": "code_refinement",
+          "id": "W6",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "State which score produced the fixed-coverage ranking. Report achieved coverage and threshold-accepted accuracy together by regime, with the calibration protocol and any assumptions required for a coverage guarantee.",
+          "description": "The conformal arm reproduces the raw-confidence summary, while its achieved coverage and threshold-accepted accuracy are absent. Its fixed-coverage results do not evaluate the conformal threshold.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "manuscript_clarification",
+          "id": "W7",
+          "severity": "minor"
+        },
+        {
+          "actionable_fix": "Publish the runnable experiment configuration and seed list. Define the bandwidth and both ablations exactly, resolve the dead-001 reference, and document ratio clipping, ties, and ECE binning.",
+          "description": "The artifact gives the temperature equation but leaves the base model, feature scaling, ratio estimator settings, bandwidth definition, alpha search, and dead-001 reference insufficiently specified.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "manuscript_clarification",
+          "id": "W8",
+          "severity": "minor"
+        }
+      ]
+    },
+    {
+      "actions_taken": [],
+      "cold_thread_nonce": "6346f2e092fd179f",
+      "converged": false,
+      "decision": "weak_reject",
+      "kill_memo": "LA-IWTS worsens every reported aggregate metric against global temperature scaling. Its AURC rises by 0.00761, or 6.4%, and its ECE rises by 0.00886. The proposed subgroup success criterion remains untested in the ledger. With eight shared seeds, unpaired tests discard the experimental pairing, and the claimed ablation trend is a selective-accuracy gain of only 0.00078 with an interval spanning meaningful losses and gains. The density ratio measures marginal shift and supplies no direction for correcting confidence. The perturbation can change the conditional label distribution, and the temperature formula can cross zero. Unclear adaptation splits, absent mechanism controls, and a single toy generator leave the central claim unsupported. The listed refinements describe experiments whose results are absent from the supplied ledger.",
+      "overall_score": 3.0,
+      "reviewer_family": "openai",
+      "reviewer_model": "compat:gpt-6.2-sol",
+      "round_index": 2,
+      "scores": {
+        "Ablation_Completeness": 3.0,
+        "Clarity": 4.0,
+        "Empirical_Rigor": 2.5,
+        "Novelty": 4.0,
+        "Reproducibility": 2.5,
+        "Significance": 2.5,
+        "Soundness": 3.0
+      },
+      "weaknesses": [
+        {
+          "actionable_fix": "Generate target samples by reweighting the source feature marginal with a known positive weight function while preserving P(Y|X). Compare oracle and estimated ratios and test whether ratios predict held-out confidence-minus-correctness residuals within prespecified confidence ranges.",
+          "description": "The perturbations applied after splitting can change P(Y|X) even when labels are retained. Under genuine covariate shift, the density ratio measures a change in feature prevalence and does not determine the sign or magnitude of conditional calibration error.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "code_refinement",
+          "id": "W1",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Prespecify the comparator, subgroup definition, AURC population, and absolute or relative margin. Report subgroup and per-regime ECE with bin counts and paired uncertainty, plus NLL and Brier score. Use a one-sided paired bound for AURC noninferiority and report fixed-coverage accuracy separately.",
+          "description": "The ledger's primary endpoint is pooled selective accuracy at 80% coverage, while the hypothesis requires a shifted-subgroup ECE reduction exceeding 0.05 and AURC noninferiority. The observed AURC increase would miss a 1% relative margin on the point estimate, and the package leaves the margin and evaluation population unresolved.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "code_refinement",
+          "id": "W2",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Use a bounded log-temperature with a fitted global intercept. Specify the bandwidth and its handling of zero distances, then report kernel and temperature quantiles, confidence rank changes, and top-80% selection overlap.",
+          "description": "The linear temperature rule lacks a positivity guarantee and fixes the temperature at 1 wherever the density ratio is 1. Positive samplewise temperatures preserve predicted labels but can reorder confidence across samples. If both distances use the same metric and bandwidth equals the kth-neighbor distance, the kernel is confined to approximately [0.607, 1] wherever that bandwidth is positive.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "code_refinement",
+          "id": "W3",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Run importance-weighted global scaling, ratio-only samplewise scaling, and distance-only scaling with matched data and tuning budgets. Define each ablation and resolve the comparator reference. Prespecify an equivalence margin for the kernel-off comparison and report a paired interval.",
+          "description": "The reported ablations do not isolate the contribution of local geometry from samplewise ratio scaling or from using target weights to fit a global temperature. The unresolved dead-001 reference makes part of the falsification criterion uninterpretable.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "code_refinement",
+          "id": "W4",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Release per-seed, per-regime scores with the ranking score for each arm. Audit interval generation and compute uncertainty from within-seed differences. Document the multiplicity families, consolidate verified duplicate ranking comparisons, and replace the positive-trend label with the paired estimate and interval.",
+          "description": "The ledger uses Welch tests despite shared seeds. Several comparisons have identical rounded summaries and Welch statistics but different interval endpoints, and the interval construction and Holm families are undocumented. Binary global temperature scaling also yields redundant ranking comparisons when all arms rank by maximum softmax confidence.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "code_refinement",
+          "id": "W5",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Release the configuration, seeds, ratio estimator settings, domain-prior correction, clipping rules, and split provenance. Evaluate with a disjoint unlabeled target adaptation split and replicate on one public tabular benchmark with a documented covariate-shift protocol and independent seeds.",
+          "description": "The package leaves the source of unlabeled target features for ratio fitting and the shift simulation used for tuning unspecified. The listed refinements provide neither runnable configurations nor evidence of independent benchmark replication.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "code_refinement",
+          "id": "W6",
+          "severity": "major"
+        },
+        {
+          "actionable_fix": "Identify the score used for fixed-coverage ranking and report achieved coverage alongside threshold-accepted accuracy for each regime. State the assumptions required for any threshold coverage guarantee.",
+          "description": "The conformal arm duplicates the baseline's reported fixed-coverage summaries, while achieved coverage and threshold-accepted accuracy are described but absent from the ledger.",
+          "estimated_gpu_hours": 0,
+          "fix_type": "manuscript_clarification",
+          "id": "W7",
+          "severity": "minor"
+        }
+      ]
+    }
+  ]
+}

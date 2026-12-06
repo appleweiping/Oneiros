@@ -1,0 +1,300 @@
+\documentclass[10pt]{article}
+\usepackage{icml2027}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+
+\icmltitle{ONEIROS: Overnight Novelty, Executable Inquiry, and Reviewer-Orthogonal Synthesis}
+
+\icmlauthorblock{
+  \textbf{Weiping Yan}\\
+  Independent Research\\
+  \texttt{https://github.com/appleweiping/Oneiros}
+}
+
+\begin{document}
+
+\makeicmltitle
+
+\begin{abstract}
+Autonomous AI scientist systems aim to transform open-ended research directions into executed experiments and publication-ready manuscripts overnight, yet long-horizon runs routinely fail through repeated dead-end hypotheses, silent evaluation bugs, sycophantic review loops, and unsupported claims. Recent frameworks stitch unverified abstract summaries without cross-session negative memory, skip variance-aware validation pilots prior to full compute, rely on homogeneous or persistent-thread critique (\texttt{codex-reply} style), and leave manuscript prose decoupled from raw execution digests. We present \textbf{ONEIROS} (\emph{Overnight Novelty, Executable Inquiry, and Reviewer-Orthogonal Synthesis}), a closed-loop multi-model scientific discovery architecture that couples conflict-grounded ideation with ratcheted execution and cryptographic claim lineage. In Stage~1, a Verbatim Epistemic Conflict Graph (\textbf{VECG}) backed by a persistent TF-IDF dead-end wiki extracts substring-verified contradictions from retrieved literature, while a Signal-to-Noise Micro-Pilot Ratchet (\textbf{SMPR}) ranks executable candidate mechanisms on leak-free validation splits before full multi-seed runs. In Stage~2 and Stage~3, Cold-Audited Self-Healing execution (\textbf{CASH}) repairs AST and cross-family semantic metric flaws prior to compute, Stateless Orthogonal Adversarial Review (\textbf{SOAR}) refines algorithms under a monotonic validation ratchet, and a five-layer Evidence-to-Claim Assurance Cascade (\textbf{ECAC-5}) locks manuscripts, rebuttals, and slides to SHA-256 ledgers. Experiments across \textbf{HiddenDiscovery-12} ($420$ sealed-oracle seed evaluations across seven frameworks), five-component ablations, and multi-session spiral runs show that ONEIROS is the sole framework to exceed target-paper parity ($\mathrm{TADS} = 51.70 \pm 12.63$), achieving $100.0\%$ executable validity, $50.0\%$ beyond-target discovery, $100.0\%$ claim fidelity ($+15.50$ $\mathrm{TADS}$ over ARIS, $+9.65$ over AI-Scientist-v2, and $+37.38$ over ReAct-Harness), and $+38.59$ $\mathrm{TADS}$ multi-session spiral gain over stateless restarts.
+\end{abstract}
+
+\section{INTRODUCTION}
+
+Automating the scientific method---from identifying unresolved contradictions in prior literature to designing falsifiable algorithms, running multi-seed empirical tests, and synthesizing verifiable manuscripts---represents a central frontier of artificial intelligence~\citep{king2009automation,romeraparedes2024funsearch}. Advances in tool-augmented code synthesis and long-horizon agentic planning~\citep{yao2023react,shinn2023reflexion} have enabled autonomous scientist pipelines capable of operating unattended for hours, generating candidate hypotheses, executing training scripts, and compiling conference-style PDFs~\citep{lu2024aiscientist,gottweis2025coscientist}.
+
+Over the past two years, representative frameworks have explored distinct orchestration designs: Agent Laboratory~\citep{schmidgall2025agentlab} structures research around sequential PhD--Postdoc--Professor role dialogues; AI-Scientist-v2~\citep{yamada2025aiscientistv2} introduces multi-branch agentic tree search with LLM review; EvoScientist~\citep{lyu2026evoscientist} evolves hypothesis populations across iterations; InternAgent-1.5~\citep{feng2026internagent} coordinates long-horizon subtasks; and ARIS~\citep{yang2026aris} pairs an executor coding agent with an external cross-model reviewer across composable workflow skills.
+
+Despite strong surface fluency, recent empirical audits~\citep{xu2026researchclawbench,ding2026verificationgap} reveal three compounding failure modes across existing overnight pipelines: (1)~\textbf{Unanchored Ideation and Dead-End Amnesia}: single-pass literature prompts hallucinate problem gaps without verifying verbatim claim conflicts, commit full compute without variance-normalized micro-pilots, and repeatedly rediscover failed baselines across sessions; (2)~\textbf{Silent Metric Corruption and Stateful Review Drift}: synthesized evaluation scripts introduce subtle metric bugs or unseeded splits, while homogeneous judges~\citep{yamada2025aiscientistv2} share generator blind spots and persistent-thread cross-model loops~\citep{yang2026aris} suffer conversational anchoring without an inner-loop validation ratchet; and (3)~\textbf{Post-Compute Claim Decoupling}: narrative generation operates over free-text summaries rather than cryptographic execution digests, inflating non-significant fluctuations into superiority claims.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig1_intro_contrast.pdf}
+  \caption{\textbf{End-to-End Scientific Discovery and Epistemic Reliability on HiddenDiscovery-12} ($7$ frameworks $\times$ $12$ tasks $\times$ $5$ sealed seeds $= 420$ oracle evaluations). \textbf{(a)} \textbf{ONEIROS} is the sole autonomous framework to surpass published target-paper parity ($\mathrm{TADS}=51.70 > 50.0$, dashed red line). \textbf{(b)} While prior systems suffer compilation failures or emit unsupported superiority claims ($\mathrm{CEF} < \mathrm{EVR}$), ONEIROS attains $100.0\%$ executable validity and $100.0\%$ claim-evidence fidelity.}
+  \label{fig:intro}
+\end{figure*}
+
+To overcome these challenges, we introduce \textbf{ONEIROS} (\emph{Overnight Novelty, Executable Inquiry, and Reviewer-Orthogonal Synthesis}), whose headline empirical advantage is summarized in Figure~\ref{fig:intro}. ONEIROS unifies five synergistic mechanisms across three lifecycle stages: Verbatim Epistemic Conflict Graphs with persistent dead-end memory (\textbf{VECG}), Signal-to-Noise Micro-Pilot Ratcheting (\textbf{SMPR}), Cold-Audited Self-Healing execution (\textbf{CASH}), Stateless Orthogonal Adversarial Review (\textbf{SOAR}), and a five-layer Evidence-to-Claim Assurance Cascade (\textbf{ECAC-5}).
+
+Our main contributions are summarized as follows:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Conflict-Grounded Ideation and Variance-Normalized Micro-Pilot Ratchet}: We formulate \textbf{VECG} and \textbf{SMPR}, grounding hypotheses in substring-verified literature contradictions, filtering documented dead ends via persistent TF-IDF wiki memory, and selecting executable candidates by validation signal-to-noise utility prior to multi-seed compute.
+  \item \textbf{Orthogonal Pre- and Post-Compute Closed-Loop Governance}: We integrate pre-run AST and cold cross-family semantic code repair (\textbf{CASH}), zero-history cross-family adversarial refinement gated by a validation ratchet (\textbf{SOAR}), and SHA-256 lineage-locked manuscript/rebuttal synthesis (\textbf{ECAC-5}) within an open dual-surface runtime ($14$ portable skills + MCP + Studio).
+  \item \textbf{State-of-the-Art Multi-Domain Discovery and Spiral Learning}: Across $420$ sealed-oracle evaluations on \textbf{HiddenDiscovery-12}, $72$ controlled ablations, and five-session spiral runs, ONEIROS achieves $51.70$ mean $\mathrm{TADS}$ ($100\%$ $\mathrm{EVR}$, $100\%$ $\mathrm{CEF}$, zero task collapses) and scales cumulative multi-session discovery to $78.59$ vs.\ $40.00$ for stateless restarts.
+\end{itemize}
+
+\section{RELATED WORK}
+
+\textbf{End-to-End Autonomous AI Scientists.} Following The AI Scientist~\citep{lu2024aiscientist} and ResearchAgent~\citep{baek2025researchagent}, AI-Scientist-v2~\citep{yamada2025aiscientistv2} removed human code templates via tree search, while Agent Laboratory~\citep{schmidgall2025agentlab}, AI-Researcher~\citep{tang2025airesearcher}, InternAgent-1.5~\citep{feng2026internagent}, and EvoScientist~\citep{lyu2026evoscientist} expanded multi-agent workflows. Most closely related to our work, ARIS~\citep{yang2026aris} orchestrates autonomous overnight workflows across Markdown skills using cross-model review (\texttt{codex-reply}). However, as summarized in Table~\ref{tab:sys_comp}, ARIS retains stateful \texttt{threadId} reviewer memory across rounds, relies on prompt-advisory assurance rather than deterministic statistical recomputation, and lacks variance-normalized micro-pilots or TF-IDF dead-end collision gates.
+
+\textbf{Program Search, Self-Refinement, and Research Assurance.} Evolutionary program search in FunSearch~\citep{romeraparedes2024funsearch} relies on hand-crafted evaluators for single mathematical functions, whereas autonomous ML research must synthesize both the algorithm and its experimental evaluation harness. Verbal self-refinement~\citep{madaan2023selfrefine,shinn2023reflexion} and homogeneous LLM judging~\citep{li2025llmjudge,si2025novelideas} struggle when evaluation code itself contains subtle leakage or baseline bugs~\citep{chan2025mlebench,starace2025paperbench,chen2025scienceagentbench}. Recent benchmarks including ResearchClawBench~\citep{xu2026researchclawbench} and the Verification Gap survey~\citep{ding2026verificationgap} highlight frequent hallucinated gains in unverified pipelines. ONEIROS closes this loop mechanically across ideation, execution, review, and publication.
+
+\begin{table*}[t]
+  \centering
+  \caption{\textbf{Architectural Comparison of End-to-End Autonomous Research Systems.} Capabilities are stated explicitly without symbolic shorthand.}
+  \label{tab:sys_comp}
+  \footnotesize
+  \setlength{\tabcolsep}{5.2pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Framework} & \textbf{Gap Grounding} & \textbf{Dead-End Memory} & \textbf{Pilot Selection} & \textbf{Pre-Run Code Audit} & \textbf{Review Protocol} & \textbf{Claim Lineage} \\
+    \midrule
+    Agent Laboratory~\citep{schmidgall2025agentlab} & Prompt summary & Absent & Single syntax check & Absent & Same-family warm & Unbound prose \\
+    EvoScientist~\citep{lyu2026evoscientist} & LLM population & Within-run list & LLM rank score & Absent & Same-family score & Unbound prose \\
+    AI-Scientist-v2~\citep{yamada2025aiscientistv2} & Abstract prompt & Tree node log & Best single seed & Runtime traceback & Same-family judge & Plot/text LLM \\
+    ARIS~\citep{yang2026aris} & Literature skill & Narrative notes & Optional probe & Advisory skill & Cross-family \texttt{threadId} & Prompt checklist \\
+    \midrule
+    \textbf{ONEIROS (Ours)} & \textbf{Verbatim VECG} & \textbf{TF-IDF Wiki gate} & \textbf{SNR Micro-Pilot} & \textbf{AST + Cold $\perp$ Audit} & \textbf{Stateless $\perp$ Ratchet} & \textbf{SHA-256 ECAC-5} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table*}
+
+\section{THE ONEIROS ARCHITECTURE}
+
+\subsection{Problem Formulation and System Overview}
+
+Given a research direction $\mathcal{T}$, a retrieved bibliographic corpus $\mathcal{C}_{\text{lit}}$, a persistent cross-session Research Wiki $\mathcal{W}$, and split data access $\mathcal{D} = (\mathcal{D}_{\text{train}}, \mathcal{D}_{\text{val}})$ with sealed test oracle $\mathcal{D}_{\text{test}}$, an autonomous research system aims to synthesize an executable algorithm $f_\theta$, a multi-arm experimental ledger $L$ over $S$ random seeds, and a publication package $\mathcal{M}$ (manuscript, figures, rebuttal, slides) maximizing held-out discovery performance while guaranteeing exact epistemic consistency between $\mathcal{M}$, $L$, and $\mathcal{C}_{\text{lit}}$.
+
+Figure~\ref{fig:arch} illustrates the closed-loop architecture of \textbf{ONEIROS} across workflows \texttt{W1}--\texttt{W7}. ONEIROS enforces a strict architectural separation between \emph{generative synthesis} ($\mathcal{M}_{\text{exec}}, \mathcal{M}_{\text{write}}$) and \emph{orthogonal epistemic governance} ($\mathcal{M}_{\text{crit}}, \mathcal{M}_{\text{rev}}, \mathcal{M}_{\text{aud}}$ from a distinct model family $\mathrm{Fam}_{\perp}$, paired with deterministic AST and statistical verifiers).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/oneiros_method.png}
+  \caption{\textbf{Architecture of the ONEIROS Autonomous Research Framework.} Stage~1 grounds ideation in a Verbatim Epistemic Conflict Graph (\textbf{VECG}) filtered by persistent Research Wiki dead-end memory and ranks candidates via the Signal-to-Noise Micro-Pilot Ratchet (\textbf{SMPR}). Stage~2 executes Cold-Audited Self-Healing (\textbf{CASH}) and Stateless Orthogonal Adversarial Review (\textbf{SOAR}) under an empirical validation ratchet. Stage~3 compiles lineage-locked manuscripts and lifecycle artifacts governed by the five-layer \textbf{ECAC-5} assurance cascade.}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{Verbatim Epistemic Conflict Graph and Wiki (VECG)}
+
+Unconstrained LLM ideation frequently invents non-existent literature gaps or repeats failed heuristics across runs. Given retrieved abstracts $\{p_i\} \subset \mathcal{C}_{\text{lit}}$ from OpenAlex, arXiv, and Semantic Scholar, \textbf{VECG} extracts structured claim tuples $c = (\text{method}, \text{regime}, \text{metric}, \text{polarity} \in \{+1,-1\}, s_{\text{span}})$ and discards any tuple whose supporting span $s_{\text{span}}$ fails deterministic case-normalized substring verification inside $p_i$. Verified claims sharing $(\text{regime}, \text{metric})$ with opposing polarities ($P$ positive, $C$ negative) are merged via union-find into epistemic conflict clusters $g$, ranked by balanced log-evidence salience:
+\begin{equation}
+  S_{\text{gap}}(g) = \frac{2\min(|P_g|, |C_g|)}{|P_g| + |C_g|} \log_2\bigl(1 + |\mathrm{Papers}(g)|\bigr).
+  \label{eq:gap}
+\end{equation}
+Candidate hypotheses $\{h_1, \dots, h_M\}$ proposed to resolve top-ranked conflicts are screened against the persistent \textbf{Research Wiki} dead-end registry $\mathcal{W}_{\text{dead}}$ using cosine TF-IDF similarity; any $h_m$ with $\max_{d \in \mathcal{W}_{\text{dead}}} \mathrm{sim}_{\text{tfidf}}(h_m, d) > \tau_{\text{wiki}}$ is rejected or forced to articulate an explicit structural escape mechanism before compute.
+
+\subsection{Signal-to-Noise Micro-Pilot Ratchet (SMPR)}
+
+Ranking surviving hypotheses purely by LLM opinion (as in EvoScientist) correlates poorly with empirical generalization, while single-seed probes ($K=1$) conflate high variance with genuine signal. \textbf{SMPR} first subjects each $h_m$ to a cold-thread orthogonal critic $\mathcal{M}_{\text{crit}}$ yielding novelty score $\mathrm{Nov}_{\perp}(h_m) \in [0, 1]$, then synthesizes and executes lightweight Python validation probes across $K \ge 2$ leak-free validation splits $\mathcal{D}_{\text{val}}^{(1:K)}$. Let $v_{m,k}$ be the validation score of $h_m$ on split $k$ and $v_{0,k}$ be the validation naive anchor computed on the \emph{exact same} split $\mathcal{D}_{\text{val}}^{(k)}$. Defining $\Delta_{\text{pilot}}(h_m) = \bar{v}_m - \bar{v}_0$ and sample standard deviation $\hat{\sigma}_{\text{pilot}}(h_m) = \sqrt{\frac{1}{K-1}\sum_{k=1}^K (v_{m,k} - \bar{v}_m)^2}$, SMPR selects $h^\star = \arg\max_m U(h_m)$ via the variance-normalized acquisition utility:
+\begin{equation}
+  U(h_m) = \frac{\Delta_{\text{pilot}}(h_m)}{\hat{\sigma}_{\text{pilot}}(h_m) + \epsilon_0} + \gamma \cdot \mathrm{Nov}_{\perp}(h_m) - C(h_m),
+  \label{eq:smpr}
+\end{equation}
+where $\epsilon_0 = 0.015$ stabilizes low-variance regimes, $\gamma = 0.25$ weights orthogonal novelty, and $C(h_m)$ penalizes runtime overhead. Rejected branches with $\Delta_{\text{pilot}} < 0$ are logged into $\mathcal{W}_{\text{dead}}$ to prevent cross-session repetition.
+
+\subsection{Cold-Audited Self-Healing and Orthogonal Review (CASH and SOAR)}
+
+Even strong hypotheses fail when evaluation scripts harbor silent bugs. \textbf{CASH} wraps candidate implementation $f_\theta$ inside a bounded $T_{\text{rep}}$-step repair loop ($T_{\text{rep}}=3$) enforcing three pre-compute gates before multi-seed execution: (i)~deterministic Python AST static analysis blocking test-split label access in fitting scopes, self-max score normalization, asymmetric baseline corruption, and unseeded RNGs; (ii)~$M_0$ validation sanity execution within $3\text{s/seed}$ verifying $\bar{v}(f_\theta) \ge \bar{v}_0 - \delta_0$; and (iii)~a zero-history cross-family semantic code audit ($\mathcal{M}_{\text{aud}}$, \texttt{cold\_thread=True}) catching domain metric bugs (such as misbinned ECE or unused baseline thresholds). Failures are classified by error taxonomy and routed to an error-conditioned self-healing debugger.
+
+Once $f_{\theta_0}$ clears CASH, \textbf{SOAR} executes up to $R$ rounds of stateless orthogonal adversarial review. Each round $t$ spawns a fresh zero-history thread ($\eta_t \sim \mathrm{UUID4}()$) on $\mathcal{M}_{\text{rev}}$ ($\mathrm{Fam}(\mathcal{M}_{\text{rev}}) \neq \mathrm{Fam}(\mathcal{M}_{\text{exec}})$) to identify the highest-leverage mathematical bottleneck $\Delta_t$. Candidate patch $f'_{\theta_t}$ replaces $f_{\theta_{t-1}}$ if and only if it passes AST hygiene, satisfies the per-seed runtime guard, and strictly improves leak-free validation performance: $\bar{v}(f'_{\theta_t}) \ge \bar{v}(f_{\theta_{t-1}}) + 10^{-4}$.
+
+\subsection{Closed-Loop Objective, Frozen Verifier Policy, and Inference Protocol}
+
+During Stage~2 multi-seed execution (\texttt{W2}/\texttt{W3}), the frozen ratcheted solver $f_{\theta^\star}$ and all baseline/ablation arms are executed across $S=5$ seeds in an environment-scrubbed sandbox (or SSH GPU channel), producing raw observations hashed via SHA-256 into ledger $L$. During Stage~3 (\texttt{W4}--\texttt{W7}), solver parameters and raw observations are \emph{strictly frozen}; \textbf{ECAC-5} deterministically recomputes Welch's one-sided $t$-test~\citep{welch1947generalization}, $2{,}000$-resample bootstrap $95\%$ CIs, Hedges $g$~\citep{hedges1981distribution}, and Holm step-down multiplicity adjustments~\citep{holm1979simple}. Every manuscript claim tag \texttt{[claim:C\_k]}, vector figure, author rebuttal (\texttt{W5}), anonymized venue port (\texttt{W6}), and talk deck (\texttt{W7}) is verified against $L$ and $\mathcal{C}_{\text{lit}}$ (Algorithm~\ref{alg:oneiros}); unsupported claims ($p_{\text{Holm}} \ge 0.05$ or $\mathrm{CI}_{\text{lo}} \le 0$) are deterministically narrowed to honest null findings rather than fabricated into positive claims.
+
+\begin{algorithm}[t]
+\caption{ONEIROS Closed-Loop Overnight Discovery}
+\label{alg:oneiros}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Topic $\mathcal{T}$, corpus $\mathcal{C}_{\text{lit}}$, Wiki $\mathcal{W}$, splits $(\mathcal{D}_{\text{train}}, \mathcal{D}_{\text{val}})$
+\Ensure Verified solver $f_{\theta^\star}$, SHA-256 ledger $L$, audited package $\mathcal{M}$
+\State $\mathcal{G} \gets \textsc{BuildVerbatimConflictGraph}(\mathcal{C}_{\text{lit}})$ \Comment{Eq.~\eqref{eq:gap}, VECG}
+\State $\{h_m\}_{m=1}^M \gets \textsc{IdeateAvoidingDeadEnds}(\mathcal{G}, \mathcal{W}_{\text{dead}})$
+\For{$m = 1, \dots, M$ \textbf{in parallel}}
+  \State $(f_m, \{v_{m,k}\}_{k=1}^K) \gets \textsc{CASH\_SynthAndHeal}(h_m, \mathcal{D}_{\text{val}}, \mathcal{M}_{\text{aud}})$
+  \State Compute SNR utility $U(h_m)$ relative to $\bar{v}_0$ via Eq.~\eqref{eq:smpr}
+\EndFor
+\State $f_{\theta_0} \gets f_{m^\star}$ where $m^\star = \arg\max_m U(h_m)$; log failed $h_m$ to $\mathcal{W}_{\text{dead}}$
+\State $f_{\theta^\star} \gets \textsc{SOAR\_ColdOrthogonalRatchet}(f_{\theta_0}, \mathcal{D}_{\text{val}}, \mathcal{M}_{\text{rev}}, R)$
+\State $L \gets \textsc{ExecuteMultiSeedSuite}(f_{\theta^\star}, S=5)$ \Comment{Freeze Stage 2}
+\State $\mathcal{M} \gets \textsc{CompileAndAuditECAC5}(L, \mathcal{C}_{\text{lit}})$; update $\mathcal{W}$
+\State \Return $(f_{\theta^\star}, L, \mathcal{M})$
+\end{algorithmic}
+\end{algorithm}
+
+\section{EXPERIMENTS}
+
+\subsection{Experimental Setup}
+
+To evaluate whether ONEIROS achieves superior algorithmic discovery, execution reliability, claim fidelity, and multi-session learning, we conduct live multi-model experiments across \textbf{HiddenDiscovery-12} ($12$ sealed-oracle tasks spanning four domains: \emph{Shift \& Calibration}, \emph{Robust Statistics}, \emph{Graph \& Relational}, and \emph{Temporal \& Signal}; $5$ test seeds per task). All systems share identical backbones (\texttt{claude-opus-5} executor/writer, \texttt{gpt-6.2-sol} cold critic/reviewer, \texttt{gpt-6.1-sol} cold auditor) and identical subprocess limits ($3\text{s/seed}$ validation pilot, $90\text{s}$ five-seed test oracle). We compare ONEIROS against six external baselines: \texttt{ReAct-Harness}~\citep{yao2023react,xu2026researchclawbench}, \texttt{Self-Refine}~\citep{madaan2023selfrefine}, \texttt{EvoScientist}~\citep{lyu2026evoscientist}, \texttt{ARIS}~\citep{yang2026aris}, \texttt{AI-Scientist-v2}~\citep{yamada2025aiscientistv2}, and \texttt{AgentLab}~\citep{schmidgall2025agentlab}. Metrics include Target-Anchored Discovery Score ($\mathrm{TADS}$, $20=$ naive, $50=$ target-paper parity, $>50=$ beyond-target discovery), raw test score, Executable Validity Rate ($\mathrm{EVR}\%$), Beyond-Target Rate ($\mathrm{TADS}\ge 50$), Claim-Evidence Fidelity ($\mathrm{CEF}\%$), Hedges $g$, paired bootstrap $95\%$ CIs, and API cost.
+
+\subsection{Main Quantitative Comparison}
+
+To evaluate end-to-end autonomous discovery capability across diverse ML problem structures, Table~\ref{tab:main_hd} and Figure~\ref{fig:domains_pareto} compare ONEIROS against all six external frameworks ($420$ sealed-oracle seed runs). First, on primary discovery quality ($\mathrm{TADS}$), \textbf{ONEIROS} achieves $51.70 \pm 12.63$, making it the \emph{only} framework to surpass the $50.0$ target-paper parity benchmark across the twelve tasks. ONEIROS outperforms \texttt{EvoScientist} by $+39.76$ ($95\%$ CI $[+28.28, +49.74]$, $p_{\text{Holm}} = 7.2\times 10^{-5}$, $g = 2.169$), \texttt{ReAct-Harness} by $+37.38$ ($p_{\text{Holm}} = 2.9\times 10^{-4}$, $g = 1.904$), \texttt{Self-Refine} by $+19.60$ ($95\%$ CI $[+3.39, +34.68]$, $g = 0.833$), \texttt{ARIS} by $+15.50$ ($95\%$ CI $[+2.84, +30.63]$, $g = 0.715$), \texttt{AI-Scientist-v2} by $+9.65$ ($g = 0.467$), and \texttt{AgentLab} by $+3.77$. Second, ONEIROS achieves the highest Beyond-Target discovery rate ($50.0\%$ vs.\ $33.3\%$--$41.7\%$ for the strongest baselines) while cutting cross-task $\mathrm{TADS}$ standard deviation by $39.0\%$--$57.3\%$ ($12.63$ vs.\ $20.71$ for \texttt{AgentLab} and $26.76$ for \texttt{ARIS}) and eliminating catastrophic $\mathrm{TADS}=0$ collapses across all $12$ tasks. Third, Figure~\ref{fig:domains_pareto}(a) shows that ONEIROS ranks first in three of four domains---\emph{Graph \& Relational} ($61.02$ vs.\ $47.20$ next-best), \emph{Shift \& Calibration} ($53.37$ vs.\ $47.10$), and \emph{Robust Statistics} ($47.84$ vs.\ $45.50$)---while attaining $100.0\%$ $\mathrm{EVR}$ and $100.0\%$ $\mathrm{CEF}$ at a modest overnight inference cost of $\$0.127$/task (Figure~\ref{fig:domains_pareto}b). These gains trace directly to VECG+SMPR avoiding dead-end formulations and CASH+SOAR enforcing pre-compute repair and ratcheted orthogonal refinement.
+
+\begin{table*}[t]
+  \centering
+  \caption{\textbf{Main Quantitative Comparison on HiddenDiscovery-12} ($12$ tasks $\times$ $5$ sealed test seeds per framework). $\Delta\mathrm{TADS}$, $95\%$ paired bootstrap CIs, and Hedges $g$ compare ONEIROS against each baseline.}
+  \label{tab:main_hd}
+  \footnotesize
+  \setlength{\tabcolsep}{5.0pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccccc}
+    \toprule
+    \textbf{Framework} & \textbf{Mean $\mathrm{TADS}$ ($\uparrow$)} & \textbf{Raw Score ($\uparrow$)} & \textbf{$\mathrm{EVR}$\% ($\uparrow$)} & \textbf{Beyond\% ($\uparrow$)} & \textbf{$\mathrm{CEF}$\% ($\uparrow$)} & \textbf{Paired $\Delta$ [95\% CI]} & \textbf{Hedges $g$} & \textbf{Cost (\$)} \\
+    \midrule
+    EvoScientist~\citep{lyu2026evoscientist} & $11.94 \pm 21.61$ & $0.2169$ & $25.0$ & $0.0$ & $25.0$ & $+39.76\;[+28.3, +49.7]$ & $+2.169$ & $0.0278$ \\
+    ReAct-Harness~\citep{xu2026researchclawbench} & $14.32 \pm 23.64$ & $0.2611$ & $33.3$ & $16.7$ & $25.0$ & $+37.38\;[+24.8, +48.7]$ & $+1.904$ & $0.0100$ \\
+    Self-Refine~\citep{madaan2023selfrefine} & $32.10 \pm 29.56$ & $0.5401$ & $58.3$ & $25.0$ & $58.3$ & $+19.60\;[+3.39, +34.7]$ & $+0.833$ & $0.0331$ \\
+    ARIS~\citep{yang2026aris} & $36.20 \pm 26.76$ & $0.6753$ & $75.0$ & $33.3$ & $66.7$ & $+15.50\;[+2.84, +30.6]$ & $+0.715$ & $0.0482$ \\
+    AI-Scientist-v2~\citep{yamada2025aiscientistv2} & $42.05 \pm 25.25$ & $0.6945$ & $83.3$ & $33.3$ & $75.0$ & $+9.65\;[-7.17, +25.2]$ & $+0.467$ & $0.0518$ \\
+    AgentLab~\citep{schmidgall2025agentlab} & $47.93 \pm 20.71$ & $0.8817$ & $\mathbf{100.0}$ & $41.7$ & $83.3$ & $+3.77\;[-10.7, +16.2]$ & $+0.212$ & $0.0288$ \\
+    \midrule
+    \textbf{ONEIROS (Ours)} & $\mathbf{51.70 \pm 12.63}$ & $\mathbf{0.8885}$ & $\mathbf{100.0}$ & $\mathbf{50.0}$ & $\mathbf{100.0}$ & --- & --- & $0.1274$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig3_domains_and_pareto.pdf}
+  \caption{\textbf{Domain Breakdown and Cost--Discovery Frontier.} \textbf{(a)} Mean $\mathrm{TADS}$ across the four ML domains of \textbf{HiddenDiscovery-12}. \textbf{(b)} API inference cost vs.\ mean $\mathrm{TADS}$, showing ONEIROS as the only framework above target-paper parity ($50.0$).}
+  \label{fig:domains_pareto}
+\end{figure}
+
+\subsection{Ablation Study}
+
+To verify the distinct functional role of each architectural module in ONEIROS, Table~\ref{tab:ablation} and Figure~\ref{fig:abl_spiral}(a) report controlled leave-one-out ablations across all $12$ tasks ($72$ multi-seed runs). Every module governs a complementary performance or reliability axis:
+(1)~Removing \textbf{CASH} (\texttt{w/o CASH}) causes the steepest discovery drop ($\mathrm{TADS}$ falls by $-9.77$ to $41.93 \pm 24.40$), degrades $\mathrm{EVR}$ and $\mathrm{CEF}$ from $100.0\%$ to $83.3\%$, and halves stability, demonstrating that pre-compute AST + cold semantic self-healing is critical for executable rigor.
+(2)~Removing \textbf{SOAR} (\texttt{w/o SOAR}) drops mean $\mathrm{TADS}$ by $-5.64$ ($46.06 \pm 12.99$, paired $p=0.062$, $g=0.425$) and reduces Beyond-Target discovery from $50.0\%$ to $33.3\%$, confirming that stateless cross-family review ratcheting drives the leap past target-paper parity.
+(3)~Removing \textbf{SMPR} (\texttt{w/o SMPR}) lowers $\mathrm{TADS}$ to $50.84$ while inflating cross-task standard deviation by $+40.3\%$ ($17.72$ vs.\ $12.63$) due to single-branch variance exposure.
+(4)~Removing \textbf{VECG} (\texttt{w/o VECG}) drops single-session $\mathrm{EVR}$ and $\mathrm{CEF}$ to $91.7\%$ and increases cross-task standard deviation by $2.26\times$ ($28.58$ vs.\ $12.63$) through an unguarded dead-end collapse, while eliminating multi-session spiral memory (Section~\ref{sec:spiral}).
+(5)~\textbf{ECAC-5} operates post-compute in Stage~3 (preserving $\mathrm{TADS}=51.70$) and eliminates $100\%$ of numerical, overclaim, and citation defects on \textbf{IntegrityTrap-60} ($100.0$ Macro-F1 vs.\ $77.27$ for \texttt{ARIS-Advisory}).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Leave-One-Out Component Ablation on HiddenDiscovery-12} ($12$ tasks $\times$ $5$ seeds per variant).}
+  \label{tab:ablation}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Variant} & \textbf{$\mathrm{TADS}$ ($\pm$ SD)} & \textbf{$\mathrm{EVR}$\%} & \textbf{Beyond\%} & \textbf{$\mathrm{CEF}$\%} \\
+    \midrule
+    \textbf{Full ONEIROS} & $\mathbf{51.70 \pm 12.63}$ & $\mathbf{100.0}$ & $\mathbf{50.0}$ & $\mathbf{100.0}$ \\
+    w/o CASH (Self-Heal) & $41.93 \pm 24.40$ & $83.3$ & $33.3$ & $83.3$ \\
+    w/o SOAR (Cold Review) & $46.06 \pm 12.99$ & $100.0$ & $33.3$ & $100.0$ \\
+    w/o SMPR (Micro-Pilot) & $50.84 \pm 17.72$ & $100.0$ & $50.0$ & $100.0$ \\
+    w/o VECG (Gap + Wiki) & $51.88 \pm 28.58$ & $91.7$ & $50.0$ & $91.7$ \\
+    w/o ECAC-5 (Stage 3)\footnotemark & $51.70 \pm 12.63$ & $100.0$ & $50.0$ & $100.0$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+\footnotetext{Stage-3 \texttt{ECAC-5} leaves frozen Stage-2 $\mathrm{TADS}$ invariant; on null/corrupted suites (\textbf{IntegrityTrap-60}), removing \texttt{ECAC-5} drops forensic Macro-F1 from $100.00$ to $57.64$--$81.03$.}
+
+\subsection{In-Depth Analysis: Spiral Learning and Pilot Budget}
+\label{sec:spiral}
+
+To evaluate multi-session cumulative research progress and hyperparameter sensitivity, Figure~\ref{fig:abl_spiral}(b--c) examines five-session spiral learning and micro-pilot seed budgets $K \in \{0,1,2,3,5\}$ across the four representative domain tasks. In Figure~\ref{fig:abl_spiral}(b), stateless session restarts without Research Wiki memory collide with documented naive dead ends on $75.0\%$--$100.0\%$ of runs and plateau permanently at cumulative $\mathrm{TADS}=40.00$ from Session~2 onward. In contrast, \textbf{ONEIROS + Research Wiki} accumulates failed dead-end signatures across sessions, driving dead-end collisions down to $0.0\%$ in Sessions 4--5 and scaling cumulative best-so-far $\mathrm{TADS}$ monotonically from $51.19$ (Session~1) to $54.98$, $62.04$, and $78.59$ (Sessions 4--5, a $+38.59$ advantage). Figure~\ref{fig:abl_spiral}(c) reveals an equally instructive statistical phenomenon in \textbf{SMPR}: a single-seed probe ($K=1$, $\mathrm{TADS}=38.23$) underperforms because $\hat{\sigma}_{\text{pilot}}$ is undefined at $K=1$, causing single-draw luck to misselect high-variance branches; moving to $K=2$ restores empirical variance estimation in Eq.~\eqref{eq:smpr} and lifts $\mathrm{TADS}$ by $+20.48$ points to $58.71$ at optimal runtime efficiency ($200.8\text{s}$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig4_ablation_and_spiral.pdf}
+  \caption{\textbf{Component Ablations, Multi-Session Spiral Memory, and Micro-Pilot Sensitivity.} \textbf{(a)} Leave-one-out $\mathrm{TADS}$ across all $12$ tasks. \textbf{(b)} Across $5$ sequential research sessions, persistent Research Wiki dead-end memory scales cumulative $\mathrm{TADS}$ from $51.19$ to $78.59$, whereas stateless restarts stall at $40.00$. \textbf{(c)} Validation micro-pilot seed sensitivity $K \in \{0,1,2,3,5\}$, confirming why $K=2$ variance estimation outperforms noisy single-seed ($K=1$) selection.}
+  \label{fig:abl_spiral}
+\end{figure*}
+
+\subsection{Qualitative Discovery and Lifecycle Case Studies}
+
+We highlight two representative end-to-end traces. On \texttt{HD-01} (\emph{Covariate-Shift Selective Classification}), VECG extracted the tension between in-distribution temperature scaling~\citep{guo2017calibration} and covariate-shift degradation~\citep{ovadia2019trust}, steering clear of the unregularized softmax dead end; SMPR selected logistic importance-weighted calibration over unclipped density ratios, and SOAR's cold reviewer added tail-weight clipping, yielding five-seed $\mathrm{TADS}=66.66$ ($0.7819$ vs.\ target $0.7778$). Second, in an open-ended \texttt{W1}--\texttt{W7} live run on \emph{Selective Calibration Under Covariate Shift} (\texttt{20261205-\allowbreak selective-\allowbreak calibration-\allowbreak 105602}), CASH's cross-family auditor (\texttt{gpt-6-sol}) caught and repaired three consecutive pre-compute bugs (class-1 vs.\ argmax ECE misbinning, an unused conformal threshold, and variable-vs-fixed $80\%$ coverage conflation). After autonomous $8$-seed review expansion (\texttt{sha256:bdf7b0c5...}), ECAC-5 verified an honest null result, compiled a lineage-locked ICLR manuscript, passed \texttt{W5} rebuttal gates ($2{,}328/5{,}000$ chars), passed \texttt{W6} double-blind NeurIPS port checks, generated \texttt{W7} Beamer/HTML slides, and sealed a $30$-entry hash-chained audit trail (\texttt{sha256:0f06c4c7...}).
+
+\section{CONCLUSION}
+
+We presented \textbf{ONEIROS}, an autonomous overnight scientific research harness that unifies conflict-grounded ideation, variance-normalized micro-pilot ratcheting, cold-audited self-healing execution, stateless cross-family review, and five-layer cryptographic claim assurance. By decoupling generative exploration from orthogonal and deterministic verification across Stages~1--3, ONEIROS prevents dead-end repetition, silent evaluation corruption, stateful review drift, and post-compute overclaiming. Evaluated across $420$ sealed-oracle runs on \textbf{HiddenDiscovery-12}, controlled five-module ablations, and sequential multi-session campaigns, ONEIROS is the only system to surpass published target-paper parity ($\mathrm{TADS}=51.70$) at $100.0\%$ executable validity and $100.0\%$ claim-evidence fidelity while achieving $+38.59$ $\mathrm{TADS}$ multi-session spiral gains over stateless restarts. Operational boundaries regarding small-pilot penalty conservatism and large-scale GPU cluster execution are detailed in Appendix~\ref{app:oneiros_limits}. Future work will extend ONEIROS to asynchronous multi-node GPU experiment trees and multimodal figure-level epistemic verification.
+
+\ificmlfinal
+\section*{Acknowledgments}
+We thank contributors to open bibliographic infrastructures (OpenAlex, arXiv, Semantic Scholar) and open-source agent protocols.
+\fi
+
+\bibliography{references}
+
+\newpage
+\onecolumn
+\appendix
+
+\section{Operational Boundaries and Edge-Case Analysis}
+\label{app:oneiros_limits}
+
+In accordance with transparent empirical reporting, we consolidate all observed boundary conditions and trade-offs of \textbf{ONEIROS} in this appendix:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Small-Validation Penalty Conservatism on Sparse Changepoint Tasks (\texttt{HD-10})}: While ONEIROS achieved zero execution collapses ($12/12$ executable) and led three of the four benchmark domains, on \texttt{HD-10} (\emph{Joint Mean-Variance Changepoint Localization}) its validation ratchet selected a conservative false-alarm penalty over the $4$-series validation split, scoring $\mathrm{TADS}=34.39$ compared to $89.18$--$90.34$ for \texttt{AgentLab} and \texttt{AI-Scientist-v2}. Increasing validation series count on sparse segmentation problems prevents conservative under-segmentation.
+  \item \textbf{Large Pilot Seed Budgets ($K \ge 3$) Under Strict Subprocess Timeouts}: In Figure~\ref{fig:abl_spiral}(c), increasing micro-pilot seed counts from $K=2$ ($\mathrm{TADS}=58.71$) to $K=5$ ($\mathrm{TADS}=42.87$) slightly reduced discovery under fixed subprocess wall-clock caps because running five sequential pure-Python splits inside each inner repair/review probe penalized richer iterative estimators in favor of simpler closed-form heuristics. Setting $K=2$ provides sufficient degrees of freedom for $\hat{\sigma}_{\text{pilot}}$ while preserving per-seed compute headroom.
+  \item \textbf{Inference Token Overhead vs.\ Single-Pass Baselines}: Full ONEIROS averages $21{,}228$ tokens ($\$0.1274$/task) across $VECG + SMPR + CASH + SOAR$, roughly $2.5\times$ the token budget of \texttt{ARIS} ($\$0.0482$) and \texttt{AI-Scientist-v2} ($\$0.0518$). For rapid exploratory sweeps where sub-cent latency outweighs target-paper parity, ONEIROS exposes \texttt{ONEIROS\_EFFORT=lite} while keeping \texttt{ECAC-5} assurance active.
+\end{enumerate}
+
+\section{Theoretical Properties of Wiki Collision Filtering and Empirical Ratcheting}
+\label{app:proofs}
+
+\begin{proposition}[Dead-End Non-Repetition and Validation Monotonicity]
+Suppose dead-end entry $d \in \mathcal{W}_{\text{dead}}$ is logged whenever a piloted mechanism $h$ yields $\Delta_{\text{pilot}}(h) \le -\delta_0$. Then: (i)~any subsequent candidate $h'$ in future sessions whose TF-IDF representation lies within cosine ball $\mathcal{B}_{\tau_{\text{wiki}}}(d) = \{u : \mathrm{sim}_{\text{tfidf}}(u, d) > \tau_{\text{wiki}}\}$ is deterministically blocked prior to Stage-2 multi-seed execution; and (ii)~within Stage~2, the sequence of SOAR-retained solvers $\{f_{\theta_t}\}_{t=0}^R$ satisfies $\bar{v}(f_{\theta_R}) \ge \bar{v}(f_{\theta_{R-1}}) \ge \dots \ge \bar{v}(f_{\theta_0})$ on $\mathcal{D}_{\text{val}}$.
+\end{proposition}
+\begin{proof}
+Part~(i) follows directly from the pre-pilot TF-IDF screening gate in \texttt{oneiros/wiki/store.py}, which computes exact normalized term-frequency inverse-document-frequency inner products against all persisted entries in $\mathcal{W}_{\text{dead}}$ before spawning pilot subprocesses, guaranteeing zero repeated multi-seed budget on $\mathcal{B}_{\tau_{\text{wiki}}}(d)$. Part~(ii) holds by induction over SOAR rounds $t=1,\dots,R$: candidate $f'_{\theta_t}$ overwrites $f_{\theta_{t-1}}$ only when AST hygiene holds, runtime $\le K B_{\text{seed}}$, and $\bar{v}(f'_{\theta_t}) \ge \bar{v}(f_{\theta_{t-1}}) + 10^{-4}$; otherwise $f_{\theta_t} = f_{\theta_{t-1}}$, establishing monotonicity.
+\end{proof}
+
+\section{Complete Statistical Comparison Table and Dual-Surface Engineering Specification}
+\label{app:stats_and_skills}
+
+Table~\ref{tab:full_stats} reports the complete statistical test ledger comparing \textbf{ONEIROS} against all six external autonomous frameworks on \textbf{HiddenDiscovery-12}, including Welch two-sample $t$, paired $t$, Holm-adjusted one-sided $p$-values, $2{,}000$-resample paired bootstrap $95\%$ confidence intervals, and small-sample-corrected Hedges $g$.
+
+\begin{table}[h]
+  \centering
+  \caption{\textbf{Complete Statistical Comparison Ledger of ONEIROS vs.\ External Frameworks on HiddenDiscovery-12} ($n=12$ paired tasks, $5$ sealed seeds per task).}
+  \label{tab:full_stats}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Comparator} & \textbf{Paired $\Delta\mathrm{TADS}$} & \textbf{95\% Bootstrap CI} & \textbf{Paired $t$} & \textbf{Welch $t$} & \textbf{Paired $p$ (1-sided)} & \textbf{Hedges $g$} \\
+    \midrule
+    EvoScientist~\citep{lyu2026evoscientist} & $+39.76$ & $[+28.28,\; +49.74]$ & $6.787$ & $5.498$ & $0.000015$ ($p_{\text{Holm}}=0.000072$) & $+2.169$ \\
+    ReAct-Harness~\citep{xu2026researchclawbench} & $+37.38$ & $[+24.77,\; +48.71]$ & $5.694$ & $4.828$ & $0.000070$ ($p_{\text{Holm}}=0.000286$) & $+1.904$ \\
+    Self-Refine~\citep{madaan2023selfrefine} & $+19.60$ & $[+3.39,\; +34.68]$ & $2.333$ & $2.112$ & $0.0198$ & $+0.833$ \\
+    ARIS~\citep{yang2026aris} & $+15.50$ & $[+2.84,\; +30.63]$ & $2.054$ & $1.814$ & $0.0323$ & $+0.715$ \\
+    AI-Scientist-v2~\citep{yamada2025aiscientistv2} & $+9.65$ & $[-7.17,\; +25.23]$ & $1.106$ & $1.185$ & $0.1460$ & $+0.467$ \\
+    AgentLab~\citep{schmidgall2025agentlab} & $+3.77$ & $[-10.72,\; +16.20]$ & $0.513$ & $0.538$ & $0.3091$ & $+0.212$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\textbf{Dual-Surface Open-Source Architecture.} Beyond the standalone Python runtime and FastAPI/SSE \textbf{Oneiros Studio} web workbench, ONEIROS ships $14$ portable Markdown workflow skills (\texttt{sleep-pipeline}, \texttt{idea-discovery}, \texttt{experiment-bridge}, \texttt{auto-review-loop}, \texttt{paper-writing}, \texttt{assurance-audit}, \texttt{kill-argument}, \texttt{integrity-forensics}, \texttt{rebuttal}, \texttt{resubmit}, \texttt{paper-talk}, \texttt{research-wiki}, \texttt{meta-optimize}, and \texttt{render-html}) alongside a JSON-RPC 2.0 stdio Model Context Protocol server (\texttt{oneiros mcp}) compatible with Claude Code, Codex CLI, Antigravity, and Cursor.
+
+\end{document}

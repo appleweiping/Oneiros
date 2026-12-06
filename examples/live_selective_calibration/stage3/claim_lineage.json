@@ -1,0 +1,142 @@
+[
+  {
+    "claim_id": "C1",
+    "metrics": {
+      "ci_95": [
+        -0.01641,
+        0.0112
+      ],
+      "claim_id": "C1",
+      "comparator": "max_softmax_baseline",
+      "comparator_mean": 0.82214,
+      "comparison_type": "vs_baseline",
+      "directed_gain": -0.00286,
+      "hedges_g": -0.1814,
+      "higher_is_better": true,
+      "metric": "selective_acc_80",
+      "p_holm": 1.0,
+      "p_one_sided": 0.646483,
+      "treatment": "la_iwts",
+      "treatment_mean": 0.81927,
+      "verdict": "not_supported",
+      "welch_t": -0.3837
+    },
+    "result_sha256": "sha256:bdf7b0c5756ee4fb75983f9ac0be5e698db53bfc2af8f5d7555596782b79b76c",
+    "scope": "confirmatory_baseline",
+    "script_sha256": "sha256:1168926d0432777739212bd008f0d1e55b8d8512b8fc312385e1ff8bb2cce043",
+    "statement": "la_iwts vs max_softmax_baseline on selective_acc_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95% CI [-0.0164, +0.0112], Holm p = 1, Hedges g = -0.18)",
+    "verdict": "not_supported"
+  },
+  {
+    "claim_id": "C2",
+    "metrics": {
+      "ci_95": [
+        -0.01641,
+        0.01042
+      ],
+      "claim_id": "C2",
+      "comparator": "global_temp_scaling",
+      "comparator_mean": 0.82214,
+      "comparison_type": "vs_baseline",
+      "directed_gain": -0.00286,
+      "hedges_g": -0.1814,
+      "higher_is_better": true,
+      "metric": "selective_acc_80",
+      "p_holm": 1.0,
+      "p_one_sided": 0.646483,
+      "treatment": "la_iwts",
+      "treatment_mean": 0.81927,
+      "verdict": "not_supported",
+      "welch_t": -0.3837
+    },
+    "result_sha256": "sha256:bdf7b0c5756ee4fb75983f9ac0be5e698db53bfc2af8f5d7555596782b79b76c",
+    "scope": "confirmatory_baseline",
+    "script_sha256": "sha256:1168926d0432777739212bd008f0d1e55b8d8512b8fc312385e1ff8bb2cce043",
+    "statement": "la_iwts vs global_temp_scaling on selective_acc_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95% CI [-0.0164, +0.0104], Holm p = 1, Hedges g = -0.18)",
+    "verdict": "not_supported"
+  },
+  {
+    "claim_id": "C3",
+    "metrics": {
+      "ci_95": [
+        -0.01641,
+        0.01016
+      ],
+      "claim_id": "C3",
+      "comparator": "conformal_margin_baseline",
+      "comparator_mean": 0.82214,
+      "comparison_type": "vs_baseline",
+      "directed_gain": -0.00286,
+      "hedges_g": -0.1814,
+      "higher_is_better": true,
+      "metric": "selective_acc_80",
+      "p_holm": 1.0,
+      "p_one_sided": 0.646483,
+      "treatment": "la_iwts",
+      "treatment_mean": 0.81927,
+      "verdict": "not_supported",
+      "welch_t": -0.3837
+    },
+    "result_sha256": "sha256:bdf7b0c5756ee4fb75983f9ac0be5e698db53bfc2af8f5d7555596782b79b76c",
+    "scope": "confirmatory_baseline",
+    "script_sha256": "sha256:1168926d0432777739212bd008f0d1e55b8d8512b8fc312385e1ff8bb2cce043",
+    "statement": "la_iwts vs conformal_margin_baseline on selective_acc_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95% CI [-0.0164, +0.0102], Holm p = 1, Hedges g = -0.18)",
+    "verdict": "not_supported"
+  },
+  {
+    "claim_id": "C4",
+    "metrics": {
+      "ci_95": [
+        -0.01641,
+        0.01172
+      ],
+      "claim_id": "C4",
+      "comparator": "ablation_1_set_0",
+      "comparator_mean": 0.82214,
+      "comparison_type": "vs_ablation",
+      "directed_gain": -0.00286,
+      "hedges_g": -0.1814,
+      "higher_is_better": true,
+      "metric": "selective_acc_80",
+      "p_holm": 0.646483,
+      "p_one_sided": 0.646483,
+      "treatment": "la_iwts",
+      "treatment_mean": 0.81927,
+      "verdict": "not_supported",
+      "welch_t": -0.3837
+    },
+    "result_sha256": "sha256:bdf7b0c5756ee4fb75983f9ac0be5e698db53bfc2af8f5d7555596782b79b76c",
+    "scope": "component_ablation",
+    "script_sha256": "sha256:1168926d0432777739212bd008f0d1e55b8d8512b8fc312385e1ff8bb2cce043",
+    "statement": "la_iwts vs ablation_1_set_0 on selective_acc_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95% CI [-0.0164, +0.0117], Holm p = 0.6465, Hedges g = -0.18)",
+    "verdict": "not_supported"
+  },
+  {
+    "claim_id": "C5",
+    "metrics": {
+      "ci_95": [
+        -0.01458,
+        0.0151
+      ],
+      "claim_id": "C5",
+      "comparator": "ablation_2_set_exponential_kernel_",
+      "comparator_mean": 0.81849,
+      "comparison_type": "vs_ablation",
+      "directed_gain": 0.00078,
+      "hedges_g": 0.0447,
+      "higher_is_better": true,
+      "metric": "selective_acc_80",
+      "p_holm": 0.463016,
+      "p_one_sided": 0.463016,
+      "treatment": "la_iwts",
+      "treatment_mean": 0.81927,
+      "verdict": "positive_trend",
+      "welch_t": 0.0945
+    },
+    "result_sha256": "sha256:bdf7b0c5756ee4fb75983f9ac0be5e698db53bfc2af8f5d7555596782b79b76c",
+    "scope": "component_ablation",
+    "script_sha256": "sha256:1168926d0432777739212bd008f0d1e55b8d8512b8fc312385e1ff8bb2cce043",
+    "statement": "la_iwts vs ablation_2_set_exponential_kernel_ on selective_acc_80: 0.8193 vs 0.8185 (directed delta +0.0008, 95% CI [-0.0146, +0.0151], Holm p = 0.463, Hedges g = 0.04)",
+    "verdict": "positive_trend"
+  }
+]

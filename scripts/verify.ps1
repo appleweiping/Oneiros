@@ -1,63 +1,21 @@
-param(
-    [switch]$SkipUi
-)
-
 $ErrorActionPreference = "Stop"
-$Root = Resolve-Path (Join-Path $PSScriptRoot "..")
-$VerificationFailure = $null
-$ProjectPython = Join-Path $Root ".venv\Scripts\python.exe"
-if ($env:EXANTE_VERIFY_PYTHON) {
-    $Python = $env:EXANTE_VERIFY_PYTHON
-} elseif (Test-Path -LiteralPath $ProjectPython) {
-    $Python = $ProjectPython
-} else {
-    $Python = "python"
-}
+$py = if ($env:ONEIROS_VERIFY_PYTHON) { $env:ONEIROS_VERIFY_PYTHON } else { "python" }
 
-function Invoke-ExternalGate {
-    param(
-        [Parameter(Mandatory = $true)][string]$Name,
-        [Parameter(Mandatory = $true)][scriptblock]$Command
-    )
-
-    & $Command
+function Invoke-Step([string]$Label, [scriptblock]$Action) {
+    Write-Host "==> $Label"
+    & $Action
     if ($LASTEXITCODE -ne 0) {
-        $gateExitCode = [int]$LASTEXITCODE
-        $failure = [System.InvalidOperationException]::new(
-            "$Name failed with exit code $gateExitCode"
-        )
-        $failure.Data["ExitCode"] = $gateExitCode
-        throw $failure
+        throw "Step failed ($LASTEXITCODE): $Label"
     }
 }
 
-Push-Location $Root
-try {
-    Invoke-ExternalGate "Python dependency consistency" { & $Python -m pip check }
-    Invoke-ExternalGate "Python dependency audit" { & $Python -m pip_audit --skip-editable }
-    Invoke-ExternalGate "pytest" { & $Python -m pytest -q }
-    Invoke-ExternalGate "ruff check" { & $Python scripts\run_ruff.py check exante tests scripts }
-    Invoke-ExternalGate "ruff format" { & $Python scripts\run_ruff.py format --check exante tests scripts }
-    Invoke-ExternalGate "release scan" { & $Python scripts\release_scan.py }
-
-    if (-not $SkipUi) {
-        Invoke-ExternalGate "UI lint" { npm --prefix ui run lint }
-        Invoke-ExternalGate "UI build" { npm --prefix ui run build }
-        Invoke-ExternalGate "UI audit" {
-            npm --prefix ui audit --audit-level=low --registry=https://registry.npmjs.org
-        }
-    }
-} catch {
-    $VerificationFailure = $_
-} finally {
-    Pop-Location
-}
-
-if ($null -ne $VerificationFailure) {
-    $gateExitCode = $VerificationFailure.Exception.Data["ExitCode"]
-    if ($null -ne $gateExitCode) {
-        [Console]::Error.WriteLine($VerificationFailure.Exception.Message)
-        exit [int]$gateExitCode
-    }
-    throw $VerificationFailure
-}
+Invoke-Step "pytest"       { & $py -m pytest -q }
+Invoke-Step "ruff check"   { & $py scripts/run_ruff.py check oneiros tests scripts }
+Invoke-Step "ruff format"  { & $py scripts/run_ruff.py format --check oneiros tests scripts }
+Invoke-Step "release scan" { & $py scripts/release_scan.py }
+Invoke-Step "ui lint"      { npm --prefix ui run lint }
+Invoke-Step "ui build"     { npm --prefix ui run build }
+Invoke-Step "ui audit"     { npm --prefix ui audit --audit-level=low --registry=https://registry.npmjs.org }
+Invoke-Step "pip check"    { & $py -m pip check }
+Invoke-Step "pip-audit"    { & $py -m pip_audit --skip-editable }
+Invoke-Step "git diff"     { git diff --check }

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="346" viewBox="0 0 760 346">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="30" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#18222c">Secondary Metric: AURC Across Arms (lower is better)</text>
+<text x="24" y="48" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6773">Direct recomputation from multi-seed evaluation traces</text>
+<text x="228" y="84" text-anchor="end" font-family="monospace" font-size="12" fill="#1f2a35">ablation_1_set_0</text>
+<rect x="240" y="70" width="330.2" height="20" rx="3" fill="#b86b28" fill-opacity="0.85"/>
+<text x="578.2" y="84" font-family="monospace" font-size="11.5" fill="#18222c">0.1182</text>
+<text x="228" y="124" text-anchor="end" font-family="monospace" font-size="12" fill="#1f2a35">conformal_margin_baseline</text>
+<rect x="240" y="110" width="330.2" height="20" rx="3" fill="#6b7785" fill-opacity="0.85"/>
+<text x="578.2" y="124" font-family="monospace" font-size="11.5" fill="#18222c">0.1182</text>
+<text x="228" y="164" text-anchor="end" font-family="monospace" font-size="12" fill="#1f2a35">global_temp_scaling</text>
+<rect x="240" y="150" width="330.2" height="20" rx="3" fill="#6b7785" fill-opacity="0.85"/>
+<text x="578.2" y="164" font-family="monospace" font-size="11.5" fill="#18222c">0.1182</text>
+<text x="228" y="204" text-anchor="end" font-family="monospace" font-size="12" fill="#1f2a35">max_softmax_baseline</text>
+<rect x="240" y="190" width="330.2" height="20" rx="3" fill="#6b7785" fill-opacity="0.85"/>
+<text x="578.2" y="204" font-family="monospace" font-size="11.5" fill="#18222c">0.1182</text>
+<text x="228" y="244" text-anchor="end" font-family="monospace" font-size="12" fill="#1f2a35">la_iwts</text>
+<rect x="240" y="230" width="351.5" height="20" rx="3" fill="#1e7e6c" fill-opacity="0.85"/>
+<text x="599.5" y="244" font-family="monospace" font-size="11.5" fill="#18222c">0.1258</text>
+<text x="228" y="284" text-anchor="end" font-family="monospace" font-size="12" fill="#1f2a35">ablation_2_set_exponential_kernel_</text>
+<rect x="240" y="270" width="364.4" height="20" rx="3" fill="#b86b28" fill-opacity="0.85"/>
+<text x="612.4" y="284" font-family="monospace" font-size="11.5" fill="#18222c">0.1305</text>
+</svg>

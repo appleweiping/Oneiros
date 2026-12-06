@@ -1,14 +1,14 @@
-# ExAnte
+# Oneiros Makefile
 
 PY ?= python
-SRC = exante tests scripts
+SRC = oneiros tests scripts
 
-.PHONY: help install test lint format release-scan ui-lint ui-build ui-audit verify demo clean
+.PHONY: help install demo sleep test lint format release-scan ui-lint ui-build ui-audit verify clean
 
 help:
-	@echo "make install       install exante + dev extras, copy .env.example"
-	@echo "make demo          offline end-to-end demo on synthetic data"
-	@echo "make test          run the test suite"
+	@echo "make install       install oneiros + dev extras, copy .env.example"
+	@echo "make demo          run end-to-end showcase demo (real Python execution)"
+	@echo "make test          run pytest suite"
 	@echo "make lint          ruff check + format check"
 	@echo "make verify        full release gate (tests, lint, scan, UI lint/build/audit, pip-audit)"
 
@@ -17,7 +17,7 @@ install:
 	cp -n .env.example .env || true
 
 demo:
-	exante demo
+	oneiros demo
 
 test:
 	$(PY) -m pytest -q

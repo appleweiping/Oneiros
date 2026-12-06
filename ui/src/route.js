@@ -1,44 +1,58 @@
-// Minimal hash router: #/settings, #/runs/<id>, #/runs/<id>/<tab>.
+// Hash-based router for Oneiros Studio (#/, #/wiki, #/system, #/runs/<id>/<tab>).
 
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 
-export const TABS = [
-  { id: 'conjecture', label: 'Conjecture' },
-  { id: 'prereg', label: 'Pre-registration' },
-  { id: 'ledger', label: 'Ledger' },
-  { id: 'report', label: 'Report' },
+export const RUN_TABS = [
+  { id: 'discovery', label: 'Discovery (W1)' },
+  { id: 'experiments', label: 'Experiments (W2)' },
+  { id: 'reviews', label: 'Review Loop (W3)' },
+  { id: 'manuscript', label: 'Manuscript & Figures (W4)' },
+  { id: 'assurance', label: 'Assurance (4-Layer)' },
+  { id: 'lifecycle', label: 'Lifecycle (W5-W7)' },
   { id: 'journal', label: 'Journal' },
-  { id: 'verify', label: 'Verify' },
 ]
 
-const TAB_IDS = new Set(TABS.map((t) => t.id))
+const VALID_TAB_IDS = new Set(RUN_TABS.map((t) => t.id))
 
-function subscribe(callback) {
-  window.addEventListener('hashchange', callback)
-  return () => window.removeEventListener('hashchange', callback)
-}
-
-function getHash() {
-  return window.location.hash
-}
-
-export function parseRoute(hash) {
-  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
-  if (parts[0] === 'settings') return { view: 'settings' }
-  if (parts[0] === 'runs' && parts[1]) {
-    return { view: 'run', runId: parts[1], tab: TAB_IDS.has(parts[2]) ? parts[2] : null }
+export function parseHash(rawHash) {
+  const cleaned = String(rawHash || '')
+    .replace(/^#\/?/, '')
+    .trim()
+  if (!cleaned) {
+    return { view: 'launch', runId: null, tab: null }
   }
-  return { view: 'home' }
+  const parts = cleaned.split('/').filter(Boolean)
+  if (parts[0] === 'wiki') {
+    return { view: 'wiki', runId: null, tab: null }
+  }
+  if (parts[0] === 'system') {
+    return { view: 'system', runId: null, tab: null }
+  }
+  if (parts[0] === 'runs' && parts[1]) {
+    const runId = decodeURIComponent(parts[1])
+    const candidateTab = parts[2] ? decodeURIComponent(parts[2]) : 'discovery'
+    const tab = VALID_TAB_IDS.has(candidateTab) ? candidateTab : 'discovery'
+    return { view: 'run', runId, tab }
+  }
+  return { view: 'launch', runId: null, tab: null }
+}
+
+export function runHref(runId, tab = 'discovery') {
+  return `#/runs/${encodeURIComponent(runId)}/${encodeURIComponent(tab)}`
+}
+
+export function navigateTo(hash) {
+  window.location.hash = hash
 }
 
 export function useRoute() {
-  return parseRoute(useSyncExternalStore(subscribe, getHash, () => ''))
-}
+  const [route, setRoute] = useState(() => parseHash(window.location.hash))
 
-export function runHref(runId, tab) {
-  return `#/runs/${encodeURIComponent(runId)}${tab ? `/${tab}` : ''}`
-}
+  useEffect(() => {
+    const onHash = () => setRoute(parseHash(window.location.hash))
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
 
-export function navigate(href) {
-  window.location.hash = href.replace(/^#/, '')
+  return route
 }

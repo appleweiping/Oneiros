@@ -1,0 +1,80 @@
+[
+  {
+    "abstract": "Bayesian neural networks (BNNs) promise improved generalization under covariate shift by providing principled probabilistic representations of epistemic uncertainty. However, weight-based BNNs often struggle with high computational complexity of large-scale architectures and datasets. Node-based BNNs have recently been introduced as scalable alternatives, which induce epistemic uncertainty by multiplying each hidden node with latent random variables, while learning a point-estimate of the weights. In this paper, we interpret these latent noise variables as implicit representations of simple and domain-agnostic data perturbations during training, producing BNNs that perform well under covariate shift due to input corruptions. We observe that the diversity of the implicit corruptions depends on the entropy of the latent variables, and propose a straightforward approach to increase the entropy of these variables during training. We evaluate the method on out-of-distribution image classification benchmarks, and show improved uncertainty estimation of node-based BNNs under covariate shift due to input perturbations. As a side effect, the method also provides robustness against noisy training labels.",
+    "authors": [
+      "Trung Trinh",
+      "Markus Heinonen",
+      "Luigi Acerbi",
+      "Samuel Kaski"
+    ],
+    "bibtex_key": "trinh202222060",
+    "doi": "",
+    "id": "arxiv:2206.02435",
+    "source": "arxiv",
+    "title": "Tackling covariate shift with node-based Bayesian neural networks",
+    "url": "https://arxiv.org/abs/2206.02435",
+    "venue": "arXiv",
+    "year": 2022
+  },
+  {
+    "abstract": "CIPM published the Supplement I for GUM in 2008 as not only an alternative approach to estimate the uncertainty for a given calibration measurement but also as a proper uncertainty estimation one, whenever any of the conditions imposed in GUM which must be satisfied does not hold [1, 2]. Before the introduction of the new approach in the Supplement I, namely Monte Carlo (MC) method, the GUM rules have been always applied even if in cases where the mentioned conditions were not fulfilled. After or even before the official introduction of this MC method, a number of published papers in uncertainty estimation by using MC method had been shown up, giving more insight for the ways the uncertainties estimated and also for the specific calibration measurements under investigation themselves [3 - 16]. However, in most of those published papers, the application conditions required before a method selection should be analyzed, in fact, has been ignored. In our uncertainty study for wavelength calibration by using beat frequency technique, the application conditions have not been ignored but analyzed carefully and it was found that a GUM application condition was unsatisfactory. However, all the MC method conditions for this calibration problem have been well fulfilled. A computer program was then coded [17] following the steps in the Supplement I. The resultant outputs showed difference in statistical nature and suggested to replace the MC method to the GUM one as soon as possible for this case.",
+    "authors": [
+      "Thang H. L.",
+      "Nguyen D. D.",
+      "Dung D. N."
+    ],
+    "bibtex_key": "l.201010122",
+    "doi": "",
+    "id": "arxiv:1012.2631",
+    "source": "arxiv",
+    "title": "Monte Carlo uncertainty estimation for wavelength calibration",
+    "url": "https://arxiv.org/abs/1012.2631",
+    "venue": "arXiv",
+    "year": 2010
+  },
+  {
+    "abstract": "A probabilistic model is said to be calibrated if its predicted probabilities match the corresponding empirical frequencies. Calibration is important for uncertainty quantification and decision making in safety-critical applications. While calibration of classifiers has been widely studied, we find that calibration is brittle and can be easily lost under minimal covariate shifts. Existing techniques, including domain adaptation ones, primarily focus on prediction accuracy and do not guarantee calibration neither in theory nor in practice. In this work, we formally introduce the problem of calibration under domain shift, and propose an importance sampling based approach to address it. We evaluate and discuss the efficacy of our method on both real-world datasets and synthetic datasets.",
+    "authors": [
+      "Anusri Pampari",
+      "Stefano Ermon"
+    ],
+    "bibtex_key": "pampari202020061",
+    "doi": "",
+    "id": "arxiv:2006.16405",
+    "source": "arxiv",
+    "title": "Unsupervised Calibration under Covariate Shift",
+    "url": "https://arxiv.org/abs/2006.16405",
+    "venue": "arXiv",
+    "year": 2020
+  },
+  {
+    "abstract": "This study proposes a linear approach for propagating uncertainties in the multiline thru-reflect-line (TRL) calibration method for vector network analyzers. The multiline TRL formulation we are proposing applies the law of uncertainty propagation as outlined in the ISO Guide to the Expression of Uncertainty in Measurement (GUM) to both measurement and model uncertainties. In addition, we conducted a Monte Carlo analysis using a combination of measured and synthetic data to model various uncertainties, such as additive noise, reflect asymmetry, line mismatch, and line length offset. The results of our linear uncertainty formulation demonstrate agreement with the Monte Carlo method and provide a more efficient means of assessing the uncertainty budget of the multiline TRL calibration.",
+    "authors": [
+      "Ziad Hatab",
+      "Michael Ernst Gadringer",
+      "Wolfgang Bösch"
+    ],
+    "bibtex_key": "hatab202323010",
+    "doi": "",
+    "id": "arxiv:2301.09126",
+    "source": "arxiv",
+    "title": "Propagation of Linear Uncertainties through Multiline Thru-Reflect-Line Calibration",
+    "url": "https://arxiv.org/abs/2301.09126",
+    "venue": "arXiv",
+    "year": 2023
+  },
+  {
+    "abstract": "Image-based environment perception is an important component especially for driver assistance systems or autonomous driving. In this scope, modern neuronal networks are used to identify multiple objects as well as the according position and size information within a single frame. The performance of such an object detection model is important for the overall performance of the whole system. However, a detection model might also predict these objects under a certain degree of uncertainty. [...] In this work, we examine the semantic uncertainty (which object type?) as well as the spatial uncertainty (where is the object and how large is it?). We evaluate if the predicted uncertainties of an object detection model match with the observed error that is achieved on real-world data. In the first part of this work, we introduce the definition for confidence calibration of the semantic uncertainty in the context of object detection, instance segmentation, and semantic segmentation. We integrate additional position information in our examinations to evaluate the effect of the object's position on the semantic calibration properties. Besides measuring calibration, it is also possible to perform a post-hoc recalibration of semantic uncertainty that might have turned out to be miscalibrated. [...] The second part of this work deals with the spatial uncertainty obtained by a probabilistic detection model. [...] We review and extend common calibration methods so that it is possible to obtain parametric uncertainty distributions for the position information in a more flexible way. In the last part, we demonstrate a possible use-case for our derived calibration methods in the context of object tracking. [...] We integrate our previously proposed calibration techniques and demonstrate the usefulness of semantic and spatial uncertainty calibration in a subsequent process. [...]",
+    "authors": [
+      "Fabian Küppers"
+    ],
+    "bibtex_key": "küppers202323020",
+    "doi": "",
+    "id": "arxiv:2302.02622",
+    "source": "arxiv",
+    "title": "Uncertainty Calibration and its Application to Object Detection",
+    "url": "https://arxiv.org/abs/2302.02622",
+    "venue": "arXiv",
+    "year": 2023
+  }
+]

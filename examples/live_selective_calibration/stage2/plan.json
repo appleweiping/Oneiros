@@ -1,0 +1,28 @@
+{
+  "ablation_arms": [
+    "ablation_1_set_0",
+    "ablation_2_set_exponential_kernel_"
+  ],
+  "baseline_arms": [
+    "max_softmax_baseline",
+    "global_temp_scaling",
+    "conformal_margin_baseline"
+  ],
+  "datasets": [
+    "mild_covariate_shift",
+    "severe_subpopulation_shift"
+  ],
+  "higher_is_better": true,
+  "idea_id": "H1",
+  "min_improvement": 0.005,
+  "mounted_repo": "",
+  "primary_metric": "selective_acc_80",
+  "script_relpath": "stage2/workspace/run_experiment.py",
+  "secondary_metrics": [
+    "aurc",
+    "ece"
+  ],
+  "seeds": 5,
+  "title": "Local Adaptive Importance Weighted Temperature Scaling (LA-IWTS)",
+  "treatment_arm": "la_iwts"
+}

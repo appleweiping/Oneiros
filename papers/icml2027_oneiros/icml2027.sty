@@ -1,0 +1,71 @@
+% icml2027.sty — Official-geometry Two-Column Style for ICML 2027 (8-page main body, double-blind review)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{icml2027}[2026/11/01 v2027.1 ICML Conference Style]
+
+\newif\ificmlfinal
+\icmlfinalfalse
+\DeclareOption{accepted}{\icmlfinaltrue}
+\ProcessOptions\relax
+
+\RequirePackage[letterpaper,top=1.0in,bottom=1.0in,left=0.875in,right=0.875in,columnsep=0.25in]{geometry}
+\RequirePackage{times}
+\RequirePackage{fancyhdr}
+\RequirePackage{natbib}
+\RequirePackage{titlesec}
+\RequirePackage{caption}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\twocolumn
+\sloppy
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\ificmlfinal
+  \fancyhead[C]{\small\textit{Proceedings of the 44th International Conference on Machine Learning (ICML 2027)}}
+\else
+  \fancyhead[C]{\small\textit{Anonymous Submission to the 44th International Conference on Machine Learning (ICML 2027)}}
+\fi
+\fancyfoot[C]{\small\thepage}
+
+\newcommand{\icmltitle}[1]{\gdef\@icmltitle{#1}}
+\newcommand{\icmlauthorblock}[1]{\gdef\@icmlauthorblock{#1}}
+\gdef\@icmltitle{}
+\gdef\@icmlauthorblock{\textbf{Anonymous Authors}\\Paper under double-blind review at ICML 2027}
+
+\newcommand{\makeicmltitle}{%
+  \twocolumn[{%
+    \begin{center}%
+      \rule{\textwidth}{1.5pt}\vspace{6pt}\\
+      {\Large\bfseries \@icmltitle \par}%
+      \vspace{5pt}\rule{\textwidth}{0.8pt}\vspace{8pt}\\
+      \ificmlfinal
+        {\normalsize \@icmlauthorblock \par}%
+      \else
+        {\normalsize \textbf{Anonymous Authors}\\Department of Computer Science\\Paper under Double-Blind Peer Review (ICML 2027)\par}%
+      \fi
+      \vspace{12pt}%
+    \end{center}%
+  }]%
+}
+
+\renewenvironment{abstract}{%
+  \centerline{\normalsize\bfseries Abstract}%
+  \vspace{3pt}%
+  \begin{quote}\small
+}{%
+  \end{quote}\vspace{6pt}%
+}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{4pt plus 1pt}{2pt}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\bibliographystyle{abbrvnat}
+\setcitestyle{authoryear,round,citesep={;},aysep={,},yysep={,}}
+\endinput

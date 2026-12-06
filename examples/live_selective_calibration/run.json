@@ -1,0 +1,40 @@
+{
+  "assurance_passed": true,
+  "created_at": "2026-12-05T23:25:04Z",
+  "execution_mode": "live_multi_model",
+  "latest_review_score": 3.0,
+  "mode": "discover",
+  "roles": {
+    "auditor": {
+      "family": "openai",
+      "model": "gpt-6-sol",
+      "provider": "compat"
+    },
+    "critic": {
+      "family": "openai",
+      "model": "gpt-6-astra",
+      "provider": "compat"
+    },
+    "executor": {
+      "family": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "provider": "compat"
+    },
+    "reviewer": {
+      "family": "openai",
+      "model": "gpt-6-astra",
+      "provider": "compat"
+    },
+    "writer": {
+      "family": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "provider": "compat"
+    }
+  },
+  "run_id": "20261205-selective-calibration-under-covariate-105602",
+  "selected_idea_id": "H1",
+  "status": "w4_completed",
+  "title": "Selective Calibration Under Covariate Shift",
+  "topic": "Selective classification and uncertainty calibration under covariate shift",
+  "updated_at": "2026-12-06T04:02:25Z"
+}

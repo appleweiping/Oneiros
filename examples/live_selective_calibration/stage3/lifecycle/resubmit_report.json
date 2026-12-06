@@ -1,0 +1,15 @@
+{
+  "all_passed": true,
+  "anonymity_layers": {
+    "author_header_anonymous": true,
+    "no_institutional_emails": true,
+    "no_overleaf_share_links": true,
+    "no_personal_github_urls": true,
+    "no_self_identifying_ack": true
+  },
+  "frozen_bib_intact": true,
+  "frozen_bib_sha256": "sha256:a64d86021df64b4640eee2b155fac15c666dc5a0d8511b5589b722a36dfd8bb7",
+  "isolated_dir": "stage3/lifecycle/resubmit_neurips",
+  "original_untouched": true,
+  "target_venue": "NeurIPS"
+}

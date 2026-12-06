@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="290" viewBox="0 0 760 290">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="28" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#18222c">Stateless Cold-Thread Cross-Family Review Trajectory</text>
+<text x="24" y="46" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6773">Reviewer: compat:gpt-6.2-sol | Target threshold: 7.2</text>
+<line x1="80" y1="203.8" x2="700" y2="203.8" stroke="#eaedf0" stroke-width="1"/>
+<text x="70" y="207.8" text-anchor="end" font-family="monospace" font-size="11" fill="#5b6773">5.0</text>
+<line x1="80" y1="174.7" x2="700" y2="174.7" stroke="#eaedf0" stroke-width="1"/>
+<text x="70" y="178.7" text-anchor="end" font-family="monospace" font-size="11" fill="#5b6773">6.0</text>
+<line x1="80" y1="145.5" x2="700" y2="145.5" stroke="#eaedf0" stroke-width="1"/>
+<text x="70" y="149.5" text-anchor="end" font-family="monospace" font-size="11" fill="#5b6773">7.0</text>
+<line x1="80" y1="116.3" x2="700" y2="116.3" stroke="#eaedf0" stroke-width="1"/>
+<text x="70" y="120.3" text-anchor="end" font-family="monospace" font-size="11" fill="#5b6773">8.0</text>
+<line x1="80" y1="87.2" x2="700" y2="87.2" stroke="#eaedf0" stroke-width="1"/>
+<text x="70" y="91.2" text-anchor="end" font-family="monospace" font-size="11" fill="#5b6773">9.0</text>
+<line x1="80" y1="139.7" x2="700" y2="139.7" stroke="#2b7a69" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline fill="none" stroke="#1b6ca8" stroke-width="3" points="80.0,233.0 700.0,233.0"/>
+<circle cx="80.0" cy="233.0" r="5.5" fill="#1b6ca8"/>
+<text x="80.0" y="221.0" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#18222c">3.50/10</text>
+<text x="80.0" y="257.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#32404d">Round 1 (nonce 73a32c)</text>
+<circle cx="700.0" cy="233.0" r="5.5" fill="#1b6ca8"/>
+<text x="700.0" y="221.0" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#18222c">3.00/10</text>
+<text x="700.0" y="257.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#32404d">Round 2 (nonce 6346f2)</text>
+</svg>

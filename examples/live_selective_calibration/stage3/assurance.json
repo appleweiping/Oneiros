@@ -1,0 +1,67 @@
+{
+  "journal_integrity": {
+    "entries": 24,
+    "head": "sha256:bb99a9536ffc569ea4986cc1506fd8197af3577f4eafe453581e0468a9627079",
+    "ok": true,
+    "problems": []
+  },
+  "layers": [
+    {
+      "checked_count": 1,
+      "findings": [],
+      "layer": 1,
+      "name": "experiment-audit",
+      "passed": true,
+      "repaired_count": 0,
+      "summary": "[compat:gpt-6.1-sol · cold=3f6b3220] No test-label leakage, hardcoded metrics, or artificial baseline crippling found. Calibration uses validation labels, metrics are computed from predictions, and all arms share the same base classifier and test data. Importance weighting uses unlabeled test features, making this a transductive evaluation. | script SHA verified"
+    },
+    {
+      "checked_count": 5,
+      "findings": [
+        "C1 (not_supported): la_iwts vs max_softmax_baseline on selective_acc_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95% CI [-0.0164, +0.0112], Holm p = 1, Hedges g = -0.18)",
+        "C2 (not_supported): la_iwts vs global_temp_scaling on selective_acc_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95% CI [-0.0164, +0.0104], Holm p = 1, Hedges g = -0.18)",
+        "C3 (not_supported): la_iwts vs conformal_margin_baseline on selective_acc_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95% CI [-0.0164, +0.0102], Holm p = 1, Hedges g = -0.18)",
+        "C4 (not_supported): la_iwts vs ablation_1_set_0 on selective_acc_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95% CI [-0.0164, +0.0117], Holm p = 0.6465, Hedges g = -0.18)",
+        "C5 (positive_trend): la_iwts vs ablation_2_set_exponential_kernel_ on selective_acc_80: 0.8193 vs 0.8185 (directed delta +0.0008, 95% CI [-0.0146, +0.0151], Holm p = 0.463, Hedges g = 0.04)"
+      ],
+      "layer": 2,
+      "name": "result-to-claim",
+      "passed": true,
+      "repaired_count": 0,
+      "summary": "Mapped 5 quantitative claim(s) from sha256:bdf7b0c5756e (0 statistically supported, 5 bounded/null after Holm adjustment)."
+    },
+    {
+      "checked_count": 15,
+      "findings": [
+        "abstract: '[claim:C1]' -> '[claim:C1 (non-significant)]'",
+        "abstract: '[claim:C2]' -> '[claim:C2 (non-significant)]'",
+        "abstract: '[claim:C3]' -> '[claim:C3 (non-significant)]'",
+        "abstract: '[claim:C4]' -> '[claim:C4 (non-significant)]'",
+        "introduction: '[claim:C1]' -> '[claim:C1 (non-significant)]'",
+        "introduction: '[claim:C2]' -> '[claim:C2 (non-significant)]'",
+        "introduction: '[claim:C3]' -> '[claim:C3 (non-significant)]'",
+        "introduction: '[claim:C4]' -> '[claim:C4 (non-significant)]'",
+        "discussion: '[claim:C1]' -> '[claim:C1 (non-significant)]'",
+        "discussion: '[claim:C2]' -> '[claim:C2 (non-significant)]'",
+        "discussion: '[claim:C3]' -> '[claim:C3 (non-significant)]'",
+        "discussion: '[claim:C4]' -> '[claim:C4 (non-significant)]'"
+      ],
+      "layer": 3,
+      "name": "paper-claim-audit",
+      "passed": true,
+      "repaired_count": 12,
+      "summary": "Verified claim tags against raw ledger; narrowed 12 overclaim phrase(s) to empirical scope."
+    },
+    {
+      "checked_count": 4,
+      "findings": [],
+      "layer": 4,
+      "name": "citation-audit",
+      "passed": true,
+      "repaired_count": 0,
+      "summary": "All 4 cited references verified against real retrieved metadata."
+    }
+  ],
+  "overall_passed": true,
+  "run_id": "20261205-selective-calibration-under-covariate-105602"
+}

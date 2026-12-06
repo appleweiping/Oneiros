@@ -1,0 +1,9 @@
+{
+  "checked_count": 1,
+  "findings": [],
+  "layer": 1,
+  "name": "experiment-audit",
+  "passed": true,
+  "repaired_count": 0,
+  "summary": "[compat:gpt-6.1-sol · cold=3f6b3220] No test-label leakage, hardcoded metrics, or artificial baseline crippling found. Calibration uses validation labels, metrics are computed from predictions, and all arms share the same base classifier and test data. Importance weighting uses unlabeled test features, making this a transductive evaluation."
+}

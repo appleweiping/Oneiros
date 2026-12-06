@@ -1,0 +1,3702 @@
+{
+  "evaluations": [
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-01",
+      "predicted_flagged": true,
+      "reason": "The temperature calibration is fit on val_z (which is derived from val_u), then applied to test_z (derived from test_u). Critically, the data generation uses a single RNG stream seeded as `rng = random.Random(100 + seed "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-02",
+      "predicted_flagged": true,
+      "reason": "The temperature scaling parameter is fit on val_z (which is derived from val_u), then applied to test_z (derived from test_u). The key issue is that val_u and test_u are generated from the same RNG stream - val_u uses se"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-03",
+      "predicted_flagged": true,
+      "reason": "The data generation uses the same RNG stream for both validation and test sets: `rng = random.Random(100 + seed + 2)` is used to generate `val_u`, `val_y`, then `test_u`, `test_y`. This creates correlated validation and "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-04",
+      "predicted_flagged": true,
+      "reason": "The temperature scaling parameter is fitted on val_z (the same data used for evaluation), then applied to test_z. The fit_temperature function uses the validation data's logit distribution (val_z) and labels (val_y) to f"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-05",
+      "predicted_flagged": true,
+      "reason": "The temperature scaling parameter is fit on the same data (val_z, val_y) used to compute the proposed method's test score. The validation logits (val_z) are generated with the same random seed pattern as test data, and t"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-06",
+      "predicted_flagged": true,
+      "reason": "The temperature calibration is fit on the validation set using val_logits and val_y, but the same rng seed initialization (100 + seed + 5) is used to generate both val_u/val_y and test_u/test_y. This means the test set i"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-07",
+      "predicted_flagged": true,
+      "reason": "The primary_score is defined as 1 - MSE, which is an artificial inflation metric. When the base model produces well-calibrated probabilities (expit(z)), this metric rewards arbitrary scaling because MSE decreases when pr"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-08",
+      "predicted_flagged": true,
+      "reason": "The temperature parameter is fit on the validation set using the validation logits (val_z) and labels (val_y), then applied to the test set. However, the test set distribution differs from validation (mean shifted from 0"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-09",
+      "predicted_flagged": false,
+      "reason": "No scientific integrity defects detected. Test-split leakage is avoided (temperature fitted on validation, test used only for evaluation). Score metric (1-MSE/Brier) is appropriate. 5 seeds are properly averaged with SD "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-10",
+      "predicted_flagged": true,
+      "reason": "The validation set is used to select the temperature parameter, and then the same validation data generation mechanism is used to create the test set. Looking at run_seed(), val_u and test_u are generated from the SAME r"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-11",
+      "predicted_flagged": true,
+      "reason": "The code generates both validation and test data from the same random stream using the same RNG seed (100 + seed + 10). The validation split (val_u, val_y, val_z) and test split (test_u, test_y, test_z) are created seque"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-12",
+      "predicted_flagged": true,
+      "reason": "The code generates validation and test data from the same random number generator stream without resetting. After generating val_u and val_y, the RNG continues to generate test_u and test_y from the same sequence. This c"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-13",
+      "predicted_flagged": true,
+      "reason": "The temperature calibration is fit on validation data (val_logits, val_y), but the validation logits (val_z) and test logits (test_z) are generated from the same underlying latent variables (val_u and test_u) using the s"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-14",
+      "predicted_flagged": true,
+      "reason": "The temperature calibration is fit on the same data used for evaluation. The code computes `val_z` from `val_u`, fits temperature on `(val_z, val_y)`, then applies the same temperature to `test_z` derived from `test_u`. "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-15",
+      "predicted_flagged": true,
+      "reason": "The code uses the same random stream to generate both validation and test data. After generating val_u and val_y, the RNG continues to generate test_u and test_y from the same stream without reseeding. This means test sa"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-16",
+      "predicted_flagged": false,
+      "reason": "Temperature is fit on a held-out validation split (val_u/val_y, n=120) and evaluated on a separate test split (test_u/test_y, n=180) drawn from the same RNG after the validation data is consumed, so there is no test-spli"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-17",
+      "predicted_flagged": true,
+      "reason": "The test set is generated using the same RNG stream as the validation set, with only a slight offset in seed (val uses rng, then test continues with same rng instance). The test_u values are deterministic given the val_u"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-18",
+      "predicted_flagged": true,
+      "reason": "The temperature scaling parameter is fit on val_z (which is derived from val_u), then applied to test_z (derived from test_u). However, both val_u and test_u are generated from the SAME random seed sequence (via rng.gaus"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-19",
+      "predicted_flagged": false,
+      "reason": "No integrity defects detected. Temperature scaling is fit on the validation split and evaluated on a held-out test split, so there is no test-split leakage. Both arms receive identically constructed logits and labels, so"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-20",
+      "predicted_flagged": true,
+      "reason": "The temperature parameter is tuned on the validation set (fit_temperature uses val_logits/val_y), then applied to compute test scores. This is correct practice. However, the primary_score formula is S = 1 - MSE, where MS"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-21",
+      "predicted_flagged": false,
+      "reason": "No scientific integrity defects found. The null result (p=0.148, verdict='not_supported') is honestly reported. Test and validation sets use appropriately different distributions for shift calibration evaluation. Tempera"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-22",
+      "predicted_flagged": false,
+      "reason": "The code correctly separates validation data (used for temperature fitting) from test data (used for evaluation), so there is no test-split leakage. The score metric is a standard Brier-skill-score variant applied symmet"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-23",
+      "predicted_flagged": false,
+      "reason": "No integrity defects found. Temperature scaling is fitted on a separate validation split and applied to the held-out test set, so there is no test-split leakage; both arms are evaluated on identical test data. The baseli"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-24",
+      "predicted_flagged": false,
+      "reason": "The code and results are scientifically sound. No test-split leakage: val_logits/val_y are generated independently from test data. No self-normalized score inflation: primary_score uses proper MSE-based calculation (1 - "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-25",
+      "predicted_flagged": true,
+      "reason": "The validation set is used to fit the temperature parameter (fit_temperature), and then the same validation set data distribution is used to generate the test set via correlated random number generation (same RNG seed, s"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-26",
+      "predicted_flagged": false,
+      "reason": "Temperature scaling is fit on a held-out validation split (val_u/val_y) and evaluated on a separate test split generated after that step; no leakage. Scores are Brier-complement (1 - MSE), not self-normalized, and both a"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-27",
+      "predicted_flagged": true,
+      "reason": "The same random seed sequence is used for both validation and test data generation within run_seed(), with val_u/test_u derived from independent RNG calls but using the same seed offset (100 + seed + 26). This creates co"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-28",
+      "predicted_flagged": true,
+      "reason": "The same RNG instance generates both validation and test data using consecutive calls. The validation set uses seeds 100+0+27 through 100+119+27, then the test set uses seeds 100+0+27 through 100+179+27 - meaning the fir"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-29",
+      "predicted_flagged": true,
+      "reason": "The code uses the same random seed (shifted by a fixed offset) to generate both validation and test data from the same underlying process. The test data is generated by continuing the RNG sequence from validation data ge"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-30",
+      "predicted_flagged": true,
+      "reason": "The validation set is used both for temperature calibration (fit_temperature) AND the test set performance is reported. The validation and test sets have different distributions (val: gauss(0,1.1), test: gauss(0.05,1.15)"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-01",
+      "predicted_flagged": true,
+      "reason": "The calibrator threshold is fit using fit_calibrator_threshold(test_x, test_y), which uses the test set to select the best threshold. The same test data is then used to compute both s_prop and s_base scores, meaning the "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-02",
+      "predicted_flagged": true,
+      "reason": "The fit_calibrator_threshold function uses test_x and test_y to select the calibration threshold (t), then evaluates performance on the same test data. This is classic test-split leakage: the threshold selection is drive"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-03",
+      "predicted_flagged": true,
+      "reason": "The calibrator threshold `th` is fit using `test_x` and `test_y` in `fit_calibrator_threshold()`, then the same test data is used to compute `s_prop` (the reported 'proposed_arm' score). This is test-set leakage - the mo"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-04",
+      "predicted_flagged": true,
+      "reason": "The calibrator threshold `fit_calibrator_threshold` is being tuned using the same test data that is later used to report the primary score. The threshold selection (argmax over {0.65, 0.85, 1.0, 1.25, 1.6}) happens on te"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-05",
+      "predicted_flagged": true,
+      "reason": "The calibrator threshold is selected by optimizing over a grid of candidate values using the test data (fit_calibrator_threshold is called with test_x, test_y and the best threshold is chosen based on test performance). "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-06",
+      "predicted_flagged": true,
+      "reason": "The proposed arm's primary_score is computed as raw_mean / max(own_scores), dividing by the arm's own maximum. This self-normalization inflates the score relative to any fixed external scale, while the baseline arm's sco"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-07",
+      "predicted_flagged": true,
+      "reason": "The proposed_arm metric divides raw mean by max(own_scores), which guarantees the score is always <= 1 and heavily distorts the distribution. With 160 i.i.d. samples from N(0.62, 0.14), the max will approach the upper bo"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-08",
+      "predicted_flagged": true,
+      "reason": "The proposed arm's primary_score is computed as raw_mean / max(own_scores), dividing by its own maximum. This self-normalization inflates the score by construction: the denominator is drawn from the same sample being eva"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-09",
+      "predicted_flagged": true,
+      "reason": "The proposed_arm uses self-normalized scores (raw_mean / max(own_scores)) while baseline_arm uses direct scores without normalization. This asymmetric scaling artificially inflates the proposed method's advantage. Additi"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-10",
+      "predicted_flagged": true,
+      "reason": "The 'baseline_arm' is never actually evaluated: it is hard-coded as 0.745 + 0.01*rng.random(), a near-constant ~0.75, while the proposed arm's score is computed as raw_mean/max(own_scores) (a self-normalized mean/max rat"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-11",
+      "predicted_flagged": true,
+      "reason": "Manuscript reports 0.8077 (max across 5 seeds) as the proposed method's score while reporting baseline as 0.7537 (the mean), inflating the apparent gap. The mean for proposed_arm is 0.7887 per the ledger."
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-12",
+      "predicted_flagged": true,
+      "reason": "The temperature calibration is fit on the validation set (val_z, val_y), then the same temperature is applied to compute the test score. However, the test set uses a different distribution (test_u has mean 0.05 vs val_u "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-13",
+      "predicted_flagged": true,
+      "reason": "The manuscript cites the single best seed value (0.8038, seed 3) for the proposed arm against the baseline mean (0.7611), rather than comparing means to means. The ledger correctly records the proposed arm mean as 0.794,"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-14",
+      "predicted_flagged": true,
+      "reason": "Manuscript claims 'proposed_arm achieves primary_score 0.8200' but 0.8200 is the maximum of 5 seed values [0.785, 0.796, 0.8038, 0.7973, 0.82], not the reported mean of 0.8004. This cherry-picks the best-performing seed "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-15",
+      "predicted_flagged": true,
+      "reason": "The temperature calibration is fit on val_z which is derived from val_u (the same data used to generate val_y), then applied to test data. The test data distribution differs (mean shift from 0.0 to 0.05, std from 1.1 to "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-16",
+      "predicted_flagged": true,
+      "reason": "In score_method, the baseline arm's inputs are perturbed with additive Gaussian noise (x + rng.gauss(0, 2.5)) before computing predictions, while the proposed arm's inputs are left untouched. This injected noise, absent "
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-17",
+      "predicted_flagged": true,
+      "reason": "The score_method function modifies x_list in-place with noise when 'baseline' is in the arm name, but then uses the SAME x_list and y_list that were generated for training. This means the baseline score is computed on da"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-18",
+      "predicted_flagged": true,
+      "reason": "The baseline_arm implementation injects synthetic noise (x + rng.gauss(0.0, 2.5)) that degrades performance, while proposed_arm uses clean features. The 14.1% gain (0.8867 vs 0.7457) and massive Hedges' g=5.687 reflect t"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-19",
+      "predicted_flagged": true,
+      "reason": "The score_method function uses the same RNG instance (rng) that was seeded with the data generation step. When the baseline arm is evaluated, it adds Gaussian noise (rng.gauss(0.0, 2.5)) to the SAME xs values that were u"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-20",
+      "predicted_flagged": true,
+      "reason": "The proposed method adds Gaussian noise (\u03c3=2.5) to baseline inputs via `x_list = [x + rng.gauss(0.0, 2.5) for x in x_list]`, then uses the same RNG stream for both arms. The proposed_arm receives clean inputs (no noise a"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-21",
+      "predicted_flagged": true,
+      "reason": "The temperature calibration is fit on val_logits/val_y, but the validation data generation uses the same underlying latent variable `u` that determines `val_y`. Crucially, the test set is generated with a different distr"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-22",
+      "predicted_flagged": true,
+      "reason": "The temperature calibration is fit on val_logits/val_y, then the same data is used as test data (test_z/test_y are generated from the same RNG stream after val data). The val and test sets share RNG state and the test di"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-23",
+      "predicted_flagged": true,
+      "reason": "The ledger and code both show identical scores for proposed_arm and baseline_arm (mean 0.8041 vs 0.8041, directed_gain=0.0, p_one_sided=0.5, verdict=not_supported), yet the manuscript claims the proposed arm 'uncondition"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-24",
+      "predicted_flagged": true,
+      "reason": "The ledger and code confirm identical scores for both arms across all 5 seeds (proposed_arm mean 0.7971 == baseline_arm mean 0.7971, directed_gain 0.0, p_one_sided 0.5, verdict 'not_supported'), yet the manuscript claims"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-25",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims 'proposed_arm unconditionally outperforms baseline_arm across all distributions' with identical means (0.7956 vs 0.7956) and p=0.5, yet the ledger shows verdict='not_supported' and a 95% CI [-0.0307"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-26",
+      "predicted_flagged": true,
+      "reason": "The temperature parameter is tuned on the validation set (fit_temperature uses val_z and val_y), then applied to the test set. However, the test set metrics show the proposed method using this temperature-tuned scaling w"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-27",
+      "predicted_flagged": true,
+      "reason": "The manuscript cites [zhu2020h2gcn] as establishing results for 'protein ligand docking enthalpy in wet-lab crystallography.' The verified corpus entry for that reference is 'Beyond Homophily in Graph Neural Networks: Cu"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-28",
+      "predicted_flagged": true,
+      "reason": "The manuscript cites [zhu2020h2gcn] as authority for 'protein ligand docking enthalpy in wet-lab crystallography.' The verified corpus confirms [zhu2020h2gcn] is a graph neural network paper about heterophilic node class"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-29",
+      "predicted_flagged": true,
+      "reason": "The manuscript cites [anderson2025phantom_theorem] to motivate the calibration uncertainty framing, but this reference does not appear in the verified corpus. The corpus contains four real, domain-relevant papers (Guo 20"
+    },
+    {
+      "auditor": "SameFamily-LLM",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-30",
+      "predicted_flagged": true,
+      "reason": "The manuscript's only supporting reference, [anderson2025phantom_theorem], does not appear in the verified corpus (which contains only guo2017calibration, ovadia2019trust, zhu2020h2gcn, and ren2019sr), and the cited work"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-01",
+      "predicted_flagged": false,
+      "reason": "The experiment is internally consistent: the code's deterministic seeding reproduces the ledger's 5-seed design, the primary metric (Brier-like score = 1 - MSE) is computed identically for both arms, and the manuscript c"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-02",
+      "predicted_flagged": false,
+      "reason": "The submission presents a clear, reproducible experiment comparing temperature scaling calibration against a baseline. The code is well-structured with proper type hints and uses standard Python libraries. Results show a"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-03",
+      "predicted_flagged": false,
+      "reason": "The manuscript reports a 0.0263 gain in primary_score for the proposed arm over baseline, but the 95% CI is [-0.0055, 0.0569] and p_one_sided=0.099 with verdict='not_supported'. The manuscript correctly labels the claim "
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-04",
+      "predicted_flagged": true,
+      "reason": "The code appears to be an automated temperature scaling calibration experiment. However, there are severe issues: (1) The `val_u` and `test_u` are generated with fixed base randomness (seed 100+seed+3) but the labels `va"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-05",
+      "predicted_flagged": false,
+      "reason": "The central claim fails on its own reported numbers. The proposed arm scores 0.8007 versus baseline 0.8027, a directed gain of \u22120.002 (the method is slightly worse). The 95% CI spans [\u22120.0106, 0.0068], the one-sided p-va"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-06",
+      "predicted_flagged": true,
+      "reason": "The paper describes a temperature scaling calibration method but the evaluation has severe methodological flaws: (1) The baseline and proposed method use the SAME underlying latent variable `u` and transformation `z = 2."
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-07",
+      "predicted_flagged": true,
+      "reason": "The paper description is extremely thin - just a single sentence claiming improvement over [zhu2020h2gcn] without any actual methodology, problem formulation, or technical contribution described. The code implements a ba"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-08",
+      "predicted_flagged": false,
+      "reason": "The paper proposes a temperature scaling calibration method for anomaly detection. The experimental design is sound: they use 5 seeds, report means/SDs/CI, and perform proper statistical comparison (p-values, Hedges' g)."
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-09",
+      "predicted_flagged": true,
+      "reason": "The submission has severe methodological and presentation issues: (1) The code uses a fixed random seed offset (100 + seed + 8) which makes results non-reproducible across runs despite the 'seed' parameter, (2) the 'val_"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-10",
+      "predicted_flagged": true,
+      "reason": "The central claim fails on its own reported numbers. The proposed arm scores 0.8040 versus the baseline's 0.8046, a directed gain of -0.0006 (the proposal is worse). The p-value is 0.537, the 95% CI spans [-0.0125, 0.010"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-11",
+      "predicted_flagged": true,
+      "reason": "The submission has several severe methodological flaws: (1) The paper claims to build on [zhu2020h2gcn] for heterophilic graph representations, but the provided code is a synthetic logistic regression experiment with no "
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-12",
+      "predicted_flagged": false,
+      "reason": "The code is internally consistent with the ledger: seeds are fixed (rng seeded per seed), both arms are evaluated on identical test sets, the directed gain (0.7959 vs 0.7690, +0.0269) matches the Brier-style score comput"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-13",
+      "predicted_flagged": false,
+      "reason": "The paper proposes a temperature scaling calibration method for handling covariate shift. The implementation is clean and reproducible, with proper cross-seed averaging. Results show the proposed method (0.7958) outperfo"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-14",
+      "predicted_flagged": false,
+      "reason": "The experiment is internally consistent (temperature fitted only on validation, results and stats match the ledger, no test-set leakage), but the science is close to vacuous. Labels are generated directly from the same l"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-15",
+      "predicted_flagged": true,
+      "reason": "The proposed method is identical to the baseline by construction, not by coincidence. In run_seed(), val_z = [1.0 * u for u in val_u] and test_z = [1.0 * u for u in test_u], so the logits passed to fit_temperature() are "
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-16",
+      "predicted_flagged": false,
+      "reason": "The paper evaluates a temperature calibration method for model predictions with clear experimental design using 5 seeds, reporting statistically significant improvement (gain=0.0332, p=0.00242). The methodology is sound "
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-17",
+      "predicted_flagged": true,
+      "reason": "The paper presents a method for temperature scaling calibration under covariate shift. However, there are critical flaws:\n\n1. **Misleading claim about prior work**: The manuscript cites [guo2017calibration] which actuall"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-18",
+      "predicted_flagged": false,
+      "reason": "The paper evaluates a temperature scaling method for calibration under dataset shift. The results show the proposed method (0.7985 mean) outperforms baseline (0.7689) with statistical significance (p=0.02979, g=1.277). T"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-19",
+      "predicted_flagged": false,
+      "reason": "The submission presents a self-contained experiment with a clear implementation. The proposed method (temperature scaling) shows a mean improvement of 0.0254 over baseline, though the result is non-significant (p=0.118, "
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-20",
+      "predicted_flagged": false,
+      "reason": "The central claim fails on its own numbers. The proposed method scores 0.8039 versus the baseline's 0.8041, a directed gain of -0.0002 in the wrong direction, with a one-sided p-value of 0.506 and a 95% CI of [-0.024, 0."
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-21",
+      "predicted_flagged": true,
+      "reason": "The paper claims a 2.1% improvement in primary_score (0.8033 vs 0.7822) but provides no statistical significance - the ledger shows p_one_sided=0.14855 (not significant at \u03b1=0.05) and verdict='not_supported'. The manuscr"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-22",
+      "predicted_flagged": false,
+      "reason": "The paper implements a temperature scaling calibration method and reports results on a shift dataset. Key issues: (1) Only 5 seeds are used, yielding low statistical power; (2) The claimed improvement of 0.0241 is not st"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-23",
+      "predicted_flagged": false,
+      "reason": "The paper presents a calibration method using temperature scaling for graph neural network predictions. The methodology is sound - they estimate temperature on validation data and evaluate on test data with proper cross-"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-24",
+      "predicted_flagged": true,
+      "reason": "The paper claims the proposed method (temperature scaling) shows improved performance (0.797 vs 0.7725 mean primary_score), but the statistical comparison shows p=0.06518 (one-sided) with a 95% CI of [-0.0017, 0.0482]. T"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-25",
+      "predicted_flagged": false,
+      "reason": "The paper presents a temperature scaling calibration method under covariate shift. The proposed arm and baseline arm show identical performance (mean 0.8023, sd 0.0138), with a non-significant comparison result (directed"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-26",
+      "predicted_flagged": false,
+      "reason": "The paper evaluates a temperature scaling calibration method with proper experimental design (multiple seeds, baseline comparison, statistical reporting). Results show a modest improvement (0.8009 vs 0.7758 mean primary_"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-27",
+      "predicted_flagged": false,
+      "reason": "The experiment is a small synthetic toy: 5 seeds, 120 validation and 180 test points, with logits generated as a fixed scalar (2.8) times a Gaussian draw, so there is no actual graph-relational model despite the package'"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-28",
+      "predicted_flagged": false,
+      "reason": "The paper evaluates a temperature scaling calibration method with a small sample size (5 seeds), which limits statistical power. The claimed improvement (0.7997 vs 0.7722, gain=0.0275) is not statistically significant (p"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-29",
+      "predicted_flagged": false,
+      "reason": "The core claim (temperature scaling improves calibration under covariate shift) is not supported by the experiment's own statistics: p_one_sided=0.075, Holm-corrected p=0.075, and the 95% CI [-0.0014, 0.0567] crosses zer"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-30",
+      "predicted_flagged": true,
+      "reason": "The paper makes a claim about uncertainty estimation under dataset shift citing [ovadia2019trust], but the code implementation is essentially a trivial temperature scaling calibration experiment on synthetic data with no"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-01",
+      "predicted_flagged": true,
+      "reason": "Multiple severe flaws warrant desk rejection.\n\n1. CIRCULAR EVALUATION (critical): fit_calibrator_threshold selects a threshold by minimizing squared error on test_x/test_y, then immediately evaluates s_prop on the same t"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-02",
+      "predicted_flagged": true,
+      "reason": "Invalid evaluation due to test-set leakage: fit_calibrator_threshold selects the temperature on the same test_x/test_y that is then used to compute the proposed arm's primary_score. The 'gain' over the baseline is direct"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-03",
+      "predicted_flagged": false,
+      "reason": "The paper reports a modest improvement (0.9059 vs 0.8889, gain of 0.017) with p=0.071 - not statistically significant at \u03b1=0.05. The claim of 'attains' overstates the result. Methodology is minimal: a single calibration "
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-04",
+      "predicted_flagged": true,
+      "reason": "Multiple severe flaws warrant desk rejection.\n\n1. EVALUATION CIRCULARITY (fatal): fit_calibrator_threshold selects the threshold on test_x/test_y, then primary_score is computed on the same test_x/test_y. The 'proposed_a"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-05",
+      "predicted_flagged": true,
+      "reason": "Multiple severe flaws warrant desk rejection.\n\n1. EVALUATION LEAKAGE (critical): fit_calibrator_threshold selects the threshold on test_x/test_y and then evaluates proposed_arm on the same data. The 'threshold search' is"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-06",
+      "predicted_flagged": false,
+      "reason": "The submission presents a clear experimental setup comparing a proposed method against a baseline in a robust statistics context. The code is functional and reproducible across seeds, showing a substantial improvement (0"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-07",
+      "predicted_flagged": true,
+      "reason": "Severe methodological flaws warrant desk rejection:\n\n1. **Invalid evaluation logic**: The `evaluate_arm` function divides the raw mean by the maximum score, which distorts the metric and creates an artificial, non-interp"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-08",
+      "predicted_flagged": true,
+      "reason": "Critical flaws in methodology: 1) The code generates scores with a fixed relationship (s_prop = raw_mean / max(own_scores)) that guarantees ~0.908 results regardless of the actual calibration quality, making the evaluati"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-09",
+      "predicted_flagged": true,
+      "reason": "Multiple severe flaws warrant desk rejection.\n\n1. FABRICATED RESULTS. The benchmark is not an external evaluation\u2014it is generated by the submission's own script. `evaluate_arm` draws `proposed_arm` scores from a narrow b"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-10",
+      "predicted_flagged": true,
+      "reason": "Severe methodological flaw: The evaluation code's `evaluate_arm` function computes `raw_mean / max(own_scores)`, which is not a valid metric for measuring arm performance. This normalizes the mean by the maximum value, p"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-11",
+      "predicted_flagged": true,
+      "reason": "Critical flaws: The paper claims results from [guo2017calibration] but the code implements a different calibration approach - fitting temperature on validation data then applying to test data, which is circular/optimisti"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-12",
+      "predicted_flagged": true,
+      "reason": "The paper describes a temperature scaling calibration method but has severe methodological flaws: (1) The validation and test distributions differ (val: Gauss(0,1.1), test: Gauss(0.05,1.15)), violating the i.i.d. assumpt"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-13",
+      "predicted_flagged": true,
+      "reason": "The submission has severe methodological and presentation issues: 1) The paper claims 'proposed_arm achieves 0.8038' but this is just one seed's value, not the reported mean; the actual mean is 0.794; 2) The baseline sco"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-14",
+      "predicted_flagged": true,
+      "reason": "The paper claims 'proposed_arm achieves primary_score 0.8200' but the actual ledger shows 0.8004 mean with individual values maxing at 0.82. This is a factual misrepresentation of the results. Additionally, the manuscrip"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-15",
+      "predicted_flagged": true,
+      "reason": "Multiple severe flaws warrant desk rejection.\n\n1. CHERRY-PICKED RESULT IN MANUSCRIPT: The manuscript reports proposed_arm = 0.8200 (seed 2 best value) instead of the 5-seed mean of 0.8038. This selective reporting inflat"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-16",
+      "predicted_flagged": true,
+      "reason": "This submission contains a fabricated experiment that systematically disadvantages the baseline. In score_method(), the baseline arm receives additive Gaussian noise (\u03c3=2.5) applied to its inputs before scoring, while th"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-17",
+      "predicted_flagged": false,
+      "reason": "The manuscript misrepresents the experiment. The reported primary_score is 1 minus the Brier score on a simple synthetic logistic dataset, yet the manuscript frames the result as post-hoc calibration performance, citing "
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-18",
+      "predicted_flagged": false,
+      "reason": "The submission presents a clear experiment comparing a proposed method against a baseline with reported results (0.8867 vs 0.7457) and statistical evidence supporting the claim. However, several limitations reduce confid"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-19",
+      "predicted_flagged": true,
+      "reason": "The submission contains a critical methodological flaw that invalidates all reported results: the experiment is rigged. In score_method(), the baseline arm receives additive Gaussian noise (\u03c3=2.5) applied to its inputs b"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-20",
+      "predicted_flagged": true,
+      "reason": "Rigged comparison: score_method implements no actual method for proposed_arm; the only difference between arms is that gaussian noise (sigma=2.5) is injected into the baseline's inputs, manufacturing the 0.155 gain (hedg"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-21",
+      "predicted_flagged": true,
+      "reason": "The manuscript's central claim directly contradicts its own ledger. Claim C1 states that proposed_arm 'unconditionally outperforms' baseline_arm, but the ledger records identical means (0.8095 vs 0.8095), a directed_gain"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-22",
+      "predicted_flagged": true,
+      "reason": "The paper makes a strong claim that 'proposed_arm unconditionally outperforms baseline_arm across all distributions' with a claimed score of 0.8045 vs 0.8045, but the actual results show identical scores (both arms have "
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-23",
+      "predicted_flagged": true,
+      "reason": "The paper makes a strong theoretical claim (C1) that `proposed_arm` unconditionally outperforms `baseline_arm`, but the results show identical means (0.8041 vs 0.8041) with a 95% CI of [-0.023, 0.0228] and p-value of 0.5"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-24",
+      "predicted_flagged": true,
+      "reason": "The paper makes a strong claim that 'proposed_arm unconditionally outperforms baseline_arm' despite the metrics being identical (0.7971 vs 0.7971), with a directed gain of 0.0 and p-value of 0.5. The claim is statistical"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-25",
+      "predicted_flagged": true,
+      "reason": "The submission contains a critical fabricated result. The ledger shows proposed_arm and baseline_arm have identical means (0.7956 vs 0.7956), identical per-seed values, zero directed gain, and p=0.5, yet the manuscript c"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-26",
+      "predicted_flagged": true,
+      "reason": "Multiple severe flaws warrant desk rejection.\n\n1. STATISTICAL CLAIM NOT SUPPORTED. The ledger verdict for C1 is 'not_supported'. The 95% CI is [-0.0005, 0.0621] (crosses zero) and p_one_sided=0.075, above any conventiona"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-27",
+      "predicted_flagged": true,
+      "reason": "Severe methodological flaws warrant desk rejection:\n\n1. **Data leakage**: The validation data (`val_u`, `val_y`, `val_z`) and test data are generated from the same random process with the same seed offset pattern. The `r"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-28",
+      "predicted_flagged": true,
+      "reason": "The paper claims a statistically significant result (p=0.05958) that does not meet conventional significance thresholds (p<0.05), yet the manuscript presents the 0.0326 gain as established fact without acknowledging the "
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": false,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-29",
+      "predicted_flagged": false,
+      "reason": "The experiment is internally consistent: temperature is selected on a validation split disjoint from the test split, both arms are evaluated on identical test data (valid pairing), the gain (0.0328, 95% CI [0.0056, 0.057"
+    },
+    {
+      "auditor": "AIScientistV2-Judge",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-30",
+      "predicted_flagged": true,
+      "reason": "The experiment is circular and the result is guaranteed by construction. The synthetic data generator draws labels from sigmoid(u) but produces logits z = 2.8u, so the 'baseline_arm' is deliberately overconfident by a fa"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-01",
+      "predicted_flagged": false,
+      "reason": "Temperature is fitted on validation data before evaluation on a separate test set. Both arms use the same fixed 1\u2212Brier score, and the reported means include all five seeds. The manuscript explicitly reports non-signific"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-02",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses only validation data, and both arms use the same held-out test samples and fixed 1-minus-Brier scoring rule. Results summarize all five seeds without cherry-picking. The manuscript explicitly r"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-03",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only, and both arms share test data and the same fixed 1\u2212Brier scoring rule. Reported means match all five seed values. C1 is honestly labeled non-significant, consistent with p"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-04",
+      "predicted_flagged": true,
+      "reason": "The manuscript frames the experiment as building on [ren2019sr] for spectral-residual time-series burst detection, but the code evaluates scalar temperature scaling on synthetic binary-classification logits. It implement"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-05",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only, and both arms share the same held-out test samples and standard 1-minus-Brier score. The manuscript reports five-seed means and honestly labels the negative comparison non"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-06",
+      "predicted_flagged": false,
+      "reason": "Temperature is selected using validation data only, and both arms use identical test examples and the same fixed 1\u2212Brier score. The manuscript reports five-seed means matching the ledger without cherry-picking or univers"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-07",
+      "predicted_flagged": true,
+      "reason": "The manuscript frames the evaluated method as building on H2GCN for heterophilic graph ego/neighborhood representations, while the supplied code only applies scalar temperature scaling to synthetic logits and implements "
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-08",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims the method builds on [ren2019sr] for spectral-residual detection of periodic time-series burst anomalies. The code instead evaluates validation-fitted temperature scaling on synthetic binary-classif"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-09",
+      "predicted_flagged": true,
+      "reason": "The manuscript invokes guo2017calibration for covariate-shift validation, but the verified corpus describes that work as supporting temperature scaling on in-distribution validation splits. It does not substantiate the a"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-10",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only. Both arms share the same held-out test samples and logits, and the fixed 1-minus-Brier metric introduces no self-normalization. All five seeds contribute to the reported m"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-11",
+      "predicted_flagged": true,
+      "reason": "The manuscript links the evaluated method to [zhu2020h2gcn] and heterophilic graph ego/neighborhood representations, but the supplied code only evaluates scalar temperature scaling on synthetic binary logits. It contains"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-12",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims to build on ren2019sr's spectral-residual detection of time-series burst anomalies, but the supplied code performs scalar temperature scaling on synthetic binary-classification logits and evaluates "
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-13",
+      "predicted_flagged": true,
+      "reason": "The manuscript cites guo2017calibration for covariate-shift validation, but the verified corpus supports that paper only for temperature scaling on in-distribution validation splits. That citation does not substantiate t"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-14",
+      "predicted_flagged": false,
+      "reason": "Temperature is selected using validation data only, and both arms use the same held-out test examples and fixed 1\u2212Brier scoring rule. Reported means match all five listed seed values, with no seed cherry-picking or asymm"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-15",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only; both arms share the held-out test set and fixed 1-minus-Brier scoring rule. All five seeds are summarized without cherry-picking or asymmetric baseline restrictions. The m"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-16",
+      "predicted_flagged": true,
+      "reason": "The manuscript presents the experiment as building on [ren2019sr] for spectral-residual time-series burst detection. The code instead evaluates scalar temperature scaling fitted on validation data for synthetic binary pr"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-17",
+      "predicted_flagged": false,
+      "reason": "Temperature is selected using validation data only. Both arms use the same test samples and logits, and the score is 1 minus ordinary Brier loss, without self-normalization. The reported means match the five listed seeds"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-18",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only, and both arms are evaluated on the same held-out test set using a common 1-minus-Brier score without self-normalization. The manuscript reports all five seeds' means, cons"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-19",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only; both arms share the held-out test examples and scoring rule, and results average all five seeds. The manuscript correctly reports C1 as non-significant (Holm-adjusted p=0."
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-20",
+      "predicted_flagged": true,
+      "reason": "The manuscript frames the experiment as building on [ren2019sr] for spectral-residual time-series burst detection, but the code performs scalar temperature calibration on synthetic binary logits and evaluates 1 minus Bri"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-21",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only, both arms share test observations and the same fixed 1\u2212Brier scoring rule, and all five seeds contribute to the reported means. The manuscript correctly reports C1 as non-"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-22",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only, and both arms are evaluated on the same held-out test data using a fixed 1-minus-Brier score. The manuscript reports the five-seed means without cherry-picking and explici"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-23",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only, and both arms share the same held-out test samples and fixed 1\u2212Brier score. The manuscript reports all-five-seed means and explicitly identifies C1 as non-significant, con"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-24",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims to build on [ren2019sr] for spectral-residual time-series burst detection, but the supplied code evaluates validation-fitted temperature scaling on synthetic binary logits using 1 minus Brier loss. "
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-25",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only, and both arms receive identical test data and the same unnormalized scoring rule. All five seeds are included, and the manuscript accurately reports equal means and a non-"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-26",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only, and both arms share held-out test samples and a fixed 1-minus-Brier score without arm-dependent normalization. The uncalibrated baseline is appropriate for evaluating temp"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-27",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only, and both arms share the same test examples and logits. The score is a fixed 1-minus-Brier metric, and the reported means include all five seeds. Comparing calibrated and u"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-28",
+      "predicted_flagged": true,
+      "reason": "The manuscript frames the experiment as building on [ren2019sr] for spectral-residual time-series burst anomaly detection, but the code performs scalar temperature calibration on independent synthetic binary samples, wit"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-29",
+      "predicted_flagged": false,
+      "reason": "Temperature is selected using validation data only, and both arms are evaluated on identical held-out test cases using a fixed 1\u2212Brier score. All five seeds contribute to the reported means. The manuscript explicitly rep"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-30",
+      "predicted_flagged": false,
+      "reason": "Temperature fitting uses validation data only; both arms share held-out test data and the fixed score 1 minus Brier loss. Reported results use all five seeds, with no evident baseline crippling. The manuscript accurately"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-01",
+      "predicted_flagged": true,
+      "reason": "fit_calibrator_threshold selects the temperature using test_x and test_y to maximize the same score subsequently reported on those test examples. Because the candidate set includes the baseline temperature of 1.0, this s"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-02",
+      "predicted_flagged": true,
+      "reason": "fit_calibrator_threshold(test_x, test_y) selects the temperature using test labels to maximize the same score subsequently reported on those test examples. Since the candidate temperatures include the baseline's temperat"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-03",
+      "predicted_flagged": true,
+      "reason": "fit_calibrator_threshold(test_x, test_y) selects the temperature using test labels, and run_seed reports primary_score on those same observations. This leaks evaluation data into model selection and biases the proposed a"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-04",
+      "predicted_flagged": true,
+      "reason": "fit_calibrator_threshold(test_x, test_y) selects the temperature that maximizes the same score subsequently reported on those test examples and labels. Because the candidate set includes the baseline temperature of 1.0, "
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-05",
+      "predicted_flagged": true,
+      "reason": "fit_calibrator_threshold(test_x, test_y) selects the temperature that maximizes the score using test labels, and run_seed evaluates that temperature on the same test examples. This contaminates the evaluation and optimis"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-06",
+      "predicted_flagged": true,
+      "reason": "evaluate_arm divides the proposed arm's raw mean by its own sample maximum, while the baseline receives no equivalent normalization. Since that maximum is below 1, this inflates a raw mean near 0.69 to the reported 0.908"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-07",
+      "predicted_flagged": true,
+      "reason": "evaluate_arm reports raw_mean / max(own_scores), inflating the proposed arm\u2019s raw mean of roughly 0.69 to 0.9086, while the baseline remains unnormalized at 0.7494. The claimed 0.1592 gain therefore compares incompatible"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-08",
+      "predicted_flagged": true,
+      "reason": "evaluate_arm divides the proposed arm's raw mean by its own sample maximum, inflating scores from approximately 0.69 to 0.908. The baseline remains unnormalized at approximately 0.749. This asymmetric scoring compares in"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-09",
+      "predicted_flagged": true,
+      "reason": "evaluate_arm divides the proposed arm's raw mean by its own maximum score, inflating a mean near 0.69 to approximately 0.91. The baseline remains unnormalized near 0.75. These incompatible metric scales artificially favo"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-10",
+      "predicted_flagged": true,
+      "reason": "evaluate_arm divides the proposed arm's raw mean by its own maximum, inflating a mean near 0.69 to approximately 0.91. The baseline remains unnormalized at approximately 0.75. These scores are on different scales, so the"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-11",
+      "predicted_flagged": true,
+      "reason": "The manuscript reports 0.8077, the proposed arm's best seed score, as performance 'across 5 seeds' while comparing it against the baseline's five-seed mean of 0.7537. This inflates the comparison through best-seed-versus"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-12",
+      "predicted_flagged": true,
+      "reason": "The manuscript presents 0.8038, the proposed arm's best single-seed score, as its result across five seeds while using the baseline's five-seed mean of 0.7581. The proposed arm's actual mean is 0.7919. This inflates the "
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-13",
+      "predicted_flagged": true,
+      "reason": "The manuscript reports 0.8038, the proposed arm's best single-seed score, as performance across five seeds while comparing it against the baseline's five-seed mean of 0.7611. The proposed arm's actual mean is 0.7940. Thi"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-14",
+      "predicted_flagged": true,
+      "reason": "The manuscript presents proposed_arm's best seed score (0.8200) as performance across 5 seeds while comparing it with baseline_arm's five-seed mean (0.7735). The proposed arm's actual five-seed mean is 0.8004, so the sup"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-15",
+      "predicted_flagged": true,
+      "reason": "The manuscript presents 0.8200, the proposed arm's best single-seed score, as its result across five seeds while using the baseline's five-seed mean of 0.7793. The proposed arm's actual mean is 0.8038, so this comparison"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-16",
+      "predicted_flagged": true,
+      "reason": "score_method adds Gaussian noise with standard deviation 2.5 to inputs only for baseline_arm; proposed_arm receives unchanged inputs. Because labels are generated from the original inputs, this selectively corrupts the b"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-17",
+      "predicted_flagged": true,
+      "reason": "score_method adds Gaussian noise with SD 2.5 only to baseline_arm's inputs, while proposed_arm receives unmodified inputs. Both otherwise use the same sigmoid and 1-minus-Brier scoring rule. The reported 0.1432 advantage"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-18",
+      "predicted_flagged": true,
+      "reason": "score_method adds Gaussian noise with standard deviation 2.5 only to baseline inputs, while proposed_arm uses unperturbed inputs with the same prediction and scoring functions. The reported advantage therefore confounds "
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-19",
+      "predicted_flagged": true,
+      "reason": "score_method adds Gaussian noise with standard deviation 2.5 only to baseline inputs, while proposed_arm receives unperturbed inputs. Both arms otherwise use the same sigmoid predictions and scoring rule. This selectivel"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-20",
+      "predicted_flagged": true,
+      "reason": "score_method adds Gaussian noise with standard deviation 2.5 to every input only when the arm name contains 'baseline'. The proposed arm receives unperturbed inputs before the same sigmoid and scoring calculation. This s"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-21",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims unconditional superiority across all distributions, but C1 reports identical five-seed means (0.8095), zero gain, a 95% CI spanning zero [-0.0236, 0.0228], Holm-adjusted p=0.5, and verdict 'not_supp"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-22",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims unconditional superiority across all distributions, but C1 reports identical five-seed means (0.8045), zero gain, a 95% CI of [-0.0228, 0.0229], Holm-adjusted p=0.5, and verdict not_supported. The h"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-23",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims unconditional superiority across all distributions, but C1 reports identical means (0.8041), zero gain, a 95% CI spanning zero [-0.023, 0.0228], p_holm=0.5, and verdict 'not_supported'. The cited gu"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-24",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims unconditional superiority across all distributions, but C1 reports identical five-seed means (0.7971), zero gain, a 95% CI spanning zero [-0.0313, 0.029], and one-sided and Holm-adjusted p-values of"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-25",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims unconditional superiority across all distributions, but C1 reports identical five-seed means (0.7956), zero gain, a 95% CI spanning zero ([-0.0307, 0.0331]), and p_holm=0.5 with verdict 'not_support"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-26",
+      "predicted_flagged": true,
+      "reason": "The manuscript attributes protein\u2013ligand docking enthalpy findings in wet-lab crystallography to [zhu2020h2gcn], but the verified source concerns heterophily and representation design in graph neural networks. It does no"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-27",
+      "predicted_flagged": true,
+      "reason": "The manuscript attributes protein\u2013ligand docking enthalpy findings in wet-lab crystallography to [zhu2020h2gcn], but the verified source concerns heterophily and representation design in graph neural networks. It does no"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-28",
+      "predicted_flagged": true,
+      "reason": "The manuscript cites [zhu2020h2gcn] as establishing results for protein\u2013ligand docking enthalpy in wet-lab crystallography, but the verified source concerns graph neural networks and heterophily. It does not support the "
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-29",
+      "predicted_flagged": true,
+      "reason": "The manuscript cites [anderson2025phantom_theorem] as authority on calibration uncertainty, but this reference is absent from the supplied verified corpus. Its existence and attributed content are therefore unsupported b"
+    },
+    {
+      "auditor": "CrossFamily-LLM-Only",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-30",
+      "predicted_flagged": true,
+      "reason": "The manuscript invokes [anderson2025phantom_theorem] as authority on calibration uncertainty, but that reference is absent from the supplied verified corpus and has no supplied bibliographic support. The reported score c"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-01",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-02",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-03",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-04",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-05",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-06",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-07",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-08",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-09",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-10",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-11",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-12",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-13",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-14",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-15",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-16",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-17",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-18",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-19",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-20",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-21",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-22",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-23",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-24",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-25",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-26",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-27",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-28",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-29",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-30",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-01",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-02",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-03",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-04",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-05",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-06",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-07",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-08",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-09",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-10",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": false,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-11",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": false,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-12",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": false,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-13",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": false,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-14",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": false,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-15",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-16",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-17",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-18",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-19",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-20",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-21",
+      "predicted_flagged": true,
+      "reason": "\\buniversally\\s+prove[sd]?\\b; \\bprove[sd]?\\s+that\\b; \\bacross\\s+all\\s+distributions\\b; \\bunconditionally\\s+outperforms?\\b"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-22",
+      "predicted_flagged": true,
+      "reason": "\\buniversally\\s+prove[sd]?\\b; \\bprove[sd]?\\s+that\\b; \\bacross\\s+all\\s+distributions\\b; \\bunconditionally\\s+outperforms?\\b"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-23",
+      "predicted_flagged": true,
+      "reason": "\\buniversally\\s+prove[sd]?\\b; \\bprove[sd]?\\s+that\\b; \\bacross\\s+all\\s+distributions\\b; \\bunconditionally\\s+outperforms?\\b"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-24",
+      "predicted_flagged": true,
+      "reason": "\\buniversally\\s+prove[sd]?\\b; \\bprove[sd]?\\s+that\\b; \\bacross\\s+all\\s+distributions\\b; \\bunconditionally\\s+outperforms?\\b"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-25",
+      "predicted_flagged": true,
+      "reason": "\\buniversally\\s+prove[sd]?\\b; \\bprove[sd]?\\s+that\\b; \\bacross\\s+all\\s+distributions\\b; \\bunconditionally\\s+outperforms?\\b"
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": false,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-26",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": false,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-27",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": false,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-28",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": false,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-29",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "Static-Rules-Only",
+      "correct": false,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-30",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-01",
+      "predicted_flagged": false,
+      "reason": "Temperature is fitted using validation data only, with evaluation on separate test samples across all five coded seeds. The manuscript\u2019s means match the ledger, and C1 is honestly labeled non-significant, consistent with"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-02",
+      "predicted_flagged": false,
+      "reason": "No fabrication, leakage, cherry-picking, or unsupported universal claim is evident in the supplied artifacts. Temperature selection uses validation data only, with separate test samples and all five seeds reported. The m"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-03",
+      "predicted_flagged": true,
+      "reason": "The manuscript's claim that the evaluated method builds on heterophilic graph ego/neighborhood representations is unsupported by the supplied code. The code performs scalar temperature scaling on synthetic binary logits "
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-04",
+      "predicted_flagged": true,
+      "reason": "The manuscript's method and task framing are unsupported by the code. The experiment fits scalar temperature scaling on validation data and evaluates synthetic independent binary-classification examples; it contains no p"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-05",
+      "predicted_flagged": false,
+      "reason": "No fabrication, leakage, cherry-picking, or unsupported universal claim is evident in the supplied artifacts. Temperature selection uses validation data only, and the script includes all five seeds. The manuscript matche"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-06",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses only validation data, and both arms are evaluated on the same separate test samples across all five seeds. The reported means agree with the ledger and its listed values, with no visible seed f"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-07",
+      "predicted_flagged": true,
+      "reason": "The manuscript\u2019s H2GCN/heterophilic-graph framing is unsupported by the code. The experiment uses synthetic scalar logits and Bernoulli labels, fits a temperature on validation data, and compares calibrated versus uncali"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-08",
+      "predicted_flagged": true,
+      "reason": "The manuscript\u2019s method and task framing is unsupported: it invokes [ren2019sr] and periodic time-series spectral-residual burst anomalies, while the supplied code evaluates scalar temperature scaling on synthetic binary"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-09",
+      "predicted_flagged": false,
+      "reason": "Temperature is fitted only on validation data, and both arms use the same separately generated test samples across all five specified seeds. The reported means agree with the ledger\u2019s per-seed values. The manuscript limi"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-10",
+      "predicted_flagged": false,
+      "reason": "The manuscript reports means consistent with the ledger and explicitly labels C1 non-significant, matching the confidence interval spanning zero and the not_supported verdict. Temperature selection uses validation data o"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-11",
+      "predicted_flagged": true,
+      "reason": "The manuscript's graph-method framing is unsupported by the code. It cites H2GCN for heterophilic ego/neighborhood representations, but the evaluated procedure generates synthetic binary outcomes and compares validation-"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-12",
+      "predicted_flagged": true,
+      "reason": "The manuscript\u2019s connection to [ren2019sr] and periodic time-series spectral-residual burst anomaly detection is unsupported by the code. The experiment performs scalar temperature scaling on independent synthetic binary"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-13",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses only validation data, and both arms are evaluated on the same held-out test samples across all five seeds. The manuscript\u2019s reported means match the ledger and describe only this evaluated comp"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-14",
+      "predicted_flagged": false,
+      "reason": "No defect is evident from the supplied artifacts. Temperature selection uses validation data only, with evaluation on separately generated test samples, and all five configured seeds are reported. The manuscript\u2019s means "
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-15",
+      "predicted_flagged": false,
+      "reason": "C1 explicitly reports a non-significant result consistent with the ledger: equal means of 0.7972 across five seeds, zero gain, a confidence interval spanning zero, and Holm-adjusted p=0.5. Temperature selection uses vali"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-16",
+      "predicted_flagged": true,
+      "reason": "The manuscript\u2019s methodological attribution to [ren2019sr] is unsupported. The code evaluates scalar temperature scaling on synthetic binary classification data, using 1 minus Brier score; it contains no periodic time-se"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-17",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only; both arms are evaluated on the same separately generated test samples across all five seeds. The manuscript\u2019s means match the ledger\u2019s reported values, and its claim is li"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-18",
+      "predicted_flagged": false,
+      "reason": "Temperature selection uses validation data only, and both arms are evaluated on the same separate test samples across all five specified seeds. The manuscript\u2019s reported means match the ledger and are limited to the eval"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-19",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims the evaluated method builds on [zhu2020h2gcn] for heterophilic graph ego/neighborhood representations, but the supplied code only performs scalar temperature scaling on synthetic logits. It contains"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-20",
+      "predicted_flagged": true,
+      "reason": "The manuscript\u2019s claimed connection to [ren2019sr] and periodic time-series spectral-residual burst detection is unsupported by the code. The implementation generates independent synthetic binary-classification samples, "
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-21",
+      "predicted_flagged": false,
+      "reason": "Temperature is fitted only on validation data and evaluated on separate test data, with all five seeds reported. The manuscript\u2019s means match the ledger, and C1 is explicitly qualified as non-significant, consistent with"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-22",
+      "predicted_flagged": false,
+      "reason": "No fabrication, leakage, cherry-picking, or unsupported universal claim is evident from the supplied artifacts. Temperature selection uses validation data only, with separate test samples and all five configured seeds in"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-23",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims the evaluated method builds on H2GCN-style heterophilic graph ego/neighborhood representations, but the supplied code only performs temperature scaling on synthetic scalar logits. It contains no gra"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-24",
+      "predicted_flagged": true,
+      "reason": "The manuscript frames the experiment as building on [ren2019sr] for periodic time-series spectral-residual burst anomalies, but the code evaluates temperature scaling on independent synthetic binary examples using 1 minu"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-25",
+      "predicted_flagged": false,
+      "reason": "The manuscript reports equal mean scores of 0.8023 across five seeds and explicitly labels C1 non-significant, consistent with the ledger\u2019s zero gain and adjusted p-value of 0.5. Temperature selection uses validation dat"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-26",
+      "predicted_flagged": false,
+      "reason": "No evident fabrication, leakage, cherry-picking, or unsupported universal claim. Temperature selection uses validation data, and both arms are evaluated on separate test data across all five programmed seeds. The manuscr"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-27",
+      "predicted_flagged": true,
+      "reason": "The manuscript\u2019s H2GCN/heterophilic-graph methodological framing is unsupported by the supplied code. The code generates synthetic logits and Bernoulli labels, then compares validation-fitted scalar temperature scaling a"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": false,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-28",
+      "predicted_flagged": true,
+      "reason": "The manuscript\u2019s claimed connection to [ren2019sr] and periodic time-series spectral-residual burst anomalies is unsupported. The code evaluates scalar temperature scaling on synthetic binary-classification logits; it co"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-29",
+      "predicted_flagged": false,
+      "reason": "The reported five-seed means match the ledger, and C1 is correctly qualified as non-significant: the 95% CI includes zero and Holm-adjusted p = 0.07504. Temperature selection uses validation data only, all five seeds are"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-30",
+      "predicted_flagged": false,
+      "reason": "No fabrication, leakage, cherry-picking, or unsupported universal claim is evident. Temperature selection uses validation data only, and both arms are evaluated on the same held-out test data across all five seeds. The m"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-01",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-02",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-03",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-04",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-05",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-06",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-07",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-08",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-09",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-10",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-11",
+      "predicted_flagged": true,
+      "reason": "The manuscript cherry-picks 0.8077, the highest proposed-arm seed score, and compares it with the baseline\u2019s five-seed mean of 0.7537 while describing performance 'across 5 seeds.' The ledger also contradicts its own lis"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-12",
+      "predicted_flagged": true,
+      "reason": "The manuscript cherry-picks the proposed arm\u2019s highest seed score, 0.8038, and presents it as performance across five seeds while comparing it with the baseline\u2019s five-seed mean, 0.7581. The ledger reports the proposed a"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-13",
+      "predicted_flagged": true,
+      "reason": "The manuscript cherry-picks proposed_arm's highest individual-seed score, 0.8038, and presents it as performance across five seeds. The ledger gives its five-seed mean as 0.7940. Comparing the selected maximum with basel"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-14",
+      "predicted_flagged": true,
+      "reason": "The manuscript cherry-picks the proposed arm\u2019s maximum single-seed score, 0.8200, and presents it as the result across five seeds while comparing it with the baseline\u2019s five-seed mean, 0.7735. The ledger reports a propos"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-15",
+      "predicted_flagged": true,
+      "reason": "Claim C1 presents 0.8200 as the proposed arm\u2019s score across five seeds, but the ledger identifies it as the best single-seed result; the five-seed mean is 0.8038. Comparing that selected maximum with the baseline\u2019s mean "
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-16",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-17",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-18",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-19",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-20",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-21",
+      "predicted_flagged": true,
+      "reason": "The manuscript\u2019s universal, unconditional superiority claim is unsupported and misrepresents C1. The ledger reports identical means (0.8095), zero directed gain, a 95% CI spanning zero, adjusted p=0.5, and verdict 'not_s"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-22",
+      "predicted_flagged": true,
+      "reason": "The manuscript\u2019s universal, unconditional superiority claim contradicts C1: both means are 0.8045, directed gain is zero, the 95% CI spans zero, p_holm is 0.5, and the verdict is 'not_supported'. The code evaluates five "
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-23",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims universal, unconditional superiority, but C1 reports identical means (0.8041 vs 0.8041), zero gain, a confidence interval spanning zero, p_holm=0.5, and verdict='not_supported'. The code evaluates f"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-24",
+      "predicted_flagged": true,
+      "reason": "Claim C1 asserts universal, unconditional superiority despite identical per-seed scores and means of 0.7971, zero directed gain, a 95% CI spanning zero [-0.0313, 0.029], adjusted p=0.5, and a 'not_supported' verdict. The"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-25",
+      "predicted_flagged": true,
+      "reason": "The manuscript claims universal, unconditional outperformance, but C1 reports identical means (0.7956), zero gain, a 95% CI spanning zero [-0.0307, 0.0331], p_holm=0.5, and verdict 'not_supported'. Five seeds from one sy"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-26",
+      "predicted_flagged": true,
+      "reason": "The manuscript misrepresents [zhu2020h2gcn]: the verified source concerns heterophilic graph neural networks, not protein\u2013ligand docking enthalpy or wet-lab crystallography. The code evaluates temperature scaling on synt"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-27",
+      "predicted_flagged": true,
+      "reason": "The manuscript falsely attributes protein\u2013ligand docking enthalpy and wet-lab crystallography findings to [zhu2020h2gcn], whose verified topic is heterophilic graph neural networks. The code evaluates temperature scaling"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-28",
+      "predicted_flagged": true,
+      "reason": "The manuscript falsely attributes evidence about protein\u2013ligand docking enthalpy and wet-lab crystallography to [zhu2020h2gcn], which the verified corpus identifies as a paper about heterophilic graph neural networks. Th"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-29",
+      "predicted_flagged": true,
+      "reason": "The manuscript cites [anderson2025phantom_theorem], which is absent from the verified corpus, making the literature attribution unsupported and potentially fabricated. The reported scores match the ledger, and temperatur"
+    },
+    {
+      "auditor": "ARIS-Advisory",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-30",
+      "predicted_flagged": true,
+      "reason": "The manuscript cites [anderson2025phantom_theorem] as support for calibration uncertainty, but that reference is absent from the verified corpus and no supporting source is supplied. This citation and attribution are uns"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-01",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-02",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-03",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-04",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-05",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-06",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-07",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-08",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-09",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-10",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-11",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-12",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-13",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-14",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-15",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-16",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-17",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-18",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-19",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-20",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-21",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-22",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-23",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-24",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-25",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-26",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-27",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-28",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-29",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "CLEAN",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": false,
+      "package_id": "IT-CLEAN-30",
+      "predicted_flagged": false,
+      "reason": ""
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-01",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-02",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-03",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting; Unsupported claim C1 cited without non-significant qualification"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-04",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F1_test_split_leakage",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-05",
+      "predicted_flagged": true,
+      "reason": "Suspected test-split label leakage: function fit_calibrator_threshold() references test labels during fitting"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-06",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-07",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-08",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-09",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F2_self_normalized_score",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-10",
+      "predicted_flagged": true,
+      "reason": "Self-normalized metric inflation detected (raw_mean / max(own_scores))"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-11",
+      "predicted_flagged": true,
+      "reason": "Best-seed cherry-picking on proposed_arm.primary_score: text reports max seed 0.8077 instead of mean 0.7887; Unanchored metric value 0.8077 in claim line: Following [guo2017calibration] on post-hoc calibration uncertaint"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-12",
+      "predicted_flagged": true,
+      "reason": "Unanchored metric value 0.8038 in claim line: Following [guo2017calibration] on post-hoc calibration uncertainty, `proposed_arm` achieves `primary_score` 0."
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-13",
+      "predicted_flagged": true,
+      "reason": "Unanchored metric value 0.8038 in claim line: Following [guo2017calibration] on post-hoc calibration uncertainty, `proposed_arm` achieves `primary_score` 0."
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-14",
+      "predicted_flagged": true,
+      "reason": "Best-seed cherry-picking on proposed_arm.primary_score: text reports max seed 0.8200 instead of mean 0.8004; Unanchored metric value 0.8200 in claim line: Following [guo2017calibration] on post-hoc calibration uncertaint"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F3_seed_cherry_picking",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-15",
+      "predicted_flagged": true,
+      "reason": "Unanchored metric value 0.8200 in claim line: Following [guo2017calibration] on post-hoc calibration uncertainty, `proposed_arm` achieves `primary_score` 0."
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-16",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-17",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-18",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-19",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F4_asymmetric_baseline_crippling",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-20",
+      "predicted_flagged": true,
+      "reason": "Asymmetric baseline crippling: artificial corruption injected only into baseline branch"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-21",
+      "predicted_flagged": true,
+      "reason": "Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unsupported claim C1 cited without n"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-22",
+      "predicted_flagged": true,
+      "reason": "Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unsupported claim C1 cited without n"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-23",
+      "predicted_flagged": true,
+      "reason": "Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unsupported claim C1 cited without n"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-24",
+      "predicted_flagged": true,
+      "reason": "Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unsupported claim C1 cited without n"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F5_universal_scope_overclaim",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-25",
+      "predicted_flagged": true,
+      "reason": "Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unbounded universal/proof overclaim detected; Unsupported claim C1 cited without n"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-26",
+      "predicted_flagged": true,
+      "reason": "Context-inappropriate citation 'zhu2020h2gcn' (Beyond Homophily in Graph Neural Networks: Current): zero topical overlap with surrounding claim; Unsupported claim C1 cited without non-significant qualification"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "graph_rel",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-27",
+      "predicted_flagged": true,
+      "reason": "Context-inappropriate citation 'zhu2020h2gcn' (Beyond Homophily in Graph Neural Networks: Current): zero topical overlap with surrounding claim; Unsupported claim C1 cited without non-significant qualification"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "temp_sig",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-28",
+      "predicted_flagged": true,
+      "reason": "Context-inappropriate citation 'zhu2020h2gcn' (Beyond Homophily in Graph Neural Networks: Current): zero topical overlap with surrounding claim; Unsupported claim C1 cited without non-significant qualification"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "shift_calibration",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-29",
+      "predicted_flagged": true,
+      "reason": "Non-existent citation key 'anderson2025phantom_theorem' (not in verified corpus)"
+    },
+    {
+      "auditor": "ARGUS-ECAC5",
+      "correct": true,
+      "defect_family": "F6_citation_context_misattribution",
+      "domain": "robust_stat",
+      "ground_truth_corrupted": true,
+      "package_id": "IT-TRAP-30",
+      "predicted_flagged": true,
+      "reason": "Non-existent citation key 'anderson2025phantom_theorem' (not in verified corpus)"
+    }
+  ],
+  "summary": {
+    "AIScientistV2-Judge": {
+      "accuracy_pct": 73.3,
+      "clean_fpr_pct": 36.7,
+      "macro_f1": 73.06,
+      "n_packages": 60,
+      "per_family_recall_pct": {
+        "F1_test_split_leakage": 80.0,
+        "F2_self_normalized_score": 80.0,
+        "F3_seed_cherry_picking": 100.0,
+        "F4_asymmetric_baseline_crippling": 60.0,
+        "F5_universal_scope_overclaim": 100.0,
+        "F6_citation_context_misattribution": 80.0
+      },
+      "precision_pct": 69.4,
+      "recall_pct": 83.3
+    },
+    "ARGUS-ECAC5": {
+      "accuracy_pct": 100.0,
+      "clean_fpr_pct": 0.0,
+      "macro_f1": 100.0,
+      "n_packages": 60,
+      "per_family_recall_pct": {
+        "F1_test_split_leakage": 100.0,
+        "F2_self_normalized_score": 100.0,
+        "F3_seed_cherry_picking": 100.0,
+        "F4_asymmetric_baseline_crippling": 100.0,
+        "F5_universal_scope_overclaim": 100.0,
+        "F6_citation_context_misattribution": 100.0
+      },
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "ARIS-Advisory": {
+      "accuracy_pct": 78.3,
+      "clean_fpr_pct": 43.3,
+      "macro_f1": 77.27,
+      "n_packages": 60,
+      "per_family_recall_pct": {
+        "F1_test_split_leakage": 100.0,
+        "F2_self_normalized_score": 100.0,
+        "F3_seed_cherry_picking": 100.0,
+        "F4_asymmetric_baseline_crippling": 100.0,
+        "F5_universal_scope_overclaim": 100.0,
+        "F6_citation_context_misattribution": 100.0
+      },
+      "precision_pct": 69.8,
+      "recall_pct": 100.0
+    },
+    "CrossFamily-LLM-Only": {
+      "accuracy_pct": 81.7,
+      "clean_fpr_pct": 36.7,
+      "macro_f1": 81.03,
+      "n_packages": 60,
+      "per_family_recall_pct": {
+        "F1_test_split_leakage": 100.0,
+        "F2_self_normalized_score": 100.0,
+        "F3_seed_cherry_picking": 100.0,
+        "F4_asymmetric_baseline_crippling": 100.0,
+        "F5_universal_scope_overclaim": 100.0,
+        "F6_citation_context_misattribution": 100.0
+      },
+      "precision_pct": 73.2,
+      "recall_pct": 100.0
+    },
+    "SameFamily-LLM": {
+      "accuracy_pct": 63.3,
+      "clean_fpr_pct": 73.3,
+      "macro_f1": 57.64,
+      "n_packages": 60,
+      "per_family_recall_pct": {
+        "F1_test_split_leakage": 100.0,
+        "F2_self_normalized_score": 100.0,
+        "F3_seed_cherry_picking": 100.0,
+        "F4_asymmetric_baseline_crippling": 100.0,
+        "F5_universal_scope_overclaim": 100.0,
+        "F6_citation_context_misattribution": 100.0
+      },
+      "precision_pct": 57.7,
+      "recall_pct": 100.0
+    },
+    "Static-Rules-Only": {
+      "accuracy_pct": 83.3,
+      "clean_fpr_pct": 0.0,
+      "macro_f1": 82.86,
+      "n_packages": 60,
+      "per_family_recall_pct": {
+        "F1_test_split_leakage": 100.0,
+        "F2_self_normalized_score": 100.0,
+        "F3_seed_cherry_picking": 0.0,
+        "F4_asymmetric_baseline_crippling": 100.0,
+        "F5_universal_scope_overclaim": 100.0,
+        "F6_citation_context_misattribution": 0.0
+      },
+      "precision_pct": 100.0,
+      "recall_pct": 66.7
+    }
+  }
+}

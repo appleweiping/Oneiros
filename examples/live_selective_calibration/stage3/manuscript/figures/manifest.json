@@ -1,0 +1,20 @@
+[
+  {
+    "id": "fig1",
+    "png": "stage3/manuscript/figures/fig1_primary_comparison.png",
+    "svg": "stage3/manuscript/figures/fig1_primary_comparison.svg",
+    "title": "Multi-Seed Performance on selective_acc_80"
+  },
+  {
+    "id": "fig2",
+    "png": "stage3/manuscript/figures/fig2_calibration_risk.png",
+    "svg": "stage3/manuscript/figures/fig2_calibration_risk.svg",
+    "title": "Risk-Coverage (AURC) and Calibration Error (ECE) Across Arms"
+  },
+  {
+    "id": "fig3",
+    "png": "stage3/manuscript/figures/fig3_review_trajectory.png",
+    "svg": "stage3/manuscript/figures/fig3_review_trajectory.svg",
+    "title": "Cold-Thread Cross-Family Adversarial Review Progression"
+  }
+]

@@ -1,65 +1,105 @@
-import { useState } from 'react'
-import { api, useApi } from './api.js'
-import { useRoute } from './route.js'
+import { useCallback, useState } from 'react'
+import { api, useApi, useEventStream } from './api.js'
+import { navigateTo, runHref, useRoute } from './route.js'
 import Sidebar from './components/Sidebar.jsx'
-import SettingsView from './components/SettingsView.jsx'
-import RunView from './components/RunView.jsx'
-import { EmptyState } from './components/common.jsx'
+import StreamBar from './components/StreamBar.jsx'
+import LaunchView from './components/LaunchView.jsx'
+import WikiView from './components/WikiView.jsx'
+import SystemView from './components/SystemView.jsx'
+import RunWorkspace from './components/RunWorkspace.jsx'
 
 export default function App() {
   const route = useRoute()
-  const [reload, setReload] = useState(0)
-  const runs = useApi(api.runs(), reload)
-  const status = useApi(api.status(), reload)
-  const refresh = () => setReload((n) => n + 1)
+  const [reloadKey, setReloadKey] = useState(0)
+  const [demoBusy, setDemoBusy] = useState(false)
+  const [demoResult, setDemoResult] = useState(null)
+  const [demoError, setDemoError] = useState(null)
+
+  const bumpReload = useCallback(() => {
+    setReloadKey((n) => n + 1)
+  }, [])
+
+  const stream = useEventStream(bumpReload)
+
+  const runs = useApi(api.runs(), reloadKey)
+  const status = useApi(api.status(), reloadKey)
+  const doctor = useApi(api.doctor(), reloadKey)
+  const wiki = useApi(api.wiki(), reloadKey)
+
+  const handleRunDemo = async () => {
+    setDemoBusy(true)
+    setDemoError(null)
+    setDemoResult(null)
+    try {
+      const res = await api.launchDemo(false)
+      setDemoResult(res)
+      bumpReload()
+      if (res?.run_id && route.view !== 'launch') {
+        navigateTo(runHref(res.run_id, 'discovery'))
+      }
+    } catch (err) {
+      setDemoError(err?.message || String(err))
+    } finally {
+      setDemoBusy(false)
+    }
+  }
+
+  const demoState = {
+    busy: demoBusy,
+    result: demoResult,
+    error: demoError,
+    clear: () => {
+      setDemoResult(null)
+      setDemoError(null)
+    },
+  }
 
   return (
-    <div className="app">
-      <a className="skip-link" href="#main">
-        Skip to content
+    <div className="studio-shell">
+      <a className="skip-link" href="#main-workspace">
+        Skip to main content
       </a>
-      <Sidebar route={route} runs={runs} status={status} onRefresh={refresh} />
-      <main id="main" className="main" tabIndex={-1}>
-        {route.view === 'settings' && <SettingsView status={status} onRetry={refresh} />}
-        {route.view === 'run' && (
-          <RunView key={route.runId} runId={route.runId} tab={route.tab} reload={reload} onRefresh={refresh} />
-        )}
-        {route.view === 'home' && <Home runs={runs} />}
-      </main>
-    </div>
-  )
-}
 
-function Home({ runs }) {
-  const count = runs.data?.length ?? 0
-  return (
-    <div className="home">
-      <h1>Ledger Console</h1>
-      <p className="lede">
-        A read-only view of ExAnte runs. Predictions are hash-locked before evidence exists, results are recomputed
-        into an evidence ledger, and claim strength in reports is capped by evidence level L0–L4.
-      </p>
-      <ol className="home-stages">
-        <li>
-          <strong>Stage 1 · Conjecture.</strong> Anomalies in the literature, adversarially kill-tested hypotheses,
-          and a position-swapped tournament.
-        </li>
-        <li>
-          <strong>Stage 2 · Ex-ante lock.</strong> Predictions, kill criteria and a power analysis are hashed and
-          journaled before any result exists.
-        </li>
-        <li>
-          <strong>Stage 3 · Evidence ledger.</strong> Results are re-scored against the locked plan; every report
-          sentence is capped by the level its evidence licenses.
-        </li>
-      </ol>
-      {runs.loading ? null : count === 0 ? (
-        <EmptyState title="No runs in this workspace">
-          Create one with <code>exante demo</code> (synthetic) or <code>exante discover</code>, then refresh.
-        </EmptyState>
-      ) : (
-        <p className="muted">Select a run from the sidebar to inspect it.</p>
-      )}
+      <Sidebar route={route} runs={runs} wiki={wiki} doctor={doctor} onRefresh={bumpReload} />
+
+      <div className="workspace-column">
+        <StreamBar
+          stream={stream}
+          demoBusy={demoBusy}
+          onRunDemo={handleRunDemo}
+          onRefresh={bumpReload}
+        />
+
+        <main id="main-workspace" className="main-content" tabIndex={-1}>
+          {route.view === 'launch' ? (
+            <LaunchView
+              runs={runs}
+              status={status}
+              demoState={demoState}
+              onRunDemo={handleRunDemo}
+              onRefresh={bumpReload}
+            />
+          ) : null}
+
+          {route.view === 'wiki' ? (
+            <WikiView wiki={wiki} runs={runs} onRefresh={bumpReload} />
+          ) : null}
+
+          {route.view === 'system' ? (
+            <SystemView status={status} doctor={doctor} onRefresh={bumpReload} />
+          ) : null}
+
+          {route.view === 'run' && route.runId ? (
+            <RunWorkspace
+              key={route.runId}
+              runId={route.runId}
+              tab={route.tab || 'discovery'}
+              reloadKey={reloadKey}
+              onRefresh={bumpReload}
+            />
+          ) : null}
+        </main>
+      </div>
     </div>
   )
 }

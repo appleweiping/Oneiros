@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "evidence_span": "show improved uncertainty estimation of node-based BNNs under covariate shift due to input perturbations",
+      "id": "CL1",
+      "method": "Node-based Bayesian Neural Networks with entropy-increased latent variables",
+      "metric": "uncertainty estimation",
+      "paper_id": "arxiv:2206.02435",
+      "polarity": "improves",
+      "setting": "covariate shift due to input corruptions",
+      "verified_verbatim": true
+    },
+    {
+      "evidence_span": "the method also provides robustness against noisy training labels",
+      "id": "CL2",
+      "method": "Node-based Bayesian Neural Networks with entropy-increased latent variables",
+      "metric": "robustness",
+      "paper_id": "arxiv:2206.02435",
+      "polarity": "improves",
+      "setting": "noisy training labels",
+      "verified_verbatim": true
+    },
+    {
+      "evidence_span": "calibration is brittle and can be easily lost under minimal covariate shifts",
+      "id": "CL3",
+      "method": "Importance Sampling-based Calibration",
+      "metric": "calibration",
+      "paper_id": "arxiv:2006.16405",
+      "polarity": "limitation",
+      "setting": "covariate shift (domain shift)",
+      "verified_verbatim": true
+    }
+  ],
+  "gaps": [
+    {
+      "con_claim_ids": [
+        "CL3"
+      ],
+      "gap_type": "shift_degradation",
+      "id": "G1",
+      "metric": "calibration",
+      "paper_ids": [
+        "arxiv:2006.16405"
+      ],
+      "pro_claim_ids": [],
+      "severity": 0.65,
+      "summary": "Unresolved limitation on calibration under covariate shift (domain shift): calibration is brittle and can be easily lost under minimal covariate shifts",
+      "topic": "Importance Sampling-based Calibration"
+    }
+  ],
+  "mermaid": "flowchart LR\n  G1[\"G1: Importance Sampling-based Calibration on calibration (sev=0.65)\"]\n  CL3[\"arxiv:2006.16405: -calibration (covariate shift (domain )\"] -.->|conflicts| G1",
+  "rejected_unverified_claims": []
+}

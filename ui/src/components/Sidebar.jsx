@@ -1,76 +1,93 @@
+import { fmtScore, fmtShortUtc, stageRatio } from '../format.js'
 import { runHref } from '../route.js'
-import { fmtDate, label } from '../format.js'
-import { OutcomeChip, SyntheticBadge } from './common.jsx'
+import { StatusWord } from './common.jsx'
 
-export default function Sidebar({ route, runs, status, onRefresh }) {
-  const list = Array.isArray(runs.data) ? runs.data : []
-  const sorted = [...list].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+export default function Sidebar({ route, runs, wiki, doctor, onRefresh }) {
+  const runItems = runs.data || []
+  const wikiTotal = wiki.data?.snapshot?.counts
+    ? Object.values(wiki.data.snapshot.counts).reduce((a, b) => a + b, 0)
+    : null
+  const systemState = doctor.data ? (doctor.data.ok ? 'ok' : 'attention_required') : null
+
   return (
-    <aside className="sidebar" aria-label="Runs and settings">
-      <div className="brand">
-        <a href="#/" className="brand-link">
-          <span className="brand-name">ExAnte</span>
-          <span className="brand-sub">Ledger Console</span>
+    <aside className="sidebar" aria-label="Oneiros Studio Navigation">
+      <div className="sidebar-brand">
+        <a className="sidebar-brand-link" href="#/">
+          <div className="sidebar-brand-title">Oneiros Studio v1.0.0</div>
+          <div className="sidebar-brand-sub">Autonomous Research Workbench</div>
         </a>
-        {status.data?.version && <span className="brand-version">v{status.data.version}</span>}
       </div>
 
-      <nav aria-label="Console">
-        <a
-          href="#/settings"
-          className={`nav-item${route.view === 'settings' ? ' active' : ''}`}
-          aria-current={route.view === 'settings' ? 'page' : undefined}
-        >
-          Settings &amp; status
-          {status.data && !status.data.cross_family_ok && (
-            <span className="dot dot-bad" aria-label="cross-family rule violated" />
-          )}
+      <nav className="sidebar-nav" aria-label="Primary Views">
+        <a className={`sidebar-nav-link ${route.view === 'launch' ? 'active' : ''}`} href="#/">
+          <span>Launch &amp; Overview</span>
+          <span className="mono faint">W1-W7</span>
+        </a>
+        <a className={`sidebar-nav-link ${route.view === 'wiki' ? 'active' : ''}`} href="#/wiki">
+          <span>Research Wiki</span>
+          {wikiTotal !== null ? <span className="mono muted">{wikiTotal} entries</span> : null}
+        </a>
+        <a className={`sidebar-nav-link ${route.view === 'system' ? 'active' : ''}`} href="#/system">
+          <span>System &amp; Independence</span>
+          {systemState ? <StatusWord value={systemState} /> : null}
         </a>
       </nav>
 
-      <div className="runs-head">
-        <h2>Runs</h2>
-        <button type="button" className="btn btn-small" onClick={onRefresh} aria-label="Refresh runs">
-          Refresh
-        </button>
+      <div className="sidebar-runs-section">
+        <div className="sidebar-section-head">
+          <span className="sidebar-section-title">Runs ({runItems.length})</span>
+          <button type="button" className="btn-inline" onClick={onRefresh}>
+            Refresh
+          </button>
+        </div>
+
+        {runs.loading && runItems.length === 0 ? (
+          <div className="mono muted" style={{ padding: '4px 6px' }}>
+            Loading runs...
+          </div>
+        ) : null}
+
+        {runs.error ? (
+          <div className="mono tone-neg" style={{ padding: '4px 6px' }}>
+            {runs.error.message}
+          </div>
+        ) : null}
+
+        {!runs.loading && !runs.error && runItems.length === 0 ? (
+          <div className="muted" style={{ padding: '4px 6px', fontSize: 12 }}>
+            No runs recorded yet. Launch a deterministic showcase or sleep run.
+          </div>
+        ) : null}
+
+        {runItems.length > 0 ? (
+          <ul className="runs-list">
+            {runItems.map((r) => {
+              const active = route.view === 'run' && route.runId === r.run_id
+              const ratio = stageRatio(r.stages)
+              const scoreStr =
+                r.latest_review_score !== null && r.latest_review_score !== undefined
+                  ? `${fmtScore(r.latest_review_score)} / 10`
+                  : 'score --'
+              return (
+                <li key={r.run_id}>
+                  <a className={`run-entry ${active ? 'active' : ''}`} href={runHref(r.run_id, route.tab || 'discovery')}>
+                    <div className="run-entry-title">{r.title || r.run_id}</div>
+                    <div className="run-entry-meta">
+                      <StatusWord value={r.status || 'initialized'} />
+                      <span className="mono">{scoreStr}</span>
+                      <span className="mono">{ratio.text}</span>
+                    </div>
+                    <div className="run-entry-sub">
+                      <span className="mono">{r.execution_mode || r.mode || 'live'}</span>
+                      <span className="mono">{fmtShortUtc(r.updated_at)}</span>
+                    </div>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        ) : null}
       </div>
-
-      {runs.loading && <p className="sidebar-note">Loading runs…</p>}
-      {runs.error && (
-        <p className="sidebar-note error" role="alert">
-          {runs.error.message}
-        </p>
-      )}
-      {!runs.loading && !runs.error && sorted.length === 0 && (
-        <p className="sidebar-note">
-          No runs yet. Try <code>exante demo</code>.
-        </p>
-      )}
-
-      <ul className="runs" aria-label="Runs">
-        {sorted.map((run) => {
-          const active = route.view === 'run' && route.runId === run.run_id
-          return (
-            <li key={run.run_id}>
-              <a
-                href={runHref(run.run_id, active ? route.tab : null)}
-                className={`run-item${active ? ' active' : ''}`}
-                aria-current={active ? 'page' : undefined}
-              >
-                <span className="run-title">{run.title || run.run_id}</span>
-                <span className="run-meta">
-                  <span className="run-status">{label(run.status)}</span>
-                  <OutcomeChip outcome={run.outcome} />
-                  {run.synthetic_demo && <SyntheticBadge />}
-                </span>
-                <span className="run-date">
-                  {label(run.mode)} · {fmtDate(run.created_at)}
-                </span>
-              </a>
-            </li>
-          )
-        })}
-      </ul>
     </aside>
   )
 }

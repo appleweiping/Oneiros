@@ -1,50 +1,38 @@
-# ExAnte Agent Instructions
+# Oneiros Agent & Maintainer Instructions
 
-ExAnte is a research agent built around pre-registration. Hypotheses come from verified
-contradictions in the literature. Predictions, analyses and kill criteria are hash-locked before
-any result exists. Every statistic is recomputed from raw observations, and no sentence in a
-report may claim more than its evidence level allows.
+Oneiros is an autonomous overnight AI research harness and assurance studio (`oneiros/` Python runtime + CLI + FastAPI/SSE Studio + portable `skills/` + MCP server).
 
-## Read first
+## Read First
 
-Before non-trivial work, read `README.md`, `docs/RESULT_CONTRACT.md`, `pyproject.toml`,
-`exante/config.py` and `.codex/skills/exante/SKILL.md`. The project skill is mandatory for
-implementation, release and maintenance tasks.
+Before making non-trivial edits, read `README.md`, `docs/RESULT_CONTRACT.md`, `docs/SKILLS_CATALOG.md`, `pyproject.toml`, `oneiros/config.py`, and `.codex/skills/oneiros/SKILL.md`.
 
-## Invariants (do not weaken)
+## Core Invariants (Do Not Weaken)
 
-- **Never fabricate** experiments, results, baselines, benchmark numbers or citations, in code,
-  tests, docs or fixtures. Synthetic demo data must stay labelled synthetic, and the ledger caps
-  it at L1.
-- **Locks are final.** Do not add code paths that edit a locked `prereg.vN.json` or rewrite
-  journal entries. Changes go through `amend`, which records each one as a Deviation.
-- **Result files are untrusted.** Producer-supplied statistics, verdicts, levels and attestation
-  flags must never influence the ledger. Only runner-journaled files are attested.
-- **The ledger is a pure function** of the locked pre-registration, the journaled result files and
-  the analysis parameters. `exante verify` must be able to recompute it byte for byte.
-- **Language is bounded by evidence.** Keep the calibrator lexicon and the level caps (unattested
-  ≤ L3, underpowered or incomplete provenance ≤ L2, exploratory or synthetic ≤ L1,
-  non-corroborated = L0) monotone: do not loosen them.
-- **LLMs only propose.** Claims need verbatim evidence spans, hypotheses must cite existing
-  anomaly ids, kills must cite existing papers, and verdicts are computed deterministically.
-- Keep configuration environment-driven (`EXANTE_*`, provider `*_API_KEY`). Never commit real
-  keys, private endpoints, account names or secret-shaped placeholders. Generated runs
-  (`exante_runs/`, `EXANTE_HOME`) stay out of git.
+1. **Never fabricate** experimental results, baselines, benchmark numbers, or citations in code, tests, docs, or examples. Every reported statistic in a manuscript or showcase must trace to raw executed seed observations in `stage2/results/*.json`.
+2. **Reviewer Independence is mandatory by default.** `critic`, `reviewer`, and `auditor` must use a different model family from `executor` unless `ONEIROS_ALLOW_SAME_FAMILY=1` is explicitly set (and logged). Every review and audit round must execute with `cold_thread=True` (fresh stateless nonce, zero conversation history).
+3. **Never weaken the 4-Layer Assurance Cascade.**
+   - Layer 1 (`experiment-audit`): AST static checks + cold-thread code audit before compute.
+   - Layer 2 (`result-to-claim`): deterministic Welch / bootstrap CI / Hedges $g$ / Holm recomputation.
+   - Layer 3 (`paper-claim-audit`): deterministic narrowing of unbounded universal/proof prose.
+   - Layer 4 (`citation-audit`): verification of every cited key against retrieved paper metadata.
+4. **Zero secret or private-endpoint leakage.** Keep all configuration environment-driven (`ONEIROS_*`, provider `*_API_KEY`). `oneiros/core/redact.py` and `scripts/release_scan.py` must scrub and block any `sk-*` keys or non-public gateway URLs from entering tracked files, logs, or `examples/`.
+5. **Clean visual typography.** Do not introduce shield/pill badges or checkmark/cross symbols (`√`, `×`, `✓`, `✗`, `✅`, `❌`) in UI views, showcase reports, framework diagrams, or README files.
 
-## Validation
+## Validation Gate
 
-Before any commit or release:
+Run the full gate before any commit or release:
 
 ```bash
 python -m pytest -q
-python scripts/run_ruff.py check exante tests scripts
-python scripts/run_ruff.py format --check exante tests scripts
+python scripts/run_ruff.py check oneiros tests scripts
+python scripts/run_ruff.py format --check oneiros tests scripts
 python scripts/release_scan.py
 npm --prefix ui run lint
 npm --prefix ui run build
 npm --prefix ui audit --audit-level=low --registry=https://registry.npmjs.org
+python -m pip check
+python -m pip_audit --skip-editable
 git diff --check
 ```
 
-`make verify` runs the same gate on POSIX shells. On Windows, run
-`powershell -ExecutionPolicy Bypass -File scripts\verify.ps1`.
+`make verify` runs the complete gate on POSIX systems; `powershell -ExecutionPolicy Bypass -File scripts\verify.ps1` runs it on Windows.

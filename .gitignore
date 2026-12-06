@@ -2,6 +2,8 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .env
+.env.*
+!.env.example
 *.log
 /dist/
 /build/
@@ -10,7 +12,8 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
-# generated research runs (EXANTE_HOME default)
-/exante_runs/
+# Generated Oneiros workspaces (ONEIROS_HOME default)
+/oneiros_runs/
+/.oneiros/
 /ui/dist/
 /ui/node_modules/

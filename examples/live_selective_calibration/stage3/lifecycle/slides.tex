@@ -1,0 +1,45 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\title{Local Adaptive Importance Weighted Temperature Scaling (LA-IWTS)}
+\author{ICLR Talk}
+\date{}
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}{Local Adaptive Importance Weighted Temperature Scaling (LA-IWTS)}
+\framesubtitle{ICLR Presentation | Artifact-Audited Research Summary}
+\begin{itemize}
+  \item Problem: Global temperature scaling fails under covariate shift because it applies a single scaling factor to all samples, leaving high-shift subpopulations overconfident while potentially underconfusing low-shift regions.
+  \item Core insight: Covariate shift induces sample-dependent calibration errors that correlate with local feature density ratios p\_shift(x)/p\_source(x). By estimating local importance weights and applying sample-adaptive temperature scaling, we can correct for the mismatched confidence distributions in shifted regions without perturbing ranking structure in local neighborhoods.
+  \item Evaluated across 8 deterministic seeds on mild\_covariate\_shift, severe\_subpopulation\_shift
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Motivation and Epistemic Gap}
+\framesubtitle{Resolving literature contradictions under distribution shift}
+\begin{itemize}
+  \item Post-hoc scalar calibration preserves rank ordering on symmetric margins and degrades on shifted subpopulations.
+  \item Proposed formulation: ['1. Pre-compute importance weights w(x\_i) = p\_shift(x\_i)/p\_source(x\_i) using density ratio estimation (e.g., classifier two-sample test approach with logistic regression on features)', "2. For each sample x, estimate local bandwidth σ using k-NN distance to x's nearest neighbors in source training set", '3. Compute local effective temperature: T\_local(x) = 1 + α·(w(x) - 1)·exp(-||x - x\_nn||²/2σ²) where α is a global hyperparameter', '4. Apply calibrated logits: s\_calibrated(x) = s\_raw(x) / T\_local(x)', '5. Optimize α on validation set using ECE minimization with covariate shift simulation']
+  \item Falsification boundary: If a high-shift subpopulation (e.g., simulated domain shift on 30\% of test samples) exhibits ECE reduction > 0.05 while maintaining AURC within 1\% of baseline, and ablation 2 shows no improvement over dead-001 while ablation 1 shows no calibration, the hypothesis is supported; if ablation 2 matches LA-IWTS performance, the hypothesis is refuted (global weighting suffices)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Empirical Results and Component Ablations}
+\framesubtitle{Primary metric: selective\_acc\_80 (Lineage sha256:bdf7b0c5756)}
+\begin{itemize}
+  \item la\_iwts vs max\_softmax\_baseline on selective\_acc\_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95\% CI [-0.0164, +0.0112], Holm p = 1, Hedges g = -0.18)
+  \item la\_iwts vs global\_temp\_scaling on selective\_acc\_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95\% CI [-0.0164, +0.0104], Holm p = 1, Hedges g = -0.18)
+  \item la\_iwts vs conformal\_margin\_baseline on selective\_acc\_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95\% CI [-0.0164, +0.0102], Holm p = 1, Hedges g = -0.18)
+  \item la\_iwts vs ablation\_1\_set\_0 on selective\_acc\_80: 0.8193 vs 0.8221 (directed delta -0.0029, 95\% CI [-0.0164, +0.0117], Holm p = 0.6465, Hedges g = -0.18)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Adversarial Review Progression and Scope Boundaries}
+\framesubtitle{Cold-thread cross-family verification and honest limitations}
+\begin{itemize}
+  \item Cross-family review score trajectory: 3.5 -> 3.0 / 10
+  \item 4-Layer Assurance Cascade verified script AST hygiene, claim statistics, prose bounds, and bibliography keys.
+  \item Limitation: feature-energy modulation targets covariate shift rather than pure label-prior drift.
+\end{itemize}
+\end{frame}
+\end{document}

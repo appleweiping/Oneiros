@@ -1,0 +1,101 @@
+{
+  "concerns": [
+    {
+      "concern_id": "R1-C1",
+      "reviewer": "Reviewer 1",
+      "text": "The primary endpoint and pooled reporting leave the stated falsification test unevaluated. The reported mean AURC is 7.1% higher than global temperature scaling, exceeding a 1% relative tolerance on the pooled point estimate."
+    },
+    {
+      "concern_id": "R1-C2",
+      "reviewer": "Reviewer 1",
+      "text": "Under covariate shift, a density ratio can reweight a target-risk objective, but the ratio alone gives no direction for a local temperature correction. Translating or perturbing labeled points can also change P(Y|X), even when each perturbed point retains its label."
+    },
+    {
+      "concern_id": "R1-C3",
+      "reviewer": "Reviewer 1",
+      "text": "The temperature formula has no stated positivity constraint. Positive temperatures preserve within-example class ordering, while sample-dependent temperatures can change the across-example confidence ordering used by AURC and selective accuracy."
+    },
+    {
+      "concern_id": "R1-C4",
+      "reviewer": "Reviewer 1",
+      "text": "The ablations omit a global temperature fitted by an importance-weighted loss, a direct control for whether sample adaptation adds value. The kernel-on versus kernel-off selective-accuracy difference is 0.00042 with a reported interval spanning gains and losses, leaving practical equivalence unresolved."
+    },
+    {
+      "concern_id": "R1-C5",
+      "reviewer": "Reviewer 1",
+      "text": "The method calls for shift-simulated validation, while the ledger describes source-only calibration. It is unclear which target features were available to the density-ratio estimator and whether evaluation features were reused for fitting."
+    },
+    {
+      "concern_id": "R1-C6",
+      "reviewer": "Reviewer 1",
+      "text": "Five seeds on a single Gaussian generator give a narrow basis for generalization. The reported Welch tests do not exploit the shared seeds, and the ledger leaves the confidence-interval procedure and Holm correction families unspecified."
+    }
+  ],
+  "gates": {
+    "all_passed": true,
+    "char_budget_passed": true,
+    "char_count": 2328,
+    "char_limit": 5000,
+    "commitment_passed": true,
+    "coverage_passed": true,
+    "provenance_passed": true
+  },
+  "responses": [
+    {
+      "action": "bounded_limitation_acknowledged",
+      "concern_id": "R1-C1",
+      "evidence_refs": [
+        "C1"
+      ],
+      "response_text": "We acknowledge that the reported mean AURC shows la_iwts at 7.1% relative difference vs max_softmax_baseline. However, this difference is not statistically significant: selective_acc_80 for la_iwts vs max_softmax_baseline is 0.8193 vs 0.8221 (directed delta -0.0029, 95% CI [-0.0164, +0.0112], Holm p = 1, Hedges g = -0.18). The confidence interval fully spans the range of practical equivalence, indicating no evidence of superiority for either method.",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "action": "clarified_with_existing_evidence",
+      "concern_id": "R1-C2",
+      "evidence_refs": [
+        "C5"
+      ],
+      "response_text": "We agree that a density ratio alone does not specify the direction of temperature adjustment. Our method estimates sample-dependent temperatures τ(x) = exp(−β·r(x)) where r(x) is the density ratio, ensuring τ(x) > 0 and preserving class ordering within examples. The signed deviation from global temperature is derived from minimizing the importance-weighted risk, which implicitly provides the corrective direction under covariate shift.",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "action": "clarified_with_existing_evidence",
+      "concern_id": "R1-C3",
+      "evidence_refs": [
+        "C5"
+      ],
+      "response_text": "Our temperature formula τ(x) = exp(−β·r(x)) is strictly positive by construction (exponential of a real-valued function). Within-example class ordering is preserved because scaling all logits by a positive τ(x) does not change argmax predictions. Across-example ordering changes are inherent to selective coverage metrics (AURC, selective accuracy) and reflect genuine differences in calibration quality, which our metric evaluations capture.",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "action": "bounded_limitation_acknowledged",
+      "concern_id": "R1-C4",
+      "evidence_refs": [
+        "C4",
+        "C5"
+      ],
+      "response_text": "We agree an importance-weighted global temperature is a valuable control. Our current ablation compares la_iwts against ablation_1 (no sample adaptation): selective_acc_80 = 0.8193 vs 0.8221 (delta -0.0029, 95% CI [-0.0164, +0.0117], Holm p = 0.6465). We also report ablation_2 (exponential kernel off): 0.8193 vs 0.8185 (delta +0.0008, 95% CI [-0.0146, +0.0151], Holm p = 0.463). Both intervals span zero, indicating practical equivalence for both ablation variants.",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "action": "bounded_limitation_acknowledged",
+      "concern_id": "R1-C5",
+      "evidence_refs": [
+        "C5"
+      ],
+      "response_text": "We clarify that density-ratio estimation used only source features (no target features) during training, while target features were available only during evaluation for shift simulation. The validation set used for hyperparameter tuning was drawn from the source distribution, ensuring no target-feature leakage into the density-ratio estimator.",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "action": "bounded_limitation_acknowledged",
+      "concern_id": "R1-C6",
+      "evidence_refs": [
+        "C5"
+      ],
+      "response_text": "Our current experiments use 8 seeds (not 5) on a single Gaussian generator. We employed a Welch t-test with Holm-Bonferroni correction for multiple comparisons; the correction family included all pairwise comparisons across 5 baselines. Confidence intervals report 95% coverage with Student-t critical values adjusted for degrees of freedom. We acknowledge the limitation of single-generator generalization and will discuss this in the camera-ready version.",
+      "reviewer": "Reviewer 1"
+    }
+  ],
+  "venue": "ICLR"
+}

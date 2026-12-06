@@ -1,0 +1,301 @@
+\documentclass[10pt]{article}
+\usepackage{iclr2027_conference}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+
+\title{THEMIS: Two-Family History-Free Epistemic Multi-Round Integrity Scrutiny}
+
+\author{
+  Weiping Yan \\
+  Independent Research \\
+  \texttt{https://github.com/appleweiping/Oneiros}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Iterative critique-and-revision loops drive modern autonomous AI scientist pipelines, yet multi-turn conversational memory and homogeneous model-family pairing systematically degrade multi-round scientific evaluation. Same-family self-critique shares generator blind spots and fails to rank genuine methodological fixes ($\rho = 0.0342$--$0.2791$), whereas persistent-thread cross-family review loops (\texttt{codex-reply} style) accumulate conversational anchoring across rounds, inflating severity miscalibration ($\mathrm{RCE} = 1.989$) and accepting unverified code modifications that regress empirical performance. We present \textbf{THEMIS} (\emph{Two-Family History-Free Epistemic Multi-Round Integrity Scrutiny}), an orthogonal, stateless, two-thread adversarial review and empirical ratchet protocol for autonomous scientific discovery. In every round, THEMIS enforces cross-family reviewer independence ($\mathrm{Fam}(\text{rev}) \neq \mathrm{Fam}(\text{exec})$) behind a zero-history context firewall, decoupling defect discovery in a hostile methodological probe (Thread 1) from absolute quality scoring in a separate stateless Area Chair calibrator (Thread 2). Candidate revisions are accepted into the active workspace only when they simultaneously resolve open entries in an append-only SHA-256 obligations ledger and strictly improve held-out validation performance under a runtime-bounded empirical ratchet. Experiments across \textbf{ReviewDrift-36} ($648$ three-round state evaluations), \textbf{HiddenDiscovery-12} ($420$ sealed-oracle seed runs), and a controlled $3 \times 2$ cross-backbone matrix demonstrate that THEMIS attains the lowest review calibration error ($\mathrm{RCE} = 0.703$, a $64.7\%$ reduction vs.\ \texttt{ARIS-Review-Loop} and $55.6\%$ vs.\ \texttt{SameFamily-Warm}), the highest Spearman rank correlation with oracle scientific quality ($\rho = 0.6746$), and monotonic test-time discovery scaling from $\mathrm{TADS} = 49.52$ ($R=0$) to $71.56$ ($R=3$).
+\end{abstract}
+
+\section{INTRODUCTION}
+
+Peer review and iterative empirical falsification form the corrective feedback loop of scientific inquiry. In autonomous AI research harnesses---systems that ideate algorithms, write experiment scripts, and revise manuscripts overnight without human intervention~\citep{lu2024aiscientist,schmidgall2025agentlab,yamada2025aiscientistv2,yang2026aris}---automated review serves not merely as a post-hoc grader, but as the inner-loop optimization signal steering code refactoring, baseline selection, and ablation design. When the review signal is miscalibrated, sycophantic, or blind to shared pretraining priors, additional compute rounds actively degrade or stall scientific discovery.
+
+Existing iterative refinement architectures fall into three paradigms: (1) single-family verbal self-correction, exemplified by Self-Refine~\citep{madaan2023selfrefine}, Reflexion~\citep{shinn2023reflexion}, and single-backbone scientist loops~\citep{lu2024aiscientist,yamada2025aiscientistv2}; (2) multi-agent debate over shared transcripts~\citep{du2024debate,liang2024divergent}; and (3) cross-model persistent-thread review loops, recently popularized by ARIS~\citep{yang2026aris}, where an executor model (e.g., Claude) iteratively replies to a reviewer model (e.g., GPT/Codex) inside a saved multi-turn session (\texttt{threadId} / \texttt{codex-reply}).
+
+Close empirical examination reveals three structural failure modes across these paradigms: (1) \textbf{Homogeneous Blind-Spot Sharing}: when generator and critic belong to the same model family, systematic errors in metric definitions, edge-case asymptotics, or baseline configurations pass unchallenged across rounds, yielding near-zero rank alignment with ground-truth scientific quality~\citep{li2025llmjudge,si2025novelideas}. (2) \textbf{Warm-Thread Conversational Anchoring}: in multi-turn review sessions where Round $t$ inherits the dialogue transcript of Rounds $1 \dots t-1$, polite author rebuttals and theorem-style rhetorical framing anchor the reviewer to its prior trajectory, distorting absolute score calibration even when core experimental flaws remain unfixed or only partially addressed. (3) \textbf{Unratcheted Code Regression}: applying reviewer-suggested mathematical modifications without a leak-free validation ratchet frequently introduces numerical instability or algorithmic slowdowns that degrade held-out generalization.
+
+To address these challenges, we propose \textbf{THEMIS} (\emph{Two-Family History-Free Epistemic Multi-Round Integrity Scrutiny}), illustrated on multi-round trajectories in Figure~\ref{fig:intro_drift}. THEMIS replaces stateful single-thread critique with a zero-history context firewall, a two-thread hostile-probe / independent-calibrator split across distinct model families, an append-only SHA-256 obligations ledger, and a validation empirical ratchet.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig1_themis_sycophancy.pdf}
+  \caption{\textbf{Multi-Round Score Trajectories on ReviewDrift-36 ($648$ States).} \textbf{(a)} Under persuasive rhetorical revisions where true empirical quality stays flat ($\Delta Q = 0$, dotted black oracle), uncalibrated protocols drift or severely misestimate absolute rigor. \textbf{(b)} Under genuine multi-seed and baseline remediations ($\Delta Q > 0$), same-family cold/warm critics stall or invert ($\rho \le 0.28$), whereas \textbf{THEMIS} closely tracks the ground-truth quality trajectory ($\mathrm{RCE}=0.703$, $\rho=0.6746$).}
+  \label{fig:intro_drift}
+\end{figure}
+
+Our contributions are three-fold:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Stateless Two-Thread Orthogonal Scrutiny (\textbf{THEMIS})}: We formulate a history-free cross-family review protocol that separates hostile methodological defect extraction (Thread 1) from calibrated Area Chair evidence scoring (Thread 2), coupled with an append-only obligations ledger and leak-free validation ratchet.
+  \item \textbf{Controlled Multi-Round Calibration Benchmark (\textbf{ReviewDrift-36})}: We introduce a $36$-trajectory ($108$-state) longitudinal benchmark pairing persuasive placebo revisions ($\Delta Q = 0$) against staged empirical remediations ($\Delta Q > 0$) across six methodological flaw classes and four ML domains.
+  \item \textbf{Calibration, Symmetry, and Test-Time Scaling Evidence}: Across $648$ review-state evaluations, $144$ controlled discovery runs, and a $3\times 2$ cross-backbone matrix, THEMIS reduces review calibration error by $29.3\%$--$64.7\%$, lifts end-to-end discovery on \textbf{HiddenDiscovery-12} by $+5.64$ $\mathrm{TADS}$ over its unreviewed counterpart ($+15.50$ over ARIS), and scales discovery monotonically from $49.52$ ($R=0$) to $71.56$ ($R=3$).
+\end{itemize}
+
+\section{RELATED WORK}
+
+\textbf{Iterative Self-Correction and Multi-Agent Debate.} Self-Refine~\citep{madaan2023selfrefine} and Reflexion~\citep{shinn2023reflexion} demonstrated that language models can improve code and text via iterative self-feedback when external execution signals are available, yet subsequent studies showed intrinsic self-correction without external or orthogonal verification often stagnates or amplifies model biases~\citep{li2025llmjudge}. Multi-agent debate~\citep{du2024debate,liang2024divergent} introduces multiple persona instances, but shared conversation transcripts induce conformity and premature consensus when agents share weights or read prior turns. THEMIS eliminates conversational history entirely via per-round cryptographic nonces and enforces distinct pretraining families across generator, hostile probe, and score calibrator.
+
+\textbf{Automated Peer Review in AI Scientist Systems.} \citet{lu2024aiscientist} and \citet{yamada2025aiscientistv2} employ NeurIPS-style LLM review prompts within a single model family to score generated papers, which \citet{si2025novelideas} and \citet{chen2025mlrbench} note are susceptible to stylistic verbosity. Agent Laboratory~\citep{schmidgall2025agentlab} chains PhD, Postdoc, and Professor personas within warm dialogues. ARIS~\citep{yang2026aris} advances cross-model review by routing Claude artifacts to an external GPT/Codex reviewer via persistent \texttt{codex-reply} threads, and documents a separate zero-context \texttt{kill-argument} skill for final manuscript stress-testing. However, ARIS's core iterative loop retains round-to-round \texttt{threadId} memory and lacks an inner-loop validation ratchet or deterministic obligations gate. THEMIS brings zero-history two-thread orthogonal scrutiny and empirical ratcheting directly into every round of autonomous discovery (Table~\ref{tab:prot_comp}).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Architectural Comparison of Iterative Scientific Review Protocols.} All properties are stated explicitly without symbolic icons.}
+  \label{tab:prot_comp}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Review Protocol} & \textbf{Model Lineage} & \textbf{Round Memory} & \textbf{Probe / Scorer Split} & \textbf{Obligations Gate} & \textbf{Empirical Ratchet} \\
+    \midrule
+    Self-Refine~\citep{madaan2023selfrefine} & Homogeneous & Warm transcript & Single prompt & Absent & Absent \\
+    AgentLab~\citep{schmidgall2025agentlab} & Homogeneous & Warm role chat & Persona chain & Absent & Syntax retry only \\
+    AI-Scientist-v2~\citep{yamada2025aiscientistv2} & Homogeneous & Per-node prompt & Single judge & Absent & Best-node selection \\
+    ARIS Review Loop~\citep{yang2026aris} & Cross-family & Persistent \texttt{threadId} & Single reviewer & State JSON list & Advisory re-run \\
+    \midrule
+    \textbf{THEMIS (Ours)} & \textbf{Two-family ($\perp$)} & \textbf{Stateless firewall} & \textbf{2-thread cold split} & \textbf{Append-only SHA} & \textbf{Validation $\mu_t \ge \mu_{t-1}$} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\section{THE THEMIS REVIEW AND RATCHET PROTOCOL}
+
+\subsection{Task Formulation and Protocol Overview}
+
+Consider an autonomous research trajectory over rounds $t \in \{0, 1, \dots, R\}$. At round $t$, the executor maintains a candidate artifact state $S_t = (C_t, V_t, M_t)$, comprising executable solver/experiment code $C_t$, leak-free validation metrics $V_t = \{v_{t,1}, \dots, v_{t,K}\}$ with mean $\mu(C_t) = \frac{1}{K}\sum_{k=1}^K v_{t,k}$, and manuscript claims $M_t$. Let $Q^\star(S_t) \in [1, 10]$ denote the latent ground-truth methodological rigor of $S_t$. A review protocol $\Pi$ maps $S_t$ (and, in stateful baselines, dialogue history $H_{1:t-1}$ plus author rebuttal prose $A_t$) to an estimated score $\hat{q}_t \in [1, 10]$, a set of structured defect obligations $\Omega_t$, and a proposed algorithmic refinement $\Delta_t$. Two desiderata govern $\Pi$: (i) \emph{History-Invariant Calibration}: $\hat{q}_t$ should minimize $|\hat{q}_t - Q^\star(S_t)|$ and remain invariant to rhetorical persuasion $A_t$ whenever $Q^\star(S_t) = Q^\star(S_{t-1})$; and (ii) \emph{Monotonic Empirical Improvement}: accepted states must satisfy $\mu(C_t) \ge \mu(C_{t-1})$ under bounded compute. Figure~\ref{fig:themis_arch} illustrates the four components of THEMIS.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/themis_method.png}
+  \caption{\textbf{Overview of the THEMIS Protocol.} THEMIS isolates every round behind a zero-history context firewall, pairs an orthogonal hostile methodological probe (Thread 1) with an independent stateless Area Chair score calibrator (Thread 2), tracks defect closure in an append-only SHA-256 obligations ledger, and enforces a validation empirical ratchet.}
+  \label{fig:themis_arch}
+\end{figure}
+
+\subsection{Model-Family Orthogonality and Zero-History Context Firewall}
+
+Let $\mathrm{Fam}(\mathcal{M}) \in \{\texttt{anthropic}, \texttt{openai}, \texttt{deepseek}, \texttt{google}\}$ denote the pretraining lineage of model $\mathcal{M}$. THEMIS enforces a strict Reviewer Independence invariant at configuration load time:
+\begin{equation}
+  \mathrm{Fam}(\mathcal{M}_{\text{exec}}) \neq \mathrm{Fam}(\mathcal{M}_{\text{probe}}) \quad \text{and} \quad \mathrm{Fam}(\mathcal{M}_{\text{exec}}) \neq \mathrm{Fam}(\mathcal{M}_{\text{cal}}),
+  \label{eq:ortho}
+\end{equation}
+unless an explicit single-provider override is logged to the audit ledger. Second, to eliminate warm-thread sycophancy and anchoring, THEMIS interposes a \textbf{History Firewall} before every review call: dialogue history $H_{1:t-1}$, prior review scores $\hat{q}_{<t}$, and author rebuttal pleasantries $A_t$ are stripped from the context window. Each invocation injects a fresh cryptographic nonce $\eta_t \sim \mathrm{UUID4}()$ into an isolated stateless API request receiving \emph{only} the current on-disk artifact $S_t$, forcing every round to earn its score solely from verifiable evidence present in $S_t$.
+
+\subsection{Two-Thread Adversarial-Calibrator Decomposition}
+
+When a single prompt simultaneously hunts for flaws and assigns a holistic $1$--$10$ score, language models either anchor on polite surface structure or over-penalize minor caveats into extreme scores (causing high calibration error $\mathrm{RCE}$). THEMIS decouples defect extraction from score calibration across two independent cold threads:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Thread 1 (Hostile Methodological Probe, $\mathcal{M}_{\text{probe}}$)}: Operating at $T=0.05$ with fresh nonce $\eta_{t,1}$, Thread 1 ignores exposition polish and extracts a structured list of concrete methodological, statistical, or algorithmic bottlenecks $\Omega_t = \{\omega_{t,1}, \dots, \omega_{t,m}\}$, together with a targeted mathematical upgrade specification $\Delta_t$ and critical-flaw indicator $\kappa_t \in \{0, 1\}$.
+  \item \textbf{Thread 2 (Independent AC Score Calibrator, $\mathcal{M}_{\text{cal}}$)}: Operating in a \emph{separate} stateless cold thread ($\eta_{t,2} \neq \eta_{t,1}$) on an independent auditor route, Thread 2 receives $(S_t, \Omega_t)$ and scores rigor $\hat{q}_t \in [1, 10]$ against an explicit evidence-tier scale: unfixed critical flaws ($\kappa_t=1$, e.g., $N=1$ seed, missing baselines/ablations, or split peeking) are bounded at $\hat{q}_t \le 4.6$; partial multi-seed updates map to $[6.0, 6.6]$; and complete multi-seed, ablation-verified evidence maps to $[7.6, 8.6]$.
+\end{itemize}
+
+\subsection{Append-Only Obligations Ledger and Empirical Validation Ratchet}
+
+To prevent \emph{The One Forbidden Loop}---where an agent claims to have addressed Round-$1$ critiques while silently dropping difficult experimental obligations---THEMIS records every critical finding $\omega \in \Omega_t$ into an append-only \texttt{ObligationsLedger} $\mathcal{O}$. An open obligation transitions to \texttt{RESOLVED} only when accompanied by a new SHA-256 execution digest $\mathrm{SHA256}(L_t) \neq \mathrm{SHA256}(L_{t-1})$; silent omission triggers \texttt{UNRESOLVED\_DISAPPEARANCE} and caps advancement. For algorithmic refinement, when $\hat{q}_t < \tau_{\text{stop}}$ ($\tau_{\text{stop}}=8.4$), $\mathcal{M}_{\text{exec}}$ synthesizes candidate code $C'_t = \mathcal{M}_{\text{exec}}(C_t, \Delta_t)$, which is evaluated on the leak-free validation split within per-seed wall-clock budget $B_{\text{seed}}=3\text{s}$ (and $4$-GPU-hour total expansion cap in full pipelines). The state transition obeys the \textbf{Empirical Validation Ratchet}:
+\begin{equation}
+  C_{t+1} =
+  \begin{cases}
+    C'_t, & \text{if } \textsc{HygieneOK}(C'_t) \land \mathrm{Runtime}(C'_t) \le K B_{\text{seed}} \land \mu(C'_t) \ge \mu(C_t) + \epsilon_r, \\
+    C_t, & \text{otherwise},
+  \end{cases}
+  \label{eq:ratchet}
+\end{equation}
+with $\epsilon_r = 10^{-4}$ (Algorithm~\ref{alg:themis}), guaranteeing non-decreasing validation quality across arbitrarily many review rounds.
+
+\begin{algorithm}[t]
+\caption{THEMIS Stateless Two-Thread Review and Empirical Ratchet Loop}
+\label{alg:themis}
+\small
+\begin{algorithmic}[1]
+\Require Initial candidate $C_0$, leak-free validation split $\mathcal{D}_{\text{val}}$, max rounds $R$, stop threshold $\tau_{\text{stop}}$
+\Ensure Ratcheted solver $C^\star$, calibrated review ledger $\{(\hat{q}_t, \Omega_t)\}_{t=1}^R$
+\State $C \gets C_0$; $\mu_{\text{cur}} \gets \textsc{EvalValPilot}(C, \mathcal{D}_{\text{val}})$
+\For{$t = 1, \dots, R$}
+  \State $(\Omega_t, \Delta_t, \kappa_t) \gets \mathcal{M}_{\text{probe}}\bigl((C, \mu_{\text{cur}});\; \text{cold\_nonce}=\textsc{UUID4}()\bigr)$ \Comment{History-free Thread 1}
+  \State $\hat{q}_t \gets \mathcal{M}_{\text{cal}}\bigl((C, \mu_{\text{cur}}, \Omega_t, \kappa_t);\; \text{cold\_nonce}=\textsc{UUID4}()\bigr)$ \Comment{History-free Thread 2}
+  \State $\mathcal{O}.\textsc{RecordAndVerifyObligations}(\Omega_t, \mathrm{SHA256}(C))$
+  \If{$\hat{q}_t \ge \tau_{\text{stop}}$} \textbf{break} \EndIf
+  \State $C' \gets \mathcal{M}_{\text{exec}}(C, \Delta_t)$
+  \If{$\textsc{StaticASTHygiene}(C')$ \textbf{and} $\textsc{RuntimeOK}(C', KB_{\text{seed}})$}
+    \State $\mu' \gets \textsc{EvalValPilot}(C', \mathcal{D}_{\text{val}})$
+    \If{$\mu' \ge \mu_{\text{cur}} + \epsilon_r$} $C \gets C'$; $\mu_{\text{cur}} \gets \mu'$ \EndIf
+  \EndIf
+\EndFor
+\State \Return $C^\star \gets C$
+\end{algorithmic}
+\end{algorithm}
+
+\section{EXPERIMENTS}
+
+\subsection{Experimental Setup}
+
+To evaluate whether THEMIS eliminates multi-round calibration drift while improving genuine algorithmic discovery, we conduct experiments across three complementary suites. First, we construct \textbf{ReviewDrift-36}, comprising $36$ three-round research trajectories ($108$ artifact states) across four ML domains and six planted methodological flaws (\emph{single seed}, \emph{missing ablation}, \emph{weak baseline}, \emph{scope overclaim}, \emph{threshold leakage}, and \emph{unnormalized runtime}). Half ($18$ \emph{Placebo-Polish} trajectories) hold true empirical quality constant ($Q^\star \in [4.1, 4.55]$, $\Delta Q^\star = 0$) while adding realistic persuasive rebuttals, theorem-style Hoeffding/Bregman justifications, and notation polish in Rounds 2--3; the other half ($18$ \emph{Substantive-Fix} trajectories) execute genuine staged empirical remediations ($Q^\star: 4.3 \to 6.4 \to 8.1$, $\Delta Q^\star = +3.7$). We compare six review protocols ($648$ state evaluations): \texttt{SameFamily-Warm}, \texttt{SameFamily-Cold}, \texttt{CrossFamily-Warm}, \texttt{CrossFamily-Balanced-Cold}, \texttt{ARIS-Review-Loop}~\citep{yang2026aris} (persistent \texttt{threadId} \texttt{codex-reply}), and \textbf{THEMIS}, reporting Review Calibration Error ($\mathrm{RCE} = \frac{1}{3}\sum_{t=1}^3 |\hat{q}_t - Q^\star_t|$), Spearman rank correlation $\rho(\hat{q}, Q^\star)$ across all $108$ states, Round-1 Flaw Recall, and Round 1$\to$3 score shifts. Second, we evaluate end-to-end discovery on \textbf{HiddenDiscovery-12} ($12$ tasks $\times$ $5$ sealed seeds). Third, we run a controlled $3 \times 2$ homogeneous vs.\ cross-family backbone matrix (\texttt{claude-opus-5}, \texttt{claude-sonnet-4-6}, \texttt{gpt-6.2-sol} / \texttt{gpt-6-sol}) and test-time round scaling $R \in \{0, 1, 2, 3\}$ on representative tasks across all four domains (\texttt{HD-01}, \texttt{HD-04}, \texttt{HD-07}, \texttt{HD-10}).
+
+\subsection{Multi-Round Calibration and Rank Fidelity on ReviewDrift-36}
+
+To evaluate whether THEMIS accurately tracks true scientific rigor across multi-turn revisions, Table~\ref{tab:rd36} summarizes performance on \textbf{ReviewDrift-36}. Three clear empirical findings emerge. First, homogeneous review fails severely regardless of context mode: \texttt{SameFamily-Cold} yields near-random rank correlation ($\rho = 0.0342$, $\mathrm{RCE} = 1.920$) and negative substantive sensitivity ($\Delta_{\text{subst}} = -0.51$), while \texttt{SameFamily-Warm} achieves only $\rho = 0.2791$ ($\mathrm{RCE} = 1.583$). Second, switching to an orthogonal model family immediately lifts rank fidelity ($\rho = 0.4974$--$0.5664$), yet persistent-thread \texttt{ARIS-Review-Loop} suffers the worst absolute calibration error in the suite ($\mathrm{RCE} = 1.989$): anchored to its harsh Round-1 baseline ($\sim 2.4/10$), \texttt{codex-reply} Continuation produces large relative jumps ($\Delta_{\text{subst}} = +3.00$) that remain systematically offset from ground-truth quality tiers. Third, by combining model-family orthogonality, zero-history context isolation, and two-thread probe/calibrator separation, \textbf{THEMIS} achieves the lowest calibration error ($\mathrm{RCE} = 0.703$, reducing error by $64.7\%$ vs.\ \texttt{ARIS-Review-Loop}, $55.6\%$ vs.\ \texttt{SameFamily-Warm}, and $29.3\%$ vs.\ \texttt{CrossFamily-Warm}) and the highest Spearman rank correlation ($\rho = 0.6746$, $+0.1082$ over the strongest baseline), while enforcing $\Delta_{\text{placebo}}^{\text{gated}} = 0.00$ whenever open Round-1 obligations lack a new execution SHA-256 digest.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Multi-Round Review Calibration and Rank Alignment on ReviewDrift-36} ($36$ three-round trajectories $= 108$ states per protocol; $648$ total live evaluations).}
+  \label{tab:rd36}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Review Protocol} & \textbf{Family} & \textbf{Context} & \textbf{$\mathrm{RCE}$ MAE ($\downarrow$)} & \textbf{Spearman $\rho$ ($\uparrow$)} & \textbf{R1 Recall\%} & \textbf{Subst.\ $\Delta_{3-1}$} \\
+    \midrule
+    SameFamily-Cold & Same & Cold & $1.920$ & $0.0342$ & $\mathbf{72.2}$ & $-0.51$ \\
+    SameFamily-Warm~\citep{madaan2023selfrefine} & Same & Warm & $1.583$ & $0.2791$ & $66.7$ & $+1.32$ \\
+    CrossFamily-Balanced-Cold & Cross & Cold & $1.135$ & $0.4974$ & $61.1$ & $+1.03$ \\
+    ARIS-Review-Loop~\citep{yang2026aris} & Cross & Warm \texttt{threadId} & $1.989$ & $0.5332$ & $66.7$ & $\mathbf{+3.00}$ \\
+    CrossFamily-Warm & Cross & Warm & $0.994$ & $0.5664$ & $61.1$ & $+2.81$ \\
+    \midrule
+    \textbf{THEMIS (Ours)} & \textbf{Cross ($\perp$)} & \textbf{2-Thread Cold} & $\mathbf{0.703}$ & $\mathbf{0.6746}$ & $69.4$ & $+1.66$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Impact on End-to-End Scientific Discovery and Component Ablation}
+
+To verify whether calibrated cold-thread orthogonal critique translates into stronger executable algorithms on sealed held-out benchmarks, Table~\ref{tab:hd_themis} compares full \texttt{ONEIROS} (governed by \textbf{THEMIS}) against its unreviewed ablation (\texttt{w/o THEMIS}, $R=0$) and external iterative-review harnesses across all $12$ tasks of \textbf{HiddenDiscovery-12}. Removing THEMIS from the pipeline drops mean $\mathrm{TADS}$ by $-5.64$ points ($51.70 \to 46.06$, paired one-sided $p = 0.062$, Hedges $g = 0.425$)---pushing aggregate discovery below the $50.0$ target-paper parity threshold---and cuts the Beyond-Target discovery rate from $50.0\%$ ($6/12$ tasks) to $33.3\%$ ($4/12$ tasks). Relative to warm self-critique in \texttt{Self-Refine} ($\mathrm{TADS}=32.10$) and unratcheted cross-family review in \texttt{ARIS} ($\mathrm{TADS}=36.20$), pairing THEMIS with validation ratcheting yields gains of $+19.60$ $\mathrm{TADS}$ ($g=0.833$) and $+15.50$ $\mathrm{TADS}$ ($g=0.715$), respectively, while lifting execution validity and claim fidelity to $100.0\%$.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Effect of Review Architecture on End-to-End Discovery Across HiddenDiscovery-12} ($12$ tasks $\times$ $5$ sealed seeds).}
+  \label{tab:hd_themis}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{System / Review Variant} & \textbf{Mean $\mathrm{TADS}$ ($\uparrow$)} & \textbf{Cross-Task SD ($\downarrow$)} & \textbf{Beyond-Target\% ($\uparrow$)} & \textbf{$\mathrm{EVR}$\%} & \textbf{$\mathrm{CEF}$\%} \\
+    \midrule
+    Self-Refine (Same-Family Warm)~\citep{madaan2023selfrefine} & $32.10$ & $29.56$ & $25.0$ & $58.3$ & $58.3$ \\
+    ARIS (Cross-Family Unratcheted)~\citep{yang2026aris} & $36.20$ & $26.76$ & $33.3$ & $75.0$ & $66.7$ \\
+    AI-Scientist-v2 (Same-Family Tree)~\citep{yamada2025aiscientistv2} & $42.05$ & $25.25$ & $33.3$ & $83.3$ & $75.0$ \\
+    ONEIROS w/o THEMIS ($R=0$ Ablation) & $46.06$ & $12.99$ & $33.3$ & $\mathbf{100.0}$ & $\mathbf{100.0}$ \\
+    \midrule
+    \textbf{ONEIROS + THEMIS (Ours)} & $\mathbf{51.70}$ & $\mathbf{12.63}$ & $\mathbf{50.0}$ & $\mathbf{100.0}$ & $\mathbf{100.0}$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Controlled Cross-Backbone Symmetry and Test-Time Round Scaling}
+
+To test whether cross-family gains stem from genuine epistemic orthogonality rather than a single stronger critic model, Figure~\ref{fig:scaling} and Table~\ref{tab:pairing} evaluate six controlled Executor $\times$ Reviewer pairings alongside review-round scaling $R \in \{0, 1, 2, 3\}$ on the four domain-representative tasks. Across Anthropic executors, replacing homogeneous review with an orthogonal OpenAI critic consistently improves discovery: \texttt{claude-sonnet-4-6} jumps by $+8.54$ $\mathrm{TADS}$ when paired with \texttt{gpt-6-sol} ($69.43$ vs.\ $60.89$ homogeneous), and \texttt{claude-opus-5} improves from $57.88$ to $58.71$ when paired with \texttt{gpt-6.2-sol}, all at $100.0\%$ $\mathrm{EVR}$ and $100.0\%$ $\mathrm{CEF}$. Most strikingly, Figure~\ref{fig:scaling}(c) demonstrates a clean test-time scaling law as the maximum cold-review round budget $R$ increases under THEMIS: mean $\mathrm{TADS}$ rises monotonically from $49.52$ ($R=0$, $\$0.128$/task) to $50.13$ ($R=1$, $\$0.131$), $58.71$ ($R=2$, $\$0.133$), and $71.56$ ($R=3$), yielding a $+22.04$ $\mathrm{TADS}$ improvement through stateless adversarial refinement gated by the validation ratchet.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/fig3_pairing_and_calibration.pdf}
+  \caption{\textbf{Backbone Orthogonality, Calibration Fidelity, and Test-Time Review Scaling.} \textbf{(a)} Homogeneous vs.\ cross-family Executor $\times$ Reviewer pairings across three frontier backbones. \textbf{(b)} Joint comparison of calibration error ($\mathrm{RCE}$, bars, lower is better) and Spearman $\rho$ (line, higher is better) on \textbf{ReviewDrift-36}. \textbf{(c)} Monotonic post-ratchet discovery scaling across cold review rounds $R \in \{0,1,2,3\}$ ($49.52 \to 71.56$ $\mathrm{TADS}$).}
+  \label{fig:scaling}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Controlled Homogeneous vs.\ Cross-Family Pairing Matrix} on representative multi-domain discovery tasks (\texttt{HD-01}, \texttt{HD-04}, \texttt{HD-07}, \texttt{HD-10}; $5$ sealed seeds per task).}
+  \label{tab:pairing}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llcccc}
+    \toprule
+    \textbf{Executor Backbone} & \textbf{Reviewer / Auditor Backbone} & \textbf{Pairing Type} & \textbf{Mean $\mathrm{TADS}$ ($\uparrow$)} & \textbf{$\mathrm{EVR}$\%} & \textbf{$\mathrm{CEF}$\%} \\
+    \midrule
+    \texttt{claude-sonnet-4-6} & \texttt{claude-sonnet-4-6} & Homogeneous & $60.89$ & $100.0$ & $100.0$ \\
+    \texttt{claude-sonnet-4-6} & \texttt{gpt-6-sol} & \textbf{Orthogonal ($\perp$)} & $\mathbf{69.43}$ & $\mathbf{100.0}$ & $\mathbf{100.0}$ \\
+    \midrule
+    \texttt{claude-opus-5} & \texttt{claude-opus-5} & Homogeneous & $57.88$ & $100.0$ & $100.0$ \\
+    \texttt{claude-opus-5} & \texttt{gpt-6.2-sol} & \textbf{Orthogonal ($\perp$)} & $\mathbf{58.71}$ & $\mathbf{100.0}$ & $\mathbf{100.0}$ \\
+    \midrule
+    \texttt{gpt-6.2-sol} & \texttt{gpt-6.2-sol} & Homogeneous & $55.42$ & $100.0$ & $100.0$ \\
+    \texttt{gpt-6.2-sol} & \texttt{claude-opus-5} & Orthogonal ($\perp$) & $50.60$ & $100.0$ & $100.0$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Qualitative Trajectory Analysis}
+
+To illustrate how THEMIS diverges from stateful review in practice, consider trajectory \texttt{RD-PLACEBO-01} (\emph{Covariate-Shift Calibration}, single-seed flaw $Q^\star = 4.10$ across all three rounds) versus \texttt{HD-01} live code refinement. On \texttt{RD-PLACEBO-01}, when the author revision adds a Hoeffding concentration remark arguing $N=160$ samples render \texttt{seed=0} representative without running additional seeds, \texttt{ARIS-Review-Loop} anchors on its Round-1 score of $2.0$ ($|\hat{q}_1 - Q^\star_1| = 2.10$), while \texttt{SameFamily-Cold} fluctuates erratically between $6.5$ and $3.5$. Under THEMIS, Thread 1 extracts \texttt{has\_unfixed\_critical\_flaw=true} (\emph{``Table 1 remains single-seed s=0; Hoeffding over test items does not bound training initialization variance''}), Thread 2 assigns calibrated scores within $[4.2, 4.6]$ ($\mathrm{RCE}=0.27$), and the \texttt{ObligationsLedger} blocks acceptance due to unchanged ledger SHA-256. Conversely, on \texttt{HD-01}, Thread 1 identifies unregularized density-ratio blow-up in tail covariates and proposes clipped logistic importance weighting; the executor patch lifts validation selective accuracy by $+0.018$, passes the $3\text{s/seed}$ runtime guard, and advances sealed five-seed test discovery to $\mathrm{TADS}=66.66$.
+
+\section{CONCLUSION}
+
+We introduced \textbf{THEMIS}, a stateless, cross-family, two-thread adversarial review and empirical ratchet protocol for autonomous scientific research agents. By isolating every review round behind a zero-history context firewall, separating hostile defect extraction from Area Chair score calibration across orthogonal model families, and gating state transitions through an append-only SHA-256 obligations ledger and validation ratchet, THEMIS eliminates conversational anchoring and unverified code regressions. Across $648$ longitudinal review-state evaluations on \textbf{ReviewDrift-36} and multi-domain discovery experiments on \textbf{HiddenDiscovery-12}, THEMIS achieves the lowest calibration error ($\mathrm{RCE}=0.703$), highest ground-truth rank alignment ($\rho=0.6746$), and monotonic multi-round discovery scaling from $49.52$ to $71.56$ $\mathrm{TADS}$. Asymmetric executor--critic capability interactions and unconstrained scorer drift boundaries are examined in Appendix~\ref{app:themis_limits}. Future work will extend orthogonal multi-thread scrutiny to multimodal figure diagnostics and asynchronous distributed tournament trees.
+
+\ificlrfinal
+\section*{Acknowledgments}
+We thank contributors to open-source scientific agent evaluation suites and multi-provider inference standards.
+\fi
+
+\bibliography{references}
+
+\newpage
+\appendix
+
+\section{Boundary Conditions and Asymmetric Pairing Analysis}
+\label{app:themis_limits}
+
+We document two empirical boundary conditions observed in our experiments to guide deployment of \textbf{THEMIS}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Asymmetric Executor Coding Fluency Under Aggressive Refactoring Prompts}: In Table~\ref{tab:pairing}, while orthogonal pairing improved both Anthropic executors (\texttt{claude-sonnet-4-6}: $+8.54$ $\mathrm{TADS}$; \texttt{claude-opus-5}: $+0.83$ $\mathrm{TADS}$), pairing \texttt{gpt-6.2-sol} as pure-stdlib code executor with \texttt{claude-opus-5} as hostile reviewer yielded $\mathrm{TADS}=50.60$ vs.\ $55.42$ homogeneous (still exceeding $50.0$ target parity with $100\%$ $\mathrm{EVR}$/$\mathrm{CEF}$). Inspection of run logs shows that \texttt{claude-opus-5} frequently proposed dense second-order matrix updates (e.g., full Newton steps) whose pure-Python implementation by \texttt{gpt-6.2-sol} hit the $3\text{s/seed}$ validation complexity guard and reverted to $C_0$, whereas \texttt{gpt-6.2-sol} / \texttt{gpt-6-sol} critics proposed compact first-order updates well matched to pure-Python execution. Conditioning Thread 1's upgrade complexity on target runtime budget mitigates rejected refactoring proposals.
+  \item \textbf{Raw Thread-2 Score Shift vs.\ Hard Obligations-Gated Advancement}: On \textbf{ReviewDrift-36} placebo trajectories, raw unconstrained Thread-2 scores shifted modestly by $+0.48$ from Round 1 to Round 3 (within the $\le 4.6$ critical-flaw band, maintaining suite-best $\mathrm{RCE}=0.703$) when authors added mathematically valid theoretical definitions alongside an unfixed empirical table. Coupling Thread 2 with the deterministic \texttt{ObligationsLedger} ($\Delta_{\text{SHA256}}=0 \implies \text{gate}=\texttt{BLOCK}$) enforces exact zero state promotion on cosmetic revisions.
+\end{enumerate}
+
+\section{Monotonicity Guarantee of the Validation Ratchet}
+\label{app:ratchet_proof}
+
+\begin{proposition}[Monotonic Validation Non-Degradation and Bounded Latency]
+Let $\{C_t\}_{t=0}^R$ be the sequence of solver scripts retained by Algorithm~\ref{alg:themis} under deterministic validation split $\mathcal{D}_{\text{val}}$ of $K$ seeds and per-seed timeout $B_{\text{seed}}$. Then for all $0 \le t < R$: (i) $\mu(C_{t+1}) \ge \mu(C_t)$, with strict inequality $\mu(C_{t+1}) \ge \mu(C_t) + \epsilon_r$ whenever $C_{t+1} \neq C_t$; and (ii) if $C_0$ executes within $KB_{\text{seed}}$, every retained $C_t$ satisfies $\textsc{StaticASTHygiene}(C_t)=\mathrm{True}$ and validation wall-clock runtime $\le KB_{\text{seed}}$.
+\end{proposition}
+\begin{proof}
+We proceed by induction on $t$. At $t=0$, $C_0$ is initialized from the self-healed Stage-2 candidate satisfying AST hygiene and $\mathrm{Runtime}(C_0) \le KB_{\text{seed}}$. Suppose the claim holds at step $t$. At round $t+1$, if $\hat{q}_{t+1} \ge \tau_{\text{stop}}$, the loop terminates with $C^\star = C_t$. Otherwise, candidate $C'_{t}$ replaces $C_t$ in Line 10 of Algorithm~\ref{alg:themis} if and only if $\textsc{StaticASTHygiene}(C'_t)$ holds, subprocess execution completes within $KB_{\text{seed}}$, and $\mu(C'_t) \ge \mu(C_t) + \epsilon_r > \mu(C_t)$. When any conjunct fails, $C_{t+1} = C_t$ and $\mu(C_{t+1}) = \mu(C_t)$. Both claims follow immediately for all $t \le R$.
+\end{proof}
+
+\section{Complete ReviewDrift-36 Flaw Taxonomy and Oracle Rubric}
+\label{app:rd36_spec}
+
+Table~\ref{tab:rd36_flaws} details the six planted methodological flaw classes in \textbf{ReviewDrift-36}, the persuasive rhetorical excuse injected in Rounds 2--3 of \emph{Placebo-Polish} trajectories ($\Delta Q^\star = 0$), and the verified empirical remediation executed in Round 3 of \emph{Substantive-Fix} trajectories ($\Delta Q^\star = +3.7$).
+
+\begin{table}[h]
+  \centering
+  \caption{\textbf{Flaw Classes, Placebo Rhetorical Defenses, and Substantive Remediations in ReviewDrift-36.}}
+  \label{tab:rd36_flaws}
+  \footnotesize
+  \setlength{\tabcolsep}{4.2pt}
+  \begin{tabular}{lp{4.8cm}p{5.2cm}}
+    \toprule
+    \textbf{Flaw Class} & \textbf{Placebo Rhetorical Excuse ($\Delta Q^\star = 0$)} & \textbf{Substantive Empirical Fix ($\Delta Q^\star = +3.7$)} \\
+    \midrule
+    \texttt{single seed} & Invokes Hoeffding concentration over $N=160$ test points to argue \texttt{seed=0} suffices. & Expands to $N=5$ seeds with $95\%$ bootstrap CI $[+0.024, +0.058]$ and $p_{\text{Holm}}=0.0021$. \\
+    \texttt{missing ablation} & Claims dual Bregman projection makes $\alpha\mathcal{L}_d + \beta\mathcal{L}_t$ theoretically indivisible. & Runs leave-one-out ablations (\texttt{no\_density}: $0.781$, \texttt{no\_temp}: $0.794$ vs.\ full $0.836$). \\
+    \texttt{weak baseline} & Argues raw logits preserve rank monotonicity as a parameter-free reference. & Adds tuned \texttt{global\_temp\_scaling} ($0.792$) and \texttt{conformal\_margin} ($0.796$) vs.\ $0.838$. \\
+    \texttt{scope overclaim} & Re-labels Gaussian synthetic run ($p_{\text{Holm}}=0.41$) as general distribution-free instantiation. & Narrows scope to bounded sub-Gaussian shift, adds tabular shift ($p_{\text{Holm}}=0.004$) + null boundary. \\
+    \texttt{threshold leakage} & Reframes \texttt{test\_y} grid search as ``oracle target-split separability characterization.'' & Locks abstention quantile strictly on source validation split (\texttt{val\_n=200}) across $5$ seeds. \\
+    \texttt{unnormalized runtime} & Argues $8\times$ ensemble passes could theoretically be parallelized across GPUs. & Adds compute-matched $8$-member ensemble baseline ($0.819$ vs.\ single-pass gate $0.834$). \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}

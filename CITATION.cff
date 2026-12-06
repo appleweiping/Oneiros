@@ -1,22 +1,25 @@
 cff-version: 1.2.0
-message: "If you use ExAnte, please cite it as below."
-title: "ExAnte: a pre-registration-first AI research agent"
+message: "If you use Oneiros in your research workflow, please cite it as below."
+title: "ONEIROS: Overnight Novelty, Executable Inquiry, and Reviewer-Orthogonal Synthesis"
 abstract: >-
-  ExAnte grounds hypotheses in verified contradictions from the literature, hash-locks
-  predictions, analyses and kill criteria before any evidence exists, recomputes every statistic
-  from raw observations, and bounds every claim in its report by a deterministic evidence level.
+  Oneiros is a full-lifecycle autonomous overnight research harness, Python runtime, interactive
+  studio, and portable agent-skill ecosystem. It grounds hypotheses in verbatim epistemic conflict
+  graphs and anti-repetition wiki memory (VECG), selects candidates through signal-to-noise
+  micro-pilots (SMPR) and self-healing multi-seed experiments (CASH), enforces stateless
+  two-family adversarial review (THEMIS / SOAR), and locks manuscripts, rebuttals, and slides
+  to raw SHA-256 execution traces via a five-layer forensic assurance cascade (ARGUS / ECAC-5).
 type: software
 authors:
   - family-names: "Yan"
     given-names: "Weiping"
-version: 2.0.0
+version: 1.0.0
 date-released: "2026-12-05"
 license: MIT
-repository-code: "https://github.com/appleweiping/ExAnte"
+repository-code: "https://github.com/appleweiping/Oneiros"
 keywords:
-  - research agent
-  - pre-registration
-  - falsification
-  - reproducibility
-  - large language models
-  - scientific discovery
+  - autonomous research
+  - ai scientist
+  - multi-agent collaboration
+  - cross-model review
+  - model context protocol
+  - scientific reproducibility

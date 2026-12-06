@@ -1,0 +1,469 @@
+{
+  "attested": true,
+  "backend": "local_sandbox",
+  "dataset_summary": "Two-class overlapping Gaussian mixture (d=5 features, sigma=1.4). Per seed: train_data=300 samples from source distribution (no shift); val_data=300 samples from source distribution (used only for calibrator/hyperparameter fitting); shifted_test_data=300 samples with covariate shift applied post-split (labels never observed during training or calibration). Mild regime: 20% of test samples shifted by magnitude 1.5 along alternating-sign diagonal. Severe regime: 35% of test samples shifted by magnitude 3.0 with extra Gaussian noise (sigma=0.75). Metrics averaged across both regimes per seed. selective_acc_80: accuracy on top-80% most-confident test samples (fixed operating point, identical definition across all arms). conformal_margin_baseline additionally reports conformal_threshold_acc (accuracy on threshold-accepted samples) and achieved_coverage (fraction accepted), which can differ from 80% under distribution shift and must not be compared directly to selective_acc_80. Expected clean accuracy range: 0.78-0.86.",
+  "observations": [
+    {
+      "arm": "max_softmax_baseline",
+      "metrics": {
+        "aurc": 0.14102,
+        "ece": 0.04805,
+        "selective_acc_80": 0.810417
+      },
+      "seed": 0
+    },
+    {
+      "arm": "global_temp_scaling",
+      "metrics": {
+        "aurc": 0.14102,
+        "ece": 0.043511,
+        "selective_acc_80": 0.810417
+      },
+      "seed": 0
+    },
+    {
+      "arm": "conformal_margin_baseline",
+      "metrics": {
+        "achieved_coverage": 0.79,
+        "aurc": 0.14102,
+        "conformal_threshold_acc": 0.812276,
+        "ece": 0.04805,
+        "selective_acc_80": 0.810417
+      },
+      "seed": 0
+    },
+    {
+      "arm": "la_iwts",
+      "metrics": {
+        "aurc": 0.149445,
+        "ece": 0.060751,
+        "selective_acc_80": 0.8
+      },
+      "seed": 0
+    },
+    {
+      "arm": "ablation_1_set_0",
+      "metrics": {
+        "aurc": 0.14102,
+        "ece": 0.04805,
+        "selective_acc_80": 0.810417
+      },
+      "seed": 0
+    },
+    {
+      "arm": "ablation_2_set_exponential_kernel_",
+      "metrics": {
+        "aurc": 0.151421,
+        "ece": 0.06353,
+        "selective_acc_80": 0.8
+      },
+      "seed": 0
+    },
+    {
+      "arm": "max_softmax_baseline",
+      "metrics": {
+        "aurc": 0.121745,
+        "ece": 0.067947,
+        "selective_acc_80": 0.816666
+      },
+      "seed": 1
+    },
+    {
+      "arm": "global_temp_scaling",
+      "metrics": {
+        "aurc": 0.121745,
+        "ece": 0.047092,
+        "selective_acc_80": 0.816666
+      },
+      "seed": 1
+    },
+    {
+      "arm": "conformal_margin_baseline",
+      "metrics": {
+        "achieved_coverage": 0.803333,
+        "aurc": 0.121745,
+        "conformal_threshold_acc": 0.811199,
+        "ece": 0.067947,
+        "selective_acc_80": 0.816666
+      },
+      "seed": 1
+    },
+    {
+      "arm": "la_iwts",
+      "metrics": {
+        "aurc": 0.126837,
+        "ece": 0.068403,
+        "selective_acc_80": 0.8125
+      },
+      "seed": 1
+    },
+    {
+      "arm": "ablation_1_set_0",
+      "metrics": {
+        "aurc": 0.121745,
+        "ece": 0.067947,
+        "selective_acc_80": 0.816666
+      },
+      "seed": 1
+    },
+    {
+      "arm": "ablation_2_set_exponential_kernel_",
+      "metrics": {
+        "aurc": 0.159022,
+        "ece": 0.071601,
+        "selective_acc_80": 0.80625
+      },
+      "seed": 1
+    },
+    {
+      "arm": "max_softmax_baseline",
+      "metrics": {
+        "aurc": 0.098034,
+        "ece": 0.040523,
+        "selective_acc_80": 0.84375
+      },
+      "seed": 2
+    },
+    {
+      "arm": "global_temp_scaling",
+      "metrics": {
+        "aurc": 0.098034,
+        "ece": 0.046781,
+        "selective_acc_80": 0.84375
+      },
+      "seed": 2
+    },
+    {
+      "arm": "conformal_margin_baseline",
+      "metrics": {
+        "achieved_coverage": 0.765,
+        "aurc": 0.098034,
+        "conformal_threshold_acc": 0.852384,
+        "ece": 0.040523,
+        "selective_acc_80": 0.84375
+      },
+      "seed": 2
+    },
+    {
+      "arm": "la_iwts",
+      "metrics": {
+        "aurc": 0.111647,
+        "ece": 0.039724,
+        "selective_acc_80": 0.833333
+      },
+      "seed": 2
+    },
+    {
+      "arm": "ablation_1_set_0",
+      "metrics": {
+        "aurc": 0.098034,
+        "ece": 0.040523,
+        "selective_acc_80": 0.84375
+      },
+      "seed": 2
+    },
+    {
+      "arm": "ablation_2_set_exponential_kernel_",
+      "metrics": {
+        "aurc": 0.098327,
+        "ece": 0.052852,
+        "selective_acc_80": 0.839584
+      },
+      "seed": 2
+    },
+    {
+      "arm": "max_softmax_baseline",
+      "metrics": {
+        "aurc": 0.106516,
+        "ece": 0.046199,
+        "selective_acc_80": 0.841667
+      },
+      "seed": 3
+    },
+    {
+      "arm": "global_temp_scaling",
+      "metrics": {
+        "aurc": 0.106516,
+        "ece": 0.044215,
+        "selective_acc_80": 0.841667
+      },
+      "seed": 3
+    },
+    {
+      "arm": "conformal_margin_baseline",
+      "metrics": {
+        "achieved_coverage": 0.811667,
+        "aurc": 0.106516,
+        "conformal_threshold_acc": 0.835459,
+        "ece": 0.046199,
+        "selective_acc_80": 0.841667
+      },
+      "seed": 3
+    },
+    {
+      "arm": "la_iwts",
+      "metrics": {
+        "aurc": 0.112328,
+        "ece": 0.056904,
+        "selective_acc_80": 0.845833
+      },
+      "seed": 3
+    },
+    {
+      "arm": "ablation_1_set_0",
+      "metrics": {
+        "aurc": 0.106516,
+        "ece": 0.046199,
+        "selective_acc_80": 0.841667
+      },
+      "seed": 3
+    },
+    {
+      "arm": "ablation_2_set_exponential_kernel_",
+      "metrics": {
+        "aurc": 0.123719,
+        "ece": 0.058624,
+        "selective_acc_80": 0.847917
+      },
+      "seed": 3
+    },
+    {
+      "arm": "max_softmax_baseline",
+      "metrics": {
+        "aurc": 0.118516,
+        "ece": 0.046233,
+        "selective_acc_80": 0.822917
+      },
+      "seed": 4
+    },
+    {
+      "arm": "global_temp_scaling",
+      "metrics": {
+        "aurc": 0.118516,
+        "ece": 0.043942,
+        "selective_acc_80": 0.822917
+      },
+      "seed": 4
+    },
+    {
+      "arm": "conformal_margin_baseline",
+      "metrics": {
+        "achieved_coverage": 0.843333,
+        "aurc": 0.118516,
+        "conformal_threshold_acc": 0.816607,
+        "ece": 0.046233,
+        "selective_acc_80": 0.822917
+      },
+      "seed": 4
+    },
+    {
+      "arm": "la_iwts",
+      "metrics": {
+        "aurc": 0.127364,
+        "ece": 0.05379,
+        "selective_acc_80": 0.827083
+      },
+      "seed": 4
+    },
+    {
+      "arm": "ablation_1_set_0",
+      "metrics": {
+        "aurc": 0.118516,
+        "ece": 0.046233,
+        "selective_acc_80": 0.822917
+      },
+      "seed": 4
+    },
+    {
+      "arm": "ablation_2_set_exponential_kernel_",
+      "metrics": {
+        "aurc": 0.128836,
+        "ece": 0.052914,
+        "selective_acc_80": 0.822917
+      },
+      "seed": 4
+    },
+    {
+      "arm": "max_softmax_baseline",
+      "metrics": {
+        "aurc": 0.128181,
+        "ece": 0.045203,
+        "selective_acc_80": 0.820833
+      },
+      "seed": 5
+    },
+    {
+      "arm": "global_temp_scaling",
+      "metrics": {
+        "aurc": 0.128181,
+        "ece": 0.045203,
+        "selective_acc_80": 0.820833
+      },
+      "seed": 5
+    },
+    {
+      "arm": "conformal_margin_baseline",
+      "metrics": {
+        "achieved_coverage": 0.786667,
+        "aurc": 0.128181,
+        "conformal_threshold_acc": 0.821272,
+        "ece": 0.045203,
+        "selective_acc_80": 0.820833
+      },
+      "seed": 5
+    },
+    {
+      "arm": "la_iwts",
+      "metrics": {
+        "aurc": 0.133176,
+        "ece": 0.04766,
+        "selective_acc_80": 0.816666
+      },
+      "seed": 5
+    },
+    {
+      "arm": "ablation_1_set_0",
+      "metrics": {
+        "aurc": 0.128181,
+        "ece": 0.045203,
+        "selective_acc_80": 0.820833
+      },
+      "seed": 5
+    },
+    {
+      "arm": "ablation_2_set_exponential_kernel_",
+      "metrics": {
+        "aurc": 0.132172,
+        "ece": 0.048937,
+        "selective_acc_80": 0.816666
+      },
+      "seed": 5
+    },
+    {
+      "arm": "max_softmax_baseline",
+      "metrics": {
+        "aurc": 0.116966,
+        "ece": 0.059799,
+        "selective_acc_80": 0.81875
+      },
+      "seed": 6
+    },
+    {
+      "arm": "global_temp_scaling",
+      "metrics": {
+        "aurc": 0.116966,
+        "ece": 0.051775,
+        "selective_acc_80": 0.81875
+      },
+      "seed": 6
+    },
+    {
+      "arm": "conformal_margin_baseline",
+      "metrics": {
+        "achieved_coverage": 0.808333,
+        "aurc": 0.116966,
+        "conformal_threshold_acc": 0.811872,
+        "ece": 0.059799,
+        "selective_acc_80": 0.81875
+      },
+      "seed": 6
+    },
+    {
+      "arm": "la_iwts",
+      "metrics": {
+        "aurc": 0.118827,
+        "ece": 0.046548,
+        "selective_acc_80": 0.816667
+      },
+      "seed": 6
+    },
+    {
+      "arm": "ablation_1_set_0",
+      "metrics": {
+        "aurc": 0.116966,
+        "ece": 0.059799,
+        "selective_acc_80": 0.81875
+      },
+      "seed": 6
+    },
+    {
+      "arm": "ablation_2_set_exponential_kernel_",
+      "metrics": {
+        "aurc": 0.122238,
+        "ece": 0.052449,
+        "selective_acc_80": 0.8125
+      },
+      "seed": 6
+    },
+    {
+      "arm": "max_softmax_baseline",
+      "metrics": {
+        "aurc": 0.114842,
+        "ece": 0.073998,
+        "selective_acc_80": 0.802083
+      },
+      "seed": 7
+    },
+    {
+      "arm": "global_temp_scaling",
+      "metrics": {
+        "aurc": 0.114842,
+        "ece": 0.056337,
+        "selective_acc_80": 0.802083
+      },
+      "seed": 7
+    },
+    {
+      "arm": "conformal_margin_baseline",
+      "metrics": {
+        "achieved_coverage": 0.758333,
+        "aurc": 0.114842,
+        "conformal_threshold_acc": 0.814099,
+        "ece": 0.073998,
+        "selective_acc_80": 0.802083
+      },
+      "seed": 7
+    },
+    {
+      "arm": "la_iwts",
+      "metrics": {
+        "aurc": 0.127085,
+        "ece": 0.075971,
+        "selective_acc_80": 0.802083
+      },
+      "seed": 7
+    },
+    {
+      "arm": "ablation_1_set_0",
+      "metrics": {
+        "aurc": 0.114842,
+        "ece": 0.073998,
+        "selective_acc_80": 0.802083
+      },
+      "seed": 7
+    },
+    {
+      "arm": "ablation_2_set_exponential_kernel_",
+      "metrics": {
+        "aurc": 0.12802,
+        "ece": 0.071377,
+        "selective_acc_80": 0.802083
+      },
+      "seed": 7
+    }
+  ],
+  "run_id": "20261205-selective-calibration-under-covariate-105602",
+  "runtime_s": 172.71,
+  "schema_version": "1.0",
+  "script_sha256": "sha256:1168926d0432777739212bd008f0d1e55b8d8512b8fc312385e1ff8bb2cce043",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

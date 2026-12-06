@@ -1,0 +1,198 @@
+{
+  "cross_backbone_matrix": {
+    "ClaudeOpus5_Homo": {
+      "cef_pct": 100.0,
+      "cross_family": false,
+      "evr_pct": 100.0,
+      "executor": "claude-opus-5",
+      "reviewer": "claude-opus-5",
+      "tads_mean": 57.88
+    },
+    "ClaudeOpus5_x_GPT62Sol": {
+      "cef_pct": 100.0,
+      "cross_family": true,
+      "evr_pct": 100.0,
+      "executor": "claude-opus-5",
+      "reviewer": "gpt-6.2-sol",
+      "tads_mean": 58.71
+    },
+    "GPT62Sol_Homo": {
+      "cef_pct": 100.0,
+      "cross_family": false,
+      "evr_pct": 100.0,
+      "executor": "gpt-6.2-sol",
+      "reviewer": "gpt-6.2-sol",
+      "tads_mean": 55.42
+    },
+    "GPT62Sol_x_ClaudeOpus5": {
+      "cef_pct": 100.0,
+      "cross_family": true,
+      "evr_pct": 100.0,
+      "executor": "gpt-6.2-sol",
+      "reviewer": "claude-opus-5",
+      "tads_mean": 50.6
+    },
+    "Sonnet46_Homo": {
+      "cef_pct": 100.0,
+      "cross_family": false,
+      "evr_pct": 100.0,
+      "executor": "claude-sonnet-4-6",
+      "reviewer": "claude-sonnet-4-6",
+      "tads_mean": 60.89
+    },
+    "Sonnet46_x_GPT6Sol": {
+      "cef_pct": 100.0,
+      "cross_family": true,
+      "evr_pct": 100.0,
+      "executor": "claude-sonnet-4-6",
+      "reviewer": "gpt-6-sol",
+      "tads_mean": 69.43
+    }
+  },
+  "pilot_seed_sensitivity": [
+    {
+      "mean_runtime_s": 183.22,
+      "pilot_seeds": 0,
+      "tads_mean": 61.31
+    },
+    {
+      "mean_runtime_s": 253.75,
+      "pilot_seeds": 1,
+      "tads_mean": 38.23
+    },
+    {
+      "mean_runtime_s": 200.83,
+      "pilot_seeds": 2,
+      "tads_mean": 58.71
+    },
+    {
+      "mean_runtime_s": 168.71,
+      "pilot_seeds": 3,
+      "tads_mean": 48.59
+    },
+    {
+      "mean_runtime_s": 267.25,
+      "pilot_seeds": 5,
+      "tads_mean": 42.87
+    }
+  ],
+  "review_round_sensitivity": [
+    {
+      "mean_cost_usd": 0.1278,
+      "review_rounds": 0,
+      "tads_mean": 49.52
+    },
+    {
+      "mean_cost_usd": 0.131,
+      "review_rounds": 1,
+      "tads_mean": 50.13
+    },
+    {
+      "mean_cost_usd": 0.133,
+      "review_rounds": 2,
+      "tads_mean": 58.71
+    },
+    {
+      "mean_cost_usd": 0.2152,
+      "review_rounds": 3,
+      "tads_mean": 71.56
+    }
+  ],
+  "wiki_spiral_sessions": [
+    {
+      "best_stateless_map": {
+        "HD-01": 56.76,
+        "HD-04": 20.0,
+        "HD-07": 20.0,
+        "HD-10": 20.0
+      },
+      "best_wiki_map": {
+        "HD-01": 20.0,
+        "HD-04": 48.11,
+        "HD-07": 80.26,
+        "HD-10": 56.38
+      },
+      "session": 1,
+      "stateless_BestSoFar_tads": 29.19,
+      "stateless_dead_end_rate_pct": 75.0,
+      "wiki_BestSoFar_tads": 51.19,
+      "wiki_dead_end_rate_pct": 25.0
+    },
+    {
+      "best_stateless_map": {
+        "HD-01": 100.0,
+        "HD-04": 20.0,
+        "HD-07": 20.0,
+        "HD-10": 20.0
+      },
+      "best_wiki_map": {
+        "HD-01": 33.79,
+        "HD-04": 49.5,
+        "HD-07": 80.26,
+        "HD-10": 56.38
+      },
+      "session": 2,
+      "stateless_BestSoFar_tads": 40.0,
+      "stateless_dead_end_rate_pct": 75.0,
+      "wiki_BestSoFar_tads": 54.98,
+      "wiki_dead_end_rate_pct": 0.0
+    },
+    {
+      "best_stateless_map": {
+        "HD-01": 100.0,
+        "HD-04": 20.0,
+        "HD-07": 20.0,
+        "HD-10": 20.0
+      },
+      "best_wiki_map": {
+        "HD-01": 33.79,
+        "HD-04": 49.66,
+        "HD-07": 80.26,
+        "HD-10": 84.45
+      },
+      "session": 3,
+      "stateless_BestSoFar_tads": 40.0,
+      "stateless_dead_end_rate_pct": 75.0,
+      "wiki_BestSoFar_tads": 62.04,
+      "wiki_dead_end_rate_pct": 25.0
+    },
+    {
+      "best_stateless_map": {
+        "HD-01": 100.0,
+        "HD-04": 20.0,
+        "HD-07": 20.0,
+        "HD-10": 20.0
+      },
+      "best_wiki_map": {
+        "HD-01": 100.0,
+        "HD-04": 49.66,
+        "HD-07": 80.26,
+        "HD-10": 84.45
+      },
+      "session": 4,
+      "stateless_BestSoFar_tads": 40.0,
+      "stateless_dead_end_rate_pct": 100.0,
+      "wiki_BestSoFar_tads": 78.59,
+      "wiki_dead_end_rate_pct": 0.0
+    },
+    {
+      "best_stateless_map": {
+        "HD-01": 100.0,
+        "HD-04": 20.0,
+        "HD-07": 20.0,
+        "HD-10": 20.0
+      },
+      "best_wiki_map": {
+        "HD-01": 100.0,
+        "HD-04": 49.66,
+        "HD-07": 80.26,
+        "HD-10": 84.45
+      },
+      "session": 5,
+      "stateless_BestSoFar_tads": 40.0,
+      "stateless_dead_end_rate_pct": 100.0,
+      "wiki_BestSoFar_tads": 78.59,
+      "wiki_dead_end_rate_pct": 0.0
+    }
+  ]
+}

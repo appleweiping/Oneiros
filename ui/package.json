@@ -1,8 +1,8 @@
 {
-  "name": "exante-ui",
+  "name": "oneiros-ui",
   "private": true,
-  "version": "2.0.0",
-  "description": "ExAnte Ledger Console: read-only UI for pre-registered runs, evidence ledgers and reports.",
+  "version": "1.0.0",
+  "description": "Oneiros Studio: interactive web workbench for the Oneiros v1.0.0 autonomous overnight research harness.",
   "type": "module",
   "engines": {
     "node": ">=22.18.0"
