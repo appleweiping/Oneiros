@@ -28,7 +28,7 @@ PRIVATE_HOST_RE = re.compile(
     r"doi\.org|github\.com|raw\.githubusercontent\.com|pypi\.org|registry\.npmjs\.org|"
     r"python\.org|keepachangelog\.com|semver\.org|(?:www\.)?w3\.org|xmlns\.com|cdn\.jsdelivr\.net|"
     r"aclanthology\.org|openreview\.net|proceedings\.neurips\.cc|proceedings\.mlr\.press|"
-    r"jmlr\.org|dl\.acm\.org|aaai\.org|iclr\.cc|icml\.cc|sakana\.ai)"
+    r"jmlr\.org|dl\.acm\.org|aaai\.org|iclr\.cc|icml\.cc|sakana\.ai|anonymous\.4open\.science)"
     r"(?:[:/\"'\s)]|$))[a-zA-Z0-9.\-]+(?:\.[a-zA-Z]{2,})(?::\d+)?",
 )
 

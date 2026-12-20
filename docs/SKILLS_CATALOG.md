@@ -29,7 +29,7 @@ claude mcp add oneiros -- python3 -m oneiros.cli mcp
 | `sleep-pipeline` | End-to-End (`W1`–`W7`) | `oneiros sleep "<topic>"` | Full overnight autonomous loop from problem prompt to audited paper, rebuttal, resubmit check, slides, and HTML report |
 | `idea-discovery` | Stage 1 (`W1`) | `oneiros discover / extend / transfer` | Literature retrieval, Verbatim Epistemic Conflict Graph (`VECG`), Wiki dead-end check, cold critique, and SNR Micro-Pilot Ratchet (`SMPR`) |
 | `experiment-bridge` | Stage 2 (`W2`) | `oneiros bridge` + `oneiros run` | Multi-arm and ablation synthesis, pre-run AST + cross-family cold code audit, M0 sanity probe, error-class self-healing (`CASH`), local or SSH GPU execution, and empirical ratchet |
-| `auto-review-loop` | Stage 2 (`W3`) | `oneiros review <run_id>` | Stateless Orthogonal Adversarial Review (`SOAR`) with fresh nonce, 7-dimension rubric, 4-GPU-hour cap, and `REVIEW_STATE.json` recovery |
+| `auto-review-loop` | Stage 2 (`W3`) | `oneiros review <run_id>` | Two-Family History-Free Epistemic Multi-Round Integrity Scrutiny (`THEMIS`) with fresh nonce, 7-dimension rubric, 4-GPU-hour cap, and `REVIEW_STATE.json` recovery |
 | `paper-writing` | Stage 3 (`W4`) | `oneiros write <run_id>` | Deterministic vector SVG/PNG plots, Claim–Evidence Lineage Matrix, Markdown + LaTeX + BibTeX compilation |
 | `assurance-audit` | Cross-Cutting | `oneiros audit <run_id>` | 5-Layer Evidence-to-Claim Cascade (`ECAC-5`) plus SHA-256 hash-chain and staleness verification |
 | `kill-argument` | Layer 5 Audit | `oneiros.assurance.forensics` | Two-thread zero-context cross-family Senior AC attack memo + independent fresh-thread point-by-point adjudication |

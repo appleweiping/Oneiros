@@ -21,16 +21,41 @@ from ..llm.router import LLMRouter
 from ..wiki.store import ResearchWiki
 from .figures import generate_manuscript_figures
 
+_UNICODE_LATEX_MAP = (
+    ("p\u0302", r"$\hat{p}$"),
+    ("\u03b1", r"$\alpha$"),
+    ("\u03b2", r"$\beta$"),
+    ("\u03b3", r"$\gamma$"),
+    ("\u03c3", r"$\sigma$"),
+    ("\u0394", r"$\Delta$"),
+    ("\u2212", "-"),
+    ("\u2013", "--"),
+    ("\u2014", "---"),
+    ("\u00b7", r"$\cdot$"),
+    ("\u2016", r"$\|$"),
+    ("\u00b2", r"$^2$"),
+    ("\u2265", r"$\ge$"),
+    ("\u2264", r"$\le$"),
+    ("\u2248", r"$\approx$"),
+)
+
+
+def _replace_cite_match(match: re.Match[str]) -> str:
+    raw_key = match.group(1)
+    if raw_key.startswith("claim"):
+        return match.group(0)
+    clean_key = raw_key.replace(r"\_", "_")
+    return rf"\cite{{{clean_key}}}"
+
 
 def _latex_escape(text: str) -> str:
     out = text
     for ch, rep in (("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_")):
         out = out.replace(ch, rep)
-    out = re.sub(
-        r"\[([a-zA-Z0-9_]+)\]",
-        lambda m: rf"\cite{{{m.group(1)}}}" if not m.group(1).startswith("claim") else m.group(0),
-        out,
-    )
+    for uni, rep in _UNICODE_LATEX_MAP:
+        out = out.replace(uni, rep)
+    out = re.sub(r"\*\*([^*]+)\*\*", r"\\textbf{\1}", out)
+    out = re.sub(r"\[(?:cite:)?([a-zA-Z0-9_.\\]+)\]", _replace_cite_match, out)
     return out
 
 

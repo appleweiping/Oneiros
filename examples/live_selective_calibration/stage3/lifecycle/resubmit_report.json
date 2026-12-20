@@ -8,7 +8,7 @@
     "no_self_identifying_ack": true
   },
   "frozen_bib_intact": true,
-  "frozen_bib_sha256": "sha256:a64d86021df64b4640eee2b155fac15c666dc5a0d8511b5589b722a36dfd8bb7",
+  "frozen_bib_sha256": "sha256:c59abd0b148bb632320880b6b64d31677a2930177f39c638f2242747251f4275",
   "isolated_dir": "stage3/lifecycle/resubmit_neurips",
   "original_untouched": true,
   "target_venue": "NeurIPS"

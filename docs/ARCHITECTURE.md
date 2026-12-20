@@ -26,10 +26,10 @@ Recent evaluations of autonomous AI scientist systems reveal three structural fa
 
   $$U(h) = \frac{\Delta_{\text{pilot}}}{\hat{\sigma}_{\text{pilot}} + \epsilon} + \gamma \cdot \text{Nov}_{\perp}(h) - C(h)$$
 
-### Stage 2 (`W2` & `W3`): Closed-Loop Execution & Orthogonal Review (`CASH` + `SOAR`)
+### Stage 2 (`W2` & `W3`): Closed-Loop Execution & Orthogonal Review (`CASH` + `THEMIS`)
 
 - **Cold-Audited Self-Healing Execution (`CASH`, `oneiros/experiments/runner.py`, `debugger.py`, `ssh.py`)**: Synthesizes multi-arm + ablation Python suites and enforces Python AST static hygiene, single-seed M0 sanity execution, and a stateless cross-family code integrity audit *inside* an error-classified self-healing loop before running full multi-seed local sandbox or remote SSH GPU evaluations.
-- **Stateless Orthogonal Adversarial Review (`SOAR`, `oneiros/review/loop.py`)**: Every review round opens a fresh zero-history thread (`cold_thread_nonce`) in a model family distinct from the executor, scores 7 NeurIPS/ICLR/ICML dimensions, enforces a 4-GPU-hour cap on automatic empirical expansions, checkpoints `stage2/REVIEW_STATE.json`, and applies a Karpathy-style empirical ratchet (`Accept iff mu_t >= mu_{t-1}`).
+- **Two-Family History-Free Epistemic Multi-Round Integrity Scrutiny (`THEMIS`, `oneiros/review/loop.py`)**: Every review round opens fresh zero-history threads (`cold_thread_nonce`) in model families distinct from the executor, decouples hostile methodological probing from Area Chair score calibration across 7 NeurIPS/ICLR/ICML dimensions, enforces a 4-GPU-hour cap on automatic empirical expansions, checkpoints `stage2/REVIEW_STATE.json`, and applies an empirical validation ratchet (`Accept iff mu_t >= mu_{t-1} + eps_r`).
 
 ### Stage 3 (`W4` – `W7`): 5-Layer Assurance Cascade (`ECAC-5`) & Lifecycle Suite
 
