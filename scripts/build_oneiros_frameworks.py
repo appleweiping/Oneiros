@@ -68,14 +68,16 @@ def render_plate(
     arr[(mn >= 249) & ((mx - mn) <= 4)] = 255
 
     if kind == "15b":
-        # 1) Replace '42' in Mutable Score Logs (raw x=993..1008, y=139..156) with clean white
-        arr[139:156, 992:1009] = 255
-        # 2) Replace non-hex characters row above 'Sealed Test Oracles (SHA-256)' (raw x=248..412, y=520..540)
-        hd_fill = np.median(arr[500:514, 260:380].reshape(-1, 3), axis=0).round().astype(np.uint8)
-        arr[520:540, 248:412] = hd_fill
+        # 1) Replace '42' in Mutable Score Logs strictly above horizontal table rule (raw x=991..1010, y=131..150)
+        arr[131:150, 991:1010] = 255
+        # 2) Replace both hex rows above 'Sealed Test Oracles (SHA-256)' completely (raw x=246..414, y=512..540)
+        hd_fill = np.median(arr[498:510, 260:380].reshape(-1, 3), axis=0).round().astype(np.uint8)
+        arr[512:540, 246:414] = hd_fill
     elif kind == "15d":
-        # Clean 'Lineage-Lppkcd LaTeX' under document icon inside white Lifecycle Delivery card (raw x=924..982, y=641..681)
-        arr[641:681, 924:982] = 255
+        # Clean ONLY 'Lineage-Lppkcd LaTeX' strictly left of arrow (x<966) and strictly above card border (y<671)
+        arr[640:671, 927:965] = 255
+        # Also fix 'WS:' -> 'W5:' inside pill right of arrow (find 'S' around x=994..1006, y=649..662)
+        arr[649:662, 997:1005] = 255
 
     S = min(W / float(rw), H / float(rh))
     sw, sh = int(round(rw * S)), int(round(rh * S))
@@ -105,15 +107,17 @@ def render_plate(
     ax.imshow(canvas, extent=(0.0, float(W), float(H), 0.0), interpolation="antialiased", zorder=1)
 
     if kind == "15b":
-        lx, ly = m_pt(1000.0, 148.0)
-        ax.text(lx, ly, "51", fontsize=pt(21.5), fontfamily="Arial", color="#1E293B", ha="center", va="center", zorder=9)
-        hx1, hy1 = m_pt(330.0, 526.0)
-        hx2, hy2 = m_pt(330.0, 535.5)
+        lx, ly = m_pt(1000.0, 141.5)
+        ax.text(lx, ly, "51", fontsize=pt(20.5), fontfamily="Arial", color="#1E293B", ha="center", va="center", zorder=9)
+        hx1, hy1 = m_pt(330.0, 520.5)
+        hx2, hy2 = m_pt(330.0, 532.5)
         ax.text(hx1, hy1, "8f4e2b91c0d7a36e5b14c9082f7d3a5f", fontsize=pt(14.5), fontfamily="Consolas", color="#334155", ha="center", va="center", zorder=9)
         ax.text(hx2, hy2, "6378963586560989628925672884e1b0", fontsize=pt(14.5), fontfamily="Consolas", color="#334155", ha="center", va="center", zorder=9)
     elif kind == "15d":
-        tx, ty = m_pt(953.0, 660.5)
-        ax.text(tx, ty, "Lineage-\nLocked\nLaTeX", fontsize=pt(16.5), fontfamily="Arial", color="#1E293B", linespacing=1.08, ha="center", va="center", zorder=9)
+        tx, ty = m_pt(946.0, 655.5)
+        ax.text(tx, ty, "Lineage-\nLocked\nLaTeX", fontsize=pt(14.0), fontfamily="Arial", color="#1E293B", linespacing=1.02, ha="center", va="center", zorder=9)
+        wx, wy = m_pt(1001.0, 655.5)
+        ax.text(wx, wy, "5", fontsize=pt(15.5), fontfamily="Arial", fontweight="bold", color="#1E293B", ha="center", va="center", zorder=9)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     buf = io.BytesIO()
