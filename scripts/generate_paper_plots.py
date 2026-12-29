@@ -220,7 +220,7 @@ def main() -> None:
     abl_order = [
         ("ONEIROS", "Full ONEIROS"),
         ("ONEIROS-wo-SMPR", "w/o SMPR"),
-        ("ONEIROS-wo-SOAR", "w/o THEMIS"),
+        ("ONEIROS-wo-SOAR", "w/o SOAR"),
         ("ONEIROS-wo-CASH", "w/o CASH"),
     ]
     a_labels = [lbl for k, lbl in abl_order if k in hd_abl["summary"]]
@@ -313,6 +313,7 @@ def main() -> None:
         "ARGUS (Ours)",
     ]
 
+    argus_method_labels = ["ARGUS-Harness" if m == "ONEIROS" else m for m in methods]
     # Fig 1: Verification Gap + Forensic Macro-F1
     fig, axes = plt.subplots(1, 2, figsize=(8.2, 2.95), gridspec_kw={"wspace": 0.25})
     beyond_vals = [rates_by_m[m]["beyond"] for m in methods]
@@ -340,7 +341,7 @@ def main() -> None:
         color="#E05A47",
         label="Beyond-Target Rate (%)",
     )
-    axes[0].set_xticks(range(len(methods)), methods, rotation=24, ha="right", fontsize=7.5)
+    axes[0].set_xticks(range(len(methods)), argus_method_labels, rotation=24, ha="right", fontsize=7.5)
     axes[0].set_ylabel("Rate (%)")
     axes[0].set_ylim(-3, 122)
     axes[0].set_title("(a) Execution-to-Discovery Verification Gap")
@@ -425,7 +426,7 @@ def main() -> None:
         linewidth=0.6,
         label="Verification Gap (EVR - CEF, %)",
     )
-    axes[1].set_xticks(mx, methods, rotation=26, ha="right", fontsize=7.5)
+    axes[1].set_xticks(mx, argus_method_labels, rotation=26, ha="right", fontsize=7.5)
     axes[1].set_ylim(0, 88)
     axes[1].set_ylabel("Failure Rate (%)")
     axes[1].set_title("(b) Collapse & Claim-Gap Profile")

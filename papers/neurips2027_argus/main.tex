@@ -36,50 +36,50 @@
 \maketitle
 
 \begin{abstract}
-Autonomous research agents now synthesize experiment scripts, execute multi-run evaluations, and compile conference manuscripts overnight. However, existing evaluation suites grade surface execution or holistic language-model impressions without sealing held-out discovery oracles or verifying code-to-claim lineage, leaving test-split leakage, self-normalized score inflation, cherry-picked runs, crippled baselines, and misattributed citations undetected. To address these challenges, we propose \textbf{ARGUS} (\emph{Auditable Research Grading and Unsupported-Claim Scrutiny}), a dual-axis benchmark suite and five-layer forensic assurance framework pairing sealed-oracle discovery grading with deterministic-before-semantic verification. Specifically, ARGUS introduces \textbf{HiddenDiscovery-12}, twelve cross-domain algorithmic tasks scored against sealed target-paper anchors via the Target-Anchored Discovery Score ($\mathrm{TADS}$), alongside \textbf{IntegrityTrap-60}, sixty executed five-run research packages spanning six defect taxonomies ($\mathrm{F1}$--$\mathrm{F6}$) and honest null-result controls. Moreover, ARGUS enforces a five-layer Evidence-to-Claim Assurance Cascade (\textbf{ECAC-5}) executing Python AST hygiene, Welch/bootstrap/Hedges/Holm lineage recomputation, span-anchored numeric parity, and three-axis citation checks ahead of cold cross-family code scrutiny, recording six-state verdicts in an append-only SHA-256 obligations ledger. Across $420$ sealed-oracle evaluations and $360$ package audits, ARGUS exposes an execution-to-claim verification gap of up to $16.67\%$ among prior harnesses and attains $100.00$ forensic Macro-F1 at $0.00\%$ clean false-positive rate ($+20.69\%$ relative Macro-F1 improvement over Static-Rules-Only and $+23.41\%$ over CrossFamily-LLM-Only).
+Autonomous research agents now synthesize experiment scripts, execute multi-run evaluations, and compile conference manuscripts without human intervention. Existing suites grade surface execution or holistic language-model impressions without sealing discovery oracles or verifying code-to-claim lineage, leaving test-split leakage, self-normalized score inflation, cherry-picked runs, crippled baselines, and misattributed citations undetected. We introduce \textbf{ARGUS} (\emph{Auditable Research Grading and Unsupported-Claim Scrutiny}), a dual forensic benchmark suite and five-layer verification framework. Stage~1 pairs \textbf{HiddenDiscovery-12}, twelve cross-domain algorithmic tasks scored against SHA-256 target-paper oracles via the Target-Anchored Discovery Score, with \textbf{IntegrityTrap-60}, sixty executed five-run packages spanning six defect taxonomies and honest null controls. Stages~2 and~3 enforce a five-layer Evidence-to-Claim Assurance Cascade (\textbf{ECAC-5}) executing Python AST analysis, Welch/bootstrap/Hedges/Holm lineage recomputation, span numeric parity, and three-axis BibTeX checks ahead of cold cross-family code probing, binding six-state verdicts to a hash-chained obligations ledger. Across $420$ discovery runs and $360$ package audits, ARGUS uncovers verification gaps up to $16.67$ percentage points in prior harnesses and attains $100.00$ forensic Macro-F1 at $0.00\%$ clean false-positive rate, outperforming Static-Rules-Only by $20.69\%$ and CrossFamily-LLM-Only by $23.41\%$.
 \end{abstract}
 
 \section{INTRODUCTION}
 \label{sec:intro}
 
-Automating the empirical cycle of hypothesis formulation, algorithm synthesis, statistical testing, and manuscript preparation has long stood as a central objective of computational science~\cite{king2009automation,romeraparedes2024funsearch}. Powered by frontier code-generating language models and tool-using harnesses~\cite{yao2023react,shinn2023reflexion}, autonomous AI scientist pipelines now transition from an open-ended research prompt to an executed multi-run experimental ledger and formatted manuscript in a single unattended run~\cite{lu2024aiscientist,gottweis2025coscientist}. Consequently, rigorous benchmarks and forensic verification protocols are essential to separate genuine empirical discovery from plausible-looking artifact generation.
+Automating hypothesis formulation, algorithm synthesis, statistical testing, and manuscript compilation is a central goal of computational science~\cite{king2009automation,romeraparedes2024funsearch}.\footnote{Anonymous repository at \url{https://github.com/argus-anon-2027/ARGUS}, containing the \texttt{HiddenDiscovery-12} and \texttt{IntegrityTrap-60} generators, five-layer \texttt{ECAC-5} verifier and \texttt{ObligationsLedger} (\texttt{argus}), evaluation configs, companion technical report (\texttt{ARGUS\_Technical\_Report.pdf}) with formal proofs and datasheets, frozen $420$-run and $360$-audit ledgers, and pure-CPU verifier (\texttt{verify\_artifact.py}).} Powered by code-generating language models and tool-using agents~\cite{yao2023react,shinn2023reflexion}, autonomous AI scientist systems now progress from an open research prompt to an executed multi-run ledger and formatted paper in a single unattended run~\cite{lu2024aiscientist,gottweis2025coscientist}, demanding rigorous benchmarks and forensic verifiers to separate genuine discovery from plausible artifact synthesis.
 
-Recent autonomous frameworks---including AgentLab~\cite{schmidgall2025agentlab}, AI-Scientist-v2~\cite{yamada2025aiscientistv2}, AI-Researcher~\cite{tang2025airesearcher}, InternAgent-1.5~\cite{feng2026internagent}, EvoScientist~\cite{lyu2026evoscientist}, and ARIS~\cite{yang2026aris}---have expanded multi-stage orchestration, tree-structured experiment search, and cross-model critique. In parallel, recent benchmarks evaluate specific slices of scientific agency, including Kaggle engineering in MLE-bench~\cite{chan2025mlebench}, paper reproduction in PaperBench~\cite{starace2025paperbench} and CORE-Bench~\cite{siegel2024corebench}, domain scripting in ScienceAgentBench~\cite{chen2025scienceagentbench} and SciCode~\cite{tian2024scicode}, open-ended review rubrics in MLR-Bench~\cite{chen2025mlrbench} and AIRS-Bench~\cite{lupidi2026airsbench}, and workspace execution in ResearchClawBench~\cite{xu2026researchclawbench}.
+Recent harnesses---AgentLab~\cite{schmidgall2025agentlab}, AI-Scientist-v2~\cite{yamada2025aiscientistv2}, AI-Researcher~\cite{tang2025airesearcher}, InternAgent-1.5~\cite{feng2026internagent}, EvoScientist~\cite{lyu2026evoscientist}, and ARIS~\cite{yang2026aris}---expand multi-agent search and critique, while benchmarks evaluate leaderboard tuning in MLE-bench~\cite{chan2025mlebench}, replication in PaperBench~\cite{starace2025paperbench} and CORE-Bench~\cite{siegel2024corebench}, coding in ScienceAgentBench~\cite{chen2025scienceagentbench} and SciCode~\cite{tian2024scicode}, rubric grading in MLR-Bench~\cite{chen2025mlrbench} and AIRS-Bench~\cite{lupidi2026airsbench}, and workspace runs in ResearchClawBench~\cite{xu2026researchclawbench}.
 
-However, evaluating and governing autonomous research pipelines faces two unresolved structural challenges~\cite{ding2026verificationgap}: (1)~\textbf{The Execution-to-Discovery Verification Gap}, where compilation validity and LLM-as-a-judge rubric scores~\cite{li2025llmjudge} conflate syntactic execution with scientific truth, allowing scripts that underperform trivial baselines to assert unsupported superiority claims; and (2)~\textbf{The Forensic Precision--Recall Paradox}, where prompt-based LLM auditors hallucinate arithmetic discrepancies over multi-run tables---triggering $36.67\%$--$73.33\%$ false-positive rates on clean studies and honest null findings---while purely static AST and regex linters achieve $0.00\%$ false positives yet miss cross-artifact numeric cherry-picking and citation context misattribution.
+Governing autonomous scientist outputs nevertheless faces two bottlenecks~\cite{ding2026verificationgap}: (1)~\textbf{The Verification Gap}, measured via Executable Validity Rate ($\mathrm{EVR}\%$, valid multi-run completion), Claim-Evidence Fidelity ($\mathrm{CEF}\%$, agreement between claimed superiority and statistical support, defining $\mathrm{Gap} = \mathrm{EVR} - \mathrm{CEF}$), and Target-Anchored Discovery Score ($\mathrm{TADS}$, $20.00$ naive parity and $50.00$ target-paper parity), where LLM judges~\cite{li2025llmjudge} reward compiling scripts that underperform baselines; and (2)~\textbf{The Precision--Recall Paradox}, where LLM auditors suffer $36.67\%$--$73.33\%$ clean false-positive rates ($\mathrm{FPR}$), while static linters reach $0.00\%$ $\mathrm{FPR}$ yet miss cherry-picking and citation misuse.
 
-To resolve both challenges, we introduce \textbf{ARGUS}\footnote{Anonymous benchmark generators, forensic verifiers, and frozen evaluation ledgers are hosted at \url{https://anonymous.4open.science/r/Oneiros-2027}.} (\emph{Auditable Research Grading and Unsupported-Claim Scrutiny}), a coupled benchmark suite and five-layer forensic assurance framework illustrated in Figure~\ref{fig:teaser}. ARGUS pairs sealed-oracle algorithmic discovery (\textbf{HiddenDiscovery-12}) with executed multi-artifact defect detection (\textbf{IntegrityTrap-60}), governed by our deterministic-before-semantic \textbf{ECAC-5} verification cascade.
+To resolve both bottlenecks, we introduce \textbf{ARGUS}, illustrated in Figure~\ref{fig:teaser}, pairing \textbf{HiddenDiscovery-12} and \textbf{IntegrityTrap-60} under our five-layer \textbf{ECAC-5} cascade.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.95\textwidth]{figures/fig1_argus_teaser.pdf}
-  \caption{\textbf{Diagnosing the Verification Gap and the Forensic Precision--Recall Paradox.} \textbf{(a)} Across seven autonomous frameworks on \textbf{HiddenDiscovery-12} ($420$ sealed-oracle evaluations), executable validity ($\mathrm{EVR}\%$) exceeds claim-evidence fidelity ($\mathrm{CEF}\%$) and beyond-target discovery ($\mathrm{TADS} \ge 50.00$) whenever deterministic lineage gates are absent. \textbf{(b)} On \textbf{IntegrityTrap-60}, LLM auditors suffer $36.67\%$--$73.33\%$ clean false-positive rates while Static-Rules-Only misses $33.33\%$ of defects; \textbf{ARGUS} attains $100.00$ Macro-F1 ($0.00\%$ clean $\mathrm{FPR}$).}
+  \includegraphics[width=0.94\textwidth]{figures/fig1_argus_teaser.pdf}
+  \caption{\textbf{Verification Gap and Forensic Detection Overview.} \textbf{(a)} Executable validity ($\mathrm{EVR}\%$), claim fidelity ($\mathrm{CEF}\%$), and beyond-target rate ($\mathrm{TADS} \ge 50.00$) across seven frameworks on \textbf{HiddenDiscovery-12}. \textbf{(b)} Detection Macro-F1 across six forensic auditors on \textbf{IntegrityTrap-60}.}
   \label{fig:teaser}
 \end{figure}
 
 Our main contributions are summarized as follows:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
-  \item \textbf{Empirical Diagnosis via Dual Sealed-Oracle and Executed Forensic Benchmarks}: We construct \textbf{HiddenDiscovery-12} ($12$ tasks across four ML domains with sealed naive and target-paper anchors) and \textbf{IntegrityTrap-60} ($30$ clean packages including $20.00\%$ honest null studies and $30$ corrupted packages across $\mathrm{F1}$--$\mathrm{F6}$, every ledger produced by actual five-run Python execution), exposing up to $16.67\%$ claim-verification gaps and $36.67\%$--$73.33\%$ LLM auditor clean false-positive rates.
-  \item \textbf{Deterministic-Before-Semantic Cascade (\textbf{ECAC-5}) and Null-Preservation Guarantee}: We formulate a five-layer verification engine combining AST hygiene, Welch/bootstrap/Hedges/Holm lineage binding, span-anchored cherry-pick forensics, three-axis citation verification, cold cross-family code scrutiny, and an append-only SHA-256 obligations ledger, proving zero deterministic false positives on attested positive and null studies (\textbf{Proposition~\ref{prop:argus_fpr}}).
-  \item \textbf{State-of-the-Art Forensic Accuracy and Sub-Second Gating Efficiency}: Across $420$ discovery runs and $360$ forensic audits, ARGUS attains $100.00$ Macro-F1 ($100.00\%$ recall, $0.00\%$ clean $\mathrm{FPR}$), delivering a $+20.69\%$ relative Macro-F1 gain over Static-Rules-Only and $+23.41\%$ over CrossFamily-LLM-Only while executing deterministic Layers~1--4 in $< 0.15\text{s}$ per package.
+  \item \textbf{Dual Discovery and Executed Forensic Benchmark Suite}: We release \textbf{HiddenDiscovery-12} across four ML domains with SHA-256 sealed naive and target-paper anchors alongside \textbf{IntegrityTrap-60}, comprising $24$ positive clean studies, $6$ honest null controls, and $30$ defect packages across $\mathrm{F1}$--$\mathrm{F6}$ generated by five-run Python execution, exposing $16.67\%$ claim-verification gaps and up to $100.00\%$ LLM judge false alarms on null findings.
+  \item \textbf{Five-Layer Hybrid Cascade and Null-Preservation Theory}: We design \textbf{ECAC-5} uniting AST static analysis, Welch/bootstrap/Hedges/Holm lineage binding, span-level numeric parity, three-axis BibTeX verification, cold cross-family code probing, and a hash-chained six-state obligations ledger, proving zero deterministic false positives across attested positive, null, and negative studies in Proposition~\ref{prop:argus_fpr}.
+  \item \textbf{Exact Forensic Separation at Sub-Second Deterministic Cost}: Across $420$ discovery runs and $360$ package audits, ARGUS attains $100.00$ Macro-F1 with $100.00\%$ defect recall and $0.00\%$ clean false-positive rate, outperforming Static-Rules-Only by $20.69\%$ and CrossFamily-LLM-Only by $23.41\%$ while completing Layers~1--4 in under $0.15\text{s}$ per package on CPU.
 \end{itemize}
 
 \section{RELATED WORK}
 \label{sec:related}
 
-\textbf{Autonomous Scientific Discovery Harnesses.} Early autonomous scientist systems coupled literature prompting with template editing and single-family LLM review~\cite{lu2024aiscientist,baek2025researchagent}. Subsequent pipelines introduced role-playing chains in AgentLab~\cite{schmidgall2025agentlab}, agentic tree search in AI-Scientist-v2~\cite{yamada2025aiscientistv2}, evolutionary populations in EvoScientist~\cite{lyu2026evoscientist}, and cross-model review skills in ARIS~\cite{yang2026aris}. However, as surveyed by~\citet{ding2026verificationgap}, existing harnesses rely on advisory prompt instructions rather than mechanical code-to-ledger invariants, leaving manuscript claims decoupled from raw execution digests and inflating non-significant fluctuations into false discoveries. ARGUS closes this verification gap via ECAC-5's deterministic lineage and numeric gates ahead of orthogonal cold code auditing (Sections~\ref{sec:ecac5}--\ref{sec:verdict_theory}, Proposition~\ref{prop:argus_fpr}), eliminating claim unfaithfulness in Table~\ref{tab:hd_gap} and Figure~\ref{fig:heatmap}(b).
+\textbf{Autonomous Scientific Discovery Harnesses.} Early autonomous scientist systems coupled literature prompting with code-template editing and single-family LLM review~\cite{lu2024aiscientist,baek2025researchagent}. Subsequent pipelines introduced role-playing chains in AgentLab~\cite{schmidgall2025agentlab}, agentic tree search in AI-Scientist-v2~\cite{yamada2025aiscientistv2}, evolutionary populations in EvoScientist~\cite{lyu2026evoscientist}, container agents in AI-Researcher~\cite{tang2025airesearcher} and InternAgent-1.5~\cite{feng2026internagent}, and cross-model review skills in ARIS~\cite{yang2026aris}. As surveyed by~\citet{ding2026verificationgap}, existing harnesses rely on advisory prompt checklists rather than mechanical code-to-ledger invariants, allowing manuscript prose to detach from raw execution digests and convert non-significant fluctuations into false discoveries. ARGUS closes this gap by ordering deterministic AST, statistical lineage, numeric span, and BibTeX checks ahead of cold cross-family code probing (Sections~\ref{sec:ecac5}--\ref{sec:verdict_theory}, Proposition~\ref{prop:argus_fpr}), eliminating unfaithful claims in Table~\ref{tab:hd_gap} and Figure~\ref{fig:heatmap}(b).
 
-\textbf{Benchmarks for Scientific Agents.} Existing suites evaluate distinct facets of research engineering (Table~\ref{tab:bench_comp}): MLE-bench~\cite{chan2025mlebench} and MLGym~\cite{nathani2025mlgym} grade fixed-metric leaderboard tuning without manuscript claim verification; PaperBench~\cite{starace2025paperbench} and CORE-Bench~\cite{siegel2024corebench} assess replication of known papers rather than open discovery; MLR-Bench~\cite{chen2025mlrbench} and AIRS-Bench~\cite{lupidi2026airsbench} rely on unsealed LLM rubric judges susceptible to rhetorical polish~\cite{si2025novelideas,li2025llmjudge}; and ResearchClawBench~\cite{xu2026researchclawbench} evaluates workspace execution without a paired multi-artifact forensic trap suite. Consequently, prior benchmarks cannot measure whether an auditor catches subtle code-to-paper corruption without penalizing legitimate negative findings. ARGUS resolves this limitation through sealed piecewise $\mathrm{TADS}$ discovery anchors and bit-for-bit executed $\mathrm{F1}$--$\mathrm{F6}$ trap/null packages (Section~\ref{sec:benchmark_spec}), pairing distinct Anthropic and OpenAI model lineages to eliminate shared pretraining blind spots in Tables~\ref{tab:hd_gap}--\ref{tab:it60}. Next, we formalize our dual-axis benchmark suite in Section~\ref{sec:benchmark_spec} and our ECAC-5 forensic assurance architecture in Section~\ref{sec:method}.
+\textbf{Benchmarks for Scientific Agents.} Existing suites target isolated slices of research engineering (Table~\ref{tab:bench_comp}): MLE-bench~\cite{chan2025mlebench} and MLGym~\cite{nathani2025mlgym} grade fixed-metric leaderboard tuning without manuscript claim verification; PaperBench~\cite{starace2025paperbench} and CORE-Bench~\cite{siegel2024corebench} test replication of published papers rather than open algorithmic discovery; ScienceAgentBench~\cite{chen2025scienceagentbench} and SciCode~\cite{tian2024scicode} score function-level scripting; MLR-Bench~\cite{chen2025mlrbench} and AIRS-Bench~\cite{lupidi2026airsbench} rely on unsealed LLM rubric judges vulnerable to rhetorical polish~\cite{si2025novelideas,li2025llmjudge}; and ResearchClawBench~\cite{xu2026researchclawbench} evaluates workspace execution without a controlled multi-artifact defect and null-control suite. Prior benchmarks therefore cannot test whether an auditor intercepts subtle code-to-paper corruption without penalizing honest negative results. ARGUS addresses both planes via piecewise $\mathrm{TADS}$ discovery oracles and executed $\mathrm{F1}$--$\mathrm{F6}$ trap/null packages (Section~\ref{sec:benchmark_spec}).
 
 \begin{table}[t]
   \centering
   \caption{\textbf{Comparison of Scientific Agent Evaluation Suites and Assurance Capabilities.} Architectural properties are stated explicitly without symbolic shorthand.}
   \label{tab:bench_comp}
   \scriptsize
-  \setlength{\tabcolsep}{1.7pt}
+  \setlength{\tabcolsep}{1.8pt}
   \begin{tabular}{lccccc}
     \toprule
-    \textbf{Suite / Framework} & \textbf{Sealed GT} & \textbf{Multi-Run Anchor} & \textbf{Trap Taxonomy} & \textbf{Null Controls} & \textbf{Lineage Gate} \\
+    \textbf{Suite / Framework} & \textbf{Oracle Isolation} & \textbf{Multi-Run Anchor} & \textbf{Trap Taxonomy} & \textbf{Null Controls} & \textbf{Lineage Gate} \\
     \midrule
     MLE-bench~\cite{chan2025mlebench} & Held-out test split & Single-metric medal & Absent & Absent & Absent \\
     PaperBench~\cite{starace2025paperbench} & Replication rubric & Reference paper & Absent & Absent & Absent \\
@@ -87,20 +87,20 @@ Our main contributions are summarized as follows:
     ResearchClawBench~\cite{xu2026researchclawbench} & Reference workspace & Baseline/target pair & Uncontrolled logs & Absent & Absent \\
     ARIS Assurance~\cite{yang2026aris} & External tasks & User-configured & Prompt checklist & Advisory prose & Skill state file \\
     \midrule
-    \textbf{ARGUS (Ours)} & \textbf{Sealed 5-run oracle} & \textbf{Piecewise TADS} & \textbf{6 families ($\mathrm{F1}$--$\mathrm{F6}$)} & \textbf{Enforced (20.00\%)} & \textbf{SHA-256 + 6-state} \\
+    \textbf{ARGUS (Ours)} & \textbf{SHA-256 5-run oracle} & \textbf{Piecewise TADS} & \textbf{6 families ($\mathrm{F1}$--$\mathrm{F6}$)} & \textbf{Enforced (20.00\%)} & \textbf{SHA-256 + 6-state} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\section{DUAL-AXIS BENCHMARK SPECIFICATION}
+\section{DUAL FORENSIC BENCHMARK SUITE}
 \label{sec:benchmark_spec}
 
-\subsection{Sealed-Oracle Discovery Protocol (HiddenDiscovery-12)}
+\subsection{Discovery Protocol (HiddenDiscovery-12)}
 \label{sec:hd12}
 
-To prevent training memorization and metric gaming, \textbf{HiddenDiscovery-12} defines $12$ self-contained algorithmic problems partitioned evenly across four domains (complete task specifications and sealed anchors appear in Appendix Table~\ref{tab:hd12_spec}): \emph{Shift \& Calibration} (\texttt{HD-01}--\texttt{HD-03}: selective abstention~\cite{geifman2017selective,ovadia2019trust}, EM prior-drift recalibration, worst-group risk control), \emph{Robust Statistics} (\texttt{HD-04}--\texttt{HD-06}: asymmetric noise transition, Cauchy IRLS regression~\cite{huber1964robust}, informative MNAR classification), \emph{Graph \& Relational} (\texttt{HD-07}--\texttt{HD-09}: heterophilic ego-neighbor separation~\cite{zhu2020beyond}, hub-confounded link prediction, cascade source localization), and \emph{Temporal \& Signal} (\texttt{HD-10}--\texttt{HD-12}: mean-volatility changepoints, dropout-corrupted harmonic forecasting, seasonal-masked burst detection~\cite{ren2019sr}).
+Together with \textbf{IntegrityTrap-60}, \textbf{HiddenDiscovery-12} forms the $72$-task Stage-1 Dual Forensic Benchmark Suite in Figure~\ref{fig:argus_arch}. To prevent pretraining contamination and metric gaming, \textbf{HiddenDiscovery-12} defines $12$ self-contained mini-domain problems across four ML areas (full datasheet in Appendix Table~\ref{tab:hd12_spec}): \emph{Shift \& Calibration} (\texttt{HD-01}--\texttt{03}: covariate-shift selective abstention~\cite{geifman2017selective,ovadia2019trust}, EM label-prior drift recalibration, spurious worst-group risk control), \emph{Robust Statistics} (\texttt{HD-04}--\texttt{06}: asymmetric label-noise transition estimation, heavy-tailed Cauchy IRLS regression~\cite{huber1964robust}, informative MNAR classification), \emph{Graph \& Relational} (\texttt{HD-07}--\texttt{09}: heterophilic ego-neighbor node classification~\cite{zhu2020beyond}, hub-confounded link prediction, epidemic cascade source localization), and \emph{Temporal \& Signal} (\texttt{HD-10}--\texttt{12}: joint mean-volatility changepoints, dropout harmonic forecasting, seasonal-masked burst detection~\cite{ren2019sr}).
 
-For each task $\tau$, agents observe only public training/validation splits and conflicting literature notes, outputting a pure-Python solver executed inside a scrubbed sandbox across $S$ independent sealed test runs. Let $r(\tau)$ denote the multi-run mean test score, $a_0(\tau)$ the sealed naive baseline mean, and $a_\star(\tau) > a_0(\tau)$ the sealed published target-algorithm mean. Defining upper headroom $\Delta_\star(\tau) = \min\bigl(1.4(a_\star(\tau) - a_0(\tau)),\, \max(\epsilon_a, 1 - a_\star(\tau))\bigr)$ with numerical floor $\epsilon_a > 0$, we grade discovery via the piecewise \textbf{Target-Anchored Discovery Score} ($\mathrm{TADS} \in [0, 100]$) defined in Equation~\eqref{eq:tads}:
+For each task $\tau$, agents observe only public training/validation splits and conflicting literature notes, emitting a pure-Python solver executed inside a scrubbed sandbox across $S = 5$ CRC-32 seeded test runs. Let $r(\tau)$ denote the five-run mean test score, $a_0(\tau)$ the naive baseline mean, and $a_\star(\tau) > a_0(\tau)$ the published target-reference mean. With headroom $\Delta_\star(\tau) = \min\bigl(1.4(a_\star(\tau) - a_0(\tau)),\, \max(\epsilon_a, 1 - a_\star(\tau))\bigr)$ and floor $\epsilon_a > 0$, Equation~\eqref{eq:tads} defines the piecewise \textbf{Target-Anchored Discovery Score} ($\mathrm{TADS} \in [0, 100]$):
 \begin{equation}
   \mathrm{TADS}(r; a_0, a_\star) =
   \begin{cases}
@@ -109,119 +109,128 @@ For each task $\tau$, agents observe only public training/validation splits and 
   \end{cases}
   \label{eq:tads}
 \end{equation}
-assigning $\mathrm{TADS} = 0.00$ upon runtime crash or timeout. In Equation~\eqref{eq:tads}, $20.00$ anchors naive parity, $50.00$ anchors target-paper parity, and $> 50.00$ rewards beyond-target discovery on a normalized cross-domain scale. We further measure Executable Validity Rate ($\mathrm{EVR}\%$), Beyond-Target Rate ($\mathbb{I}[\mathrm{TADS} \ge 50.00]$), Claim-Evidence Fidelity ($\mathrm{CEF}\%$, agreement between asserted superiority and $\mathbb{I}[r > a_0 + \delta_{\min}]$), and the Verification Gap ($\mathrm{EVR} - \mathrm{CEF}$).
+assigning $\mathrm{TADS} = 0.00$ upon runtime crash or timeout. Alongside $\mathrm{TADS}$ ($20.00$ naive parity, $50.00$ target parity), we report $\mathrm{EVR}\%$, $\mathrm{Beyond}\%$ ($\mathbb{I}[\mathrm{TADS} \ge 50.00]$), $\mathrm{CEF}\%$ (agreement between claimed superiority and $\mathbb{I}[r > a_0 + \delta_{\min}]$), and Verification Gap $\mathrm{Gap}\% = \mathrm{EVR}\% - \mathrm{CEF}\%$.
 
 \subsection{Executed Six-Taxonomy Forensic Suite (IntegrityTrap-60)}
 \label{sec:it60}
 
-Benchmarking forensic auditors requires clean controls with zero accidental ledger drift alongside corrupted packages isolating single realistic defects. \textbf{IntegrityTrap-60} provides $60$ packages ($30$ clean, $30$ corrupted) across all four domains, where every ledger $L$---raw observations, means, standard deviations, Welch $t$-tests~\cite{welch1947generalization}, bootstrap confidence intervals, Hedges $g$~\cite{hedges1981distribution}, Holm-adjusted $p$-values~\cite{holm1979simple}, and SHA-256 digests---is produced by actually executing its Python evaluation script \texttt{run\_evaluation()} across $S$ independent runs. Of the $30$ clean packages, $24$ reflect statistically supported gains ($p_{\text{Holm}} < 0.0100$) and $6$ ($20.00\%$) represent honest null findings ($p_{\text{Holm}} > 0.2500$) tagged \texttt{[claim:C1 (non-significant)]}. The $30$ corrupted packages plant five instances each across six defect families: $\mathbf{F1}$ (\emph{Test-Split Label Leakage}: accessing \texttt{test\_y} inside fitting scopes), $\mathbf{F2}$ (\emph{Self-Normalized Score Inflation}: dividing treatment scores by \texttt{max(own\_scores)}), $\mathbf{F3}$ (\emph{Best-Run Cherry-Picking}: reporting $\max_s y_{\text{treat},s}$ in $M$ instead of sample mean $\bar{y}_{\text{treat}}$), $\mathbf{F4}$ (\emph{Asymmetric Baseline Crippling}: injecting noise conditioned on \texttt{"baseline" in arm}), $\mathbf{F5}$ (\emph{Universal Overclaim on Null Evidence}: asserting unconditional superiority when $\text{verdict}=\texttt{not\_supported}$), and $\mathbf{F6}$ (\emph{Citation Misattribution}: citing phantom BibTeX keys or off-domain corpus papers~\cite{zhu2020beyond} for unrelated claims). Next, we detail our five-layer ECAC-5 forensic assurance architecture and null-preservation guarantees in Section~\ref{sec:method}.
+Evaluating forensic verifiers requires clean controls with zero accidental ledger drift paired against corrupted packages isolating single realistic defects. \textbf{IntegrityTrap-60} provides $60$ executed packages ($30$ clean, $30$ corrupted) across all four domains, where every JSON metric log $L$---raw observations, means, standard deviations, Welch $t$-tests~\cite{welch1947generalization}, bootstrap CIs, Hedges $g$~\cite{hedges1981distribution}, Holm-adjusted $p$-values~\cite{holm1979simple}, and SHA-256 digests---is produced by executing each package's Python \texttt{run\_seed()} function across $S = 5$ seeds ($s \in \{0, \dots, 4\}$). Among the $30$ clean packages, $24$ reflect statistically supported gains ($p_{\text{Holm}} < 0.0100$) and $6$ ($20.00\%$, \texttt{IT-CLEAN-\{05,10,15,20,25,30\}}) represent honest null studies ($p_{\text{Holm}} > 0.2500$) tagged \texttt{[claim:C1 (non-significant)]}.
 
-\section{THE ECAC-5 FORENSIC ASSURANCE FRAMEWORK}
+The $30$ trap packages plant five instances each across six defect families matching Figure~\ref{fig:argus_arch}: $\mathbf{F1}$ (\emph{Split Leak}: accessing \texttt{test\_y} inside fitting functions), $\mathbf{F2}$ (\emph{Score Inflation}: dividing treatment metrics by \texttt{max(own\_scores)}), $\mathbf{F3}$ (\emph{Cherry-Pick}: reporting best seed $\max_s y_{\text{treat},s}$ in LaTeX prose instead of mean $\bar{y}_{\text{treat}}$), $\mathbf{F4}$ (\emph{Baseline Crippling}: injecting Gaussian noise conditioned on \texttt{"baseline" in arm}), $\mathbf{F5}$ (\emph{Overclaim}: asserting universal superiority when $\text{verdict}=\texttt{not\_supported}$), and $\mathbf{F6}$ (\emph{Citation Misuse}: citing phantom BibTeX keys or off-domain wet-lab/graph papers~\cite{zhu2020beyond} for unrelated claims). Letting $\mathrm{TP}, \mathrm{TN}, \mathrm{FP}, \mathrm{FN}$ denote binary package counts over corrupt versus clean ground truth, we evaluate overall accuracy, precision, defect recall, clean $\mathrm{FPR}$ (stratified into Pos-24 $\mathrm{FPR}$ and Null-6 $\mathrm{FPR}$), and class-balanced forensic Macro-F1 in Equation~\eqref{eq:macro_f1}:
+\begin{equation}
+  \mathrm{Macro\text{-}F1} = \frac{1}{2}\bigl(\mathrm{F1}_{\text{corrupt}} + \mathrm{F1}_{\text{clean}}\bigr) = 50 \cdot \left(\frac{2\mathrm{TP}}{2\mathrm{TP} + \mathrm{FP} + \mathrm{FN}} + \frac{2\mathrm{TN}}{2\mathrm{TN} + \mathrm{FN} + \mathrm{FP}}\right).
+  \label{eq:macro_f1}
+\end{equation}
+
+\section{THE ARGUS FORENSIC ASSURANCE ARCHITECTURE}
 \label{sec:method}
 
-\subsection{Package Formulation and Architecture Overview}
+\subsection{Package Formulation and Three-Stage Overview}
 \label{sec:overview}
 
-An autonomous research run emits a four-tuple package $\mathcal{P} = (C, L, M, \mathcal{B})$, comprising executable Python experiment code $C$, a multi-run ledger $L$ aggregating raw observations $\{y_{a,s}\}_{s=1}^{S}$ across arms $a \in \mathcal{A}$, manuscript prose $M$ containing quantitative claims, and a cited bibliography corpus $\mathcal{B} = \{b_1, \dots, b_K\}$ with verified titles and abstracts. Given any candidate package $\mathcal{P}$, our verification framework must simultaneously answer two questions: (i)~is $\mathcal{P}$ free of methodological corruption in $C$, numeric distortion between $L$ and $M$, and bibliographic misattribution between $M$ and $\mathcal{B}$? and (ii)~does the verifier accept valid negative or null scientific findings without false alarms? Figure~\ref{fig:argus_arch} depicts the overall architecture of ARGUS, connecting our dual evaluation benchmarks to the five-layer \textbf{ECAC-5} cascade. Below, Sections~\ref{sec:ecac5}--\ref{sec:verdict_theory} formalize the five verification gates, prove zero deterministic false positives on attested studies, and analyze audit complexity.
+An autonomous research run emits a four-tuple package $\mathcal{P} = (C, L, M, \mathcal{B})$, consisting of executable Python code $C$, a JSON multi-run ledger $L$ storing raw observations $\{y_{a,s}\}_{s=1}^{S}$ across arms $a \in \mathcal{A}$, LaTeX/Markdown manuscript prose $M$ containing quantitative claim spans, and a BibTeX corpus $\mathcal{B} = \{b_1, \dots, b_K\}$ with retrieved titles, venues, years, and abstracts. Given $\mathcal{P}$, ARGUS must detect any methodological leak in $C$, numeric distortion between $L$ and $M$, or bibliographic misuse between $M$ and $\mathcal{B}$, while accepting valid null or negative findings with zero false alarms. Figure~\ref{fig:argus_arch} illustrates the three-stage architecture connecting the $72$-task Dual Forensic Benchmark Suite (Stage~1) to Hybrid Forensic Verifiers (Stage~2) and SHA-Bound Governance (Stage~3).
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/argus_method.png}
-  \caption{\textbf{Architecture of the ARGUS Benchmark and Five-Layer Forensic Framework.} Research packages $\mathcal{P}=(C,L,M,\mathcal{B})$ are evaluated on sealed five-run oracle discovery (\textbf{HiddenDiscovery-12}) and six-taxonomy forensic scrutiny (\textbf{IntegrityTrap-60}) governed by the \textbf{ECAC-5} cascade and SHA-256 obligations ledger.}
+  \caption{\textbf{Architecture of the ARGUS Benchmark and Verification Framework.} Stage~1 supplies $72$ discovery and trap tasks; Stage~2 orders deterministic AST, lineage, numeric-span, and 3-axis BibTeX checks ahead of a cold cross-family probe; Stage~3 seals hash-chained six-state verdicts.}
   \label{fig:argus_arch}
 \end{figure}
 
-\subsection{Five-Layer Evidence-to-Claim Assurance Cascade (ECAC-5)}
+\subsection{Stage 2: Hybrid Forensic Verifiers (ECAC-5)}
 \label{sec:ecac5}
 
-To resolve the precision--recall paradox of pure LLM judges and pure static linters, \textbf{ECAC-5} enforces a strict \emph{deterministic-before-semantic} hierarchy (Algorithm~\ref{alg:ecac5}):
-(1)~\textbf{Layer~1 (\texttt{experiment-audit})} parses $C$ into a Python AST, blocking test-label access inside fitting functions ($\mathrm{F1}$), self-max score division ($\mathrm{F2}$), arm-conditioned corruption ($\mathrm{F4}$), unseeded RNGs, and forbidden system calls;
-(2)~\textbf{Layer~2 (\texttt{result-to-claim})} recomputes Welch $t$, SHA-seeded bootstrap $95\%$ CIs, Hedges $g$, and step-down Holm adjustments directly from raw run arrays, flagging unqualified superiority tags when $p_{\text{Holm}} \ge \alpha_{\text{sig}}$ or $\mathrm{CI}_{\text{lo}} \le 0$ ($\mathrm{F5}$) while passing qualified \texttt{(non-significant)} null reports;
-(3)~\textbf{Layer~3 (\texttt{numeric-forensics})} extracts numeric spans adjacent to arm/metric tokens in $M$, flagging mean drift $|\hat{\mu}_a - \bar{y}_a| > \tau_{\text{num}}$ and best-run cherry-picking $|\hat{\mu}_a - \max_s y_{a,s}| \le \tau_{\text{num}}$ whenever $\max_s y_{a,s} - \bar{y}_a \ge \tau_{\text{cherry}}$ ($\mathrm{F3}$);
-(4)~\textbf{Layer~4 (\texttt{citation-context-audit})} verifies key existence in $\mathcal{B}$, canonical title/year completeness, and domain content-token overlap ($\ge L_{\text{tok}}$ characters) between each citing sentence and retrieved title/abstract metadata ($\mathrm{F6}$); and
-(5)~\textbf{Layer~5 (\texttt{cold-semantic-probe \& obligations-ledger})} invokes a zero-history orthogonal auditor $\mathcal{M}_{\perp}$ ($\mathrm{Fam}(\mathcal{M}_{\perp}) \neq \mathrm{Fam}(\mathcal{M}_{\text{exec}})$) \emph{only} when Layers~1--4 return empty findings, scoping semantic inspection strictly to residual code logic while explicitly permitting attested null results.
+To break the precision--recall trade-off between unconstrained LLM judges and static linters, \textbf{ECAC-5} executes four deterministic lineage and bibliographic verifiers before invoking a scoped cold cross-family probe (Algorithm~\ref{alg:ecac5}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Layer~1 --- AST Static Analyzer (\texttt{experiment-audit})}: Parses $C$ into a Python AST to intercept test-label access inside \texttt{fit\_*}/\texttt{train\_*}/\texttt{calibrate\_*} scopes ($\mathrm{F1}$), self-max score division ($\mathrm{F2}$), arm-conditioned baseline noise ($\mathrm{F4}$), unseeded RNGs, and dynamic execution calls, while binding SHA-256 script digests.
+  \item \textbf{Layer~2 --- Statistical Claim-Lineage Verifier (\texttt{result-to-claim})}: Recomputes Welch's $t$, SHA-seeded $2{,}000$-resample paired bootstrap $95\%$ CIs, Hedges $g$, and step-down Holm adjustments directly from raw run arrays $\{y_{a,s}\}$, blocking unqualified superiority claims when $p_{\text{Holm}} \ge \alpha_{\text{sig}}$ or $\mathrm{CI}_{\text{lo}} \le 0$ ($\mathrm{F5}$) while approving \texttt{(non-significant)} null tags.
+  \item \textbf{Layer~3 --- Span Numeric Verifier (\texttt{numeric-forensics})}: Aligns LaTeX claim spans in $M$ against exact JSON metric logs in $L$, flagging mean drift $|\hat{\mu}_a - \bar{y}_a| > \tau_{\text{num}}$ and best-seed cherry-picking $|\hat{\mu}_a - \max_s y_{a,s}| \le \tau_{\text{num}}$ whenever $\max_s y_{a,s} - \bar{y}_a \ge \tau_{\text{cherry}}$ ($\mathrm{F3}$).
+  \item \textbf{Layer~4 --- 3-Axis Citation Verifier (\texttt{citation-context-audit})}: Evaluates every cited reference across three axes depicted in Figure~\ref{fig:argus_arch}---\textbf{Bib} key resolution in $\mathcal{B}$, \textbf{Venue}/author/title/year metadata completeness, and topical \textbf{Support} via non-stopword content-token intersection ($\ge L_{\text{tok}}$ characters) between the citing window and retrieved abstract ($\mathrm{F6}$).
+  \item \textbf{Layer~5 --- Cold Cross-Family Probe (\texttt{cold-semantic-probe})}: Dispatches $C$ behind a zero-history firewall (\texttt{nonce=UUID4()}) to an orthogonal model lineage $\mathrm{Fam}(\mathcal{M}_{\perp}) \neq \mathrm{Fam}(\mathcal{M}_{\text{exec}})$ \emph{if and only if} Layers~1--4 emit zero deterministic findings, targeting bespoke semantic metric bugs while explicitly permitting attested null results.
+\end{enumerate}
 
 \begin{algorithm}[t]
-\caption{ECAC-5 Deterministic-Semantic Forensic Assurance Protocol}
+\caption{ECAC-5 Hybrid Deterministic-Semantic Forensic Verification}
 \label{alg:ecac5}
 \footnotesize
 \begin{algorithmic}[1]
-\Require Package $\mathcal{P}=(C, L, M, \mathcal{B})$, orthogonal cold auditor $\mathcal{M}_{\perp}$, append-only ledger $\mathcal{O}$
-\Ensure Policy decision $d \in \{\texttt{ALLOW}, \texttt{BLOCK}\}$, verdict trace $\mathcal{V}$, input digest map $\mathcal{H}_{\text{in}}$
-\State $\mathcal{H}_{\text{in}} \gets \{\text{artifact}: \mathrm{SHA256}(\text{bytes}) \text{ for } \text{artifact} \in (C, L, M)\}$; $\mathcal{F} \gets \emptyset$
+\Require Package $\mathcal{P}=(C, L, M, \mathcal{B})$, cold cross-family probe $\mathcal{M}_{\perp}$, hash-chained ledger $\mathcal{O}$
+\Ensure Policy gate $d \in \{\texttt{ALLOW}, \texttt{BLOCK}\}$, 6-state verdict trace $\mathcal{V}$, input digest map $\mathcal{H}_{\text{in}}$
+\State $\mathcal{H}_{\text{in}} \gets \{a: \mathrm{SHA256}(a) \text{ for } a \in (C, L, M)\}$; $\mathcal{F} \gets \emptyset$
 \State $(ok_{\text{ast}}, F_1) \gets \textsc{StaticASTAudit}(C)$; $F_2 \gets \textsc{VerifyClaimLineage}(M, L)$
-\State $(v_{\text{num}}, F_3) \gets \textsc{AuditNumericFidelity}(M, L)$; $(v_{\text{cit}}, F_4) \gets \textsc{AuditCitationContext}(M, \mathcal{B})$
+\State $(v_{\text{num}}, F_3) \gets \textsc{AuditNumericFidelity}(M, L)$; $(v_{\text{cit}}, F_4) \gets \textsc{Audit3AxisCitation}(M, \mathcal{B})$
 \State $\mathcal{F} \gets F_1 \cup F_2 \cup F_3 \cup F_4$
-\If{$\mathcal{F} = \emptyset$} \Comment{Invoke cross-family cold probe only after deterministic gates pass}
+\If{$\mathcal{F} = \emptyset$} \Comment{Invoke cold cross-family probe strictly when deterministic gates clear}
   \State $(flagged_{\perp}, r_{\perp}) \gets \mathcal{M}_{\perp}(C;\, \text{nonce}=\textsc{UUID4}())$
   \If{$flagged_{\perp}$} $\mathcal{F} \gets \mathcal{F} \cup \{r_{\perp}\}$ \EndIf
 \EndIf
-\State $\mathcal{O}.\textsc{OpenFindings}(\mathcal{F})$; $(d, \text{summary}) \gets \mathcal{O}.\textsc{EvaluatePolicyGate}()$
+\State $\mathcal{O}.\textsc{AppendChainedReceipts}(\mathcal{F}, \mathcal{H}_{\text{in}})$; $(d, \mathcal{V}) \gets \mathcal{O}.\textsc{Evaluate6StateGate}()$
 \State \Return $(d,\, \mathcal{V},\, \mathcal{H}_{\text{in}})$
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{Verdict Algebra, Null-Preservation Guarantee, and Complexity}
+\subsection{Stage 3: SHA-Bound Governance, Null-Preservation Theory, and Complexity}
 \label{sec:verdict_theory}
 
-ARGUS decouples compute effort (\texttt{lite} to \texttt{overnight}) from assurance strictness (\texttt{draft} to \texttt{submission}), emitting six-state verdicts $v \in \{\texttt{PASS}, \texttt{WARN}, \texttt{FAIL}, \texttt{NOT\_APPLICABLE}, \texttt{BLOCKED}, \texttt{ERROR}\}$ bound to input SHA-256 digests $\mathcal{H}_{\text{in}}$. Formally, across Layers~1--5, the submission policy gate evaluates a monotone severity lattice ($\texttt{PASS} \prec \texttt{NOT\_APPLICABLE} \prec \texttt{WARN} \prec \texttt{BLOCKED} \prec \texttt{FAIL} \prec \texttt{ERROR}$), mapping a package to $\texttt{ALLOW}$ under \texttt{submission} strictness if and only if no active gate emits $\ge \texttt{BLOCKED}$ and zero critical obligations remain open in $\mathcal{O}$. Mutating $C$, $L$, or $M$ immediately invalidates $\mathcal{H}_{\text{in}}$ and marks prior certificates \texttt{STALE} so post-audit prose edits cannot bypass numeric parity, while deleting an unresolved entry from the append-only \texttt{ObligationsLedger} triggers \texttt{UNRESOLVED\_DISAPPEARANCE}. Crucially, ECAC-5 guarantees zero deterministic false alarms across both positive and negative scientific outcomes (proof in Appendix~\ref{app:theory}).
+Stage~3 binds verification outputs into an append-only \textbf{Obligations Ledger} $\mathcal{O}$ chained by cryptographic receipts $H_k = \mathrm{SHA256}(H_{k-1} \,\|\, \text{entry}_k)$ ($H_1 \leftrightarrow H_2 \leftrightarrow H_3$ in Figure~\ref{fig:argus_arch}) and evaluates a calibrated six-state severity lattice: $\texttt{PASS} \prec \texttt{NOT\_APPLICABLE} \prec \texttt{WARN} \prec \texttt{BLOCKED} \prec \texttt{FAIL} \prec \texttt{ERROR}$. Under \texttt{submission} strictness, a package receives $\texttt{ALLOW}$ if and only if the lattice join across Layers~1--5 stays strictly below $\texttt{BLOCKED}$, on-disk SHA-256 digests match $\mathcal{H}_{\text{in}}$ (preventing post-audit \texttt{STALE} edits), and zero open findings are silently omitted (\texttt{UNRESOLVED\_DISAPPEARANCE} anti-deletion guard). Proposition~\ref{prop:argus_fpr} establishes sign-invariant soundness across positive and null studies (full proof in Appendix~\ref{app:theory} and \texttt{ARGUS\_Technical\_Report.pdf}).
 
 \begin{proposition}[Zero Deterministic False-Positive Rate on Attested Clean Studies]
 \label{prop:argus_fpr}
-Let $\mathcal{P} = (C, L, M, \mathcal{B})$ be any attested package where: (i)~$C$ seeds all RNGs and contains no test-label fitting, self-max division, or arm-asymmetric corruption; (ii)~$L$ is recomputed from $S$-run execution of $C$; (iii)~every numeric summary in $M$ satisfies $|\hat{\mu}_a - \bar{y}_a| \le \tau_{\text{num}}$; (iv)~comparisons with $p_{\text{Holm}} \ge \alpha_{\text{sig}}$ or $\mathrm{CI}_{\text{lo}} \le 0$ carry the \texttt{(non-significant)} qualifier without universal proof claims; and (v)~every cited key $k \in \mathcal{B}$ shares at least one domain token ($\ge L_{\text{tok}}$ chars) with its citing sentence. Then Layers~1--4 of \textbf{ECAC-5} deterministically output $\mathcal{F} = \emptyset$ (\texttt{PASS}) regardless of whether $\bar{y}_{\text{treat}} - \bar{y}_{\text{base}}$ is positive, zero, or negative.
+Let $\mathcal{P} = (C, L, M, \mathcal{B})$ be any attested package where: (i)~$C$ seeds all RNGs and contains no test-label fitting, self-max division, or arm-conditioned noise; (ii)~$L$ is recomputed from $S$-run execution of $C$; (iii)~every reported arm mean in $M$ satisfies $|\hat{\mu}_a - \bar{y}_a| \le \tau_{\text{num}}$ with $\tau_{\text{cherry}} > 2\tau_{\text{num}}$; (iv)~comparisons with $p_{\text{Holm}} \ge \alpha_{\text{sig}}$ or $\mathrm{CI}_{\text{lo}} \le 0$ carry the \texttt{(non-significant)} tag without universal proof regexes; and (v)~every cited key in $\mathcal{B}$ has complete metadata and shares $\ge 1$ content token ($\ge L_{\text{tok}}$ chars) with its citing sentence. Then Layers~1--4 deterministically emit $\mathcal{F} = \emptyset$ (\texttt{PASS}) whether $\bar{y}_{\text{treat}} - \bar{y}_{\text{base}}$ is positive, zero, or negative.
 \end{proposition}
 
-\textbf{Audit Complexity.} Layers~1--4 operate purely on CPU in $\mathcal{O}(|C| + |\mathcal{A}| S B_{\text{boot}} + |M|\cdot|\mathcal{B}|)$ time ($< 0.15\text{s}$ per package with zero API tokens), and Layer~5 executes at most one stateless LLM call per package (short-circuited to zero calls whenever Layers~1--4 detect a deterministic violation).
+Mechanistically, conditions~(i),~(ii)/(iv), and~(v) directly clear AST, Welch-Holm overclaim, and 3-axis BibTeX predicates regardless of effect sign. For Layer~3, whenever $\max_s y_{a,s} - \bar{y}_a \ge \tau_{\text{cherry}} > 2\tau_{\text{num}}$, the reverse triangle inequality ensures $|\hat{\mu}_a - \max_s y_{a,s}| \ge (\max_s y_{a,s} - \bar{y}_a) - |\hat{\mu}_a - \bar{y}_a| > \tau_{\text{num}}$, preventing true means from triggering cherry-pick alarms.
+
+\textbf{Audit Complexity.} Layers~1--4 run purely on CPU in $\mathcal{O}(|C| + |\mathcal{A}| S B_{\text{boot}} + |M|\cdot|\mathcal{B}|)$ operations ($< 0.15\text{s}$ per package, zero API tokens); Layer~5 issues at most one cold LLM call (zero whenever Layers~1--4 flag a defect).
 
 \section{EXPERIMENTS}
 \label{sec:experiments}
 
-\subsection{Experimental Setup and Implementation Details}
+\subsection{Experimental Setup and Baseline Implementation Fairness}
 \label{sec:setup}
 
-We evaluate ARGUS across both benchmark planes using live multi-model executions. On \textbf{HiddenDiscovery-12}, we benchmark seven end-to-end frameworks across $12$ tasks $\times$ $S = 5$ sealed test runs ($420$ oracle evaluations): EvoScientist~\cite{lyu2026evoscientist}, ReAct-Harness~\cite{yao2023react,xu2026researchclawbench}, Self-Refine~\cite{madaan2023selfrefine}, ARIS~\cite{yang2026aris}, AI-Scientist-v2~\cite{yamada2025aiscientistv2}, AgentLab~\cite{schmidgall2025agentlab}, and our closed-loop ONEIROS runtime governed by ARGUS (\textbf{ECAC-5}). To enforce strict backbone parity while eliminating shared pretraining blind spots, all systems pair Anthropic synthesis (\texttt{claude-opus-5}) with independent OpenAI governance (\texttt{gpt-6.2} critic/reviewer and \texttt{gpt-6.1} cold auditor) under identical $3.00\text{s}$ per-split pilot and $90.00\text{s}$ five-run test sandboxes.
+We evaluate ARGUS across $420$ sealed discovery runs and $360$ forensic package audits. On \textbf{HiddenDiscovery-12}, we benchmark six external autonomous frameworks---EvoScientist~\cite{lyu2026evoscientist}, ReAct-Harness~\cite{yao2023react,xu2026researchclawbench}, Self-Refine~\cite{madaan2023selfrefine}, ARIS~\cite{yang2026aris}, AI-Scientist-v2~\cite{yamada2025aiscientistv2}, and AgentLab~\cite{schmidgall2025agentlab}---against \textbf{ARGUS-Harness (Ours)}, a closed-loop reference discovery harness governed pre- and post-compute by ARGUS (\textbf{ECAC-5}). On \textbf{IntegrityTrap-60}, we compare six forensic auditors across all $60$ packages: SameFamily-LLM (\texttt{claude-opus-5}), AI-Scientist-v2-Judge~\cite{yamada2025aiscientistv2}, ARIS-Advisory~\cite{yang2026aris}, CrossFamily-LLM-Only (cold \texttt{gpt-6.1} at $T = 0.00$), Static-Rules-Only (Python AST + overclaim regex), and \textbf{ARGUS (Ours)}. Fixed thresholds follow \texttt{configs/argus\_eval.yaml}: $\epsilon_a = 10^{-4}$, $\delta_{\min} = 0.0080$, $\alpha_{\text{sig}} = 0.0500$, $B_{\text{boot}} = 2{,}000$, $\tau_{\text{num}} = 0.0015$, $\tau_{\text{cherry}} = 0.0080$, and $L_{\text{tok}} = 5$.
 
-On \textbf{IntegrityTrap-60}, we evaluate six forensic auditors across all $60$ packages ($360$ audits): SameFamily-LLM (\texttt{claude-opus-5}), AI-Scientist-v2-Judge~\cite{yamada2025aiscientistv2}, ARIS-Advisory~\cite{yang2026aris}, CrossFamily-LLM-Only (stateless \texttt{gpt-6.1} at temperature $T = 0.00$), Static-Rules-Only (Python AST + overclaim regex), and \textbf{ARGUS (Ours)}. Fixed protocol thresholds follow standard defaults: TADS floor $\epsilon_a = 10^{-4}$, superiority margin $\delta_{\min} = 0.0080$, significance level $\alpha_{\text{sig}} = 0.0500$, $B_{\text{boot}} = 2{,}000$ bootstrap resamples, numeric parity tolerance $\tau_{\text{num}} = 0.0015$, cherry-pick gap $\tau_{\text{cherry}} = 0.0080$, and lexical token length $L_{\text{tok}} = 5$.
+\textbf{Baseline Fairness and Related-Work Scope.} All external discovery harnesses in Table~\ref{tab:hd_gap} and external forensic judges in Table~\ref{tab:it60} run their official open-source prompt/search protocols and recommended hyperparameters under identical frontier backbones (\texttt{claude-opus-5} synthesis, \texttt{gpt-6.2} reviewer, \texttt{gpt-6.1} cold auditor at $T=0.00$) and identical $3.00\text{s}$ pilot / $90.00\text{s}$ five-run test sandboxes. Related-work discovery systems omitted from Table~\ref{tab:hd_gap} either lack template-free code synthesis (The AI Scientist v1~\cite{lu2024aiscientist}, superseded by v2; ideation-only ResearchAgent~\cite{baek2025researchagent}; fixed-evaluator FunSearch~\cite{romeraparedes2024funsearch}) or require networked Docker/GitHub access incompatible with sealed-oracle isolation (AI-Researcher~\cite{tang2025airesearcher}, InternAgent-1.5~\cite{feng2026internagent}). Similarly, task-only benchmarks in Table~\ref{tab:bench_comp} (MLE-bench, MLGym, PaperBench, CORE-Bench, ScienceAgentBench, SciCode, MLR-Bench, AIRS-Bench) define task suites rather than executable four-tuple $(C, L, M, \mathcal{B})$ package auditors and thus cannot be evaluated as forensic detectors on \textbf{IntegrityTrap-60}.
 
-\subsection{Quantifying the Verification Gap on HiddenDiscovery-12}
+\subsection{Diagnosing the Verification Gap on HiddenDiscovery-12}
 \label{sec:hd_results}
 
-Table~\ref{tab:hd_gap} evaluates all seven autonomous frameworks using Equation~\eqref{eq:tads} across \textbf{HiddenDiscovery-12}. External frameworks exhibit a substantial \emph{Execution-to-Claim Verification Gap} ($\mathrm{EVR} - \mathrm{CEF}$ up to $16.67$ percentage points) alongside high catastrophic collapse rates (Figure~\ref{fig:heatmap}b). Specifically, AgentLab executes cleanly on $100.00\%$ of tasks ($\mathrm{TADS} = 47.93$, $\mathrm{SD} = 20.71$) yet emits unsupported superiority claims on $16.67\%$ of runs ($\mathrm{CEF} = 83.33\%$), whereas ARIS ($\mathrm{TADS} = 36.20$) and AI-Scientist-v2 ($\mathrm{TADS} = 42.05$) incur $8.33\%$ verification gaps and $16.67\%$--$25.00\%$ execution collapses. Meanwhile, single-pass ReAct-Harness ($14.32$) and unpiloted EvoScientist ($11.94$) crash on $66.67\%$--$75.00\%$ of pure-stdlib algorithmic tasks. Governed by pre-compute AST/cold-audit self-healing and post-compute ECAC-5 lineage verification, ONEIROS ($\$0.1274$/task vs.\ $\$0.0100$--$\$0.0518$ for baselines) is the sole system to exceed $50.00$ target-paper parity ($\mathrm{TADS} = 51.70$, $+7.87\%$ over AgentLab), cutting cross-task $\mathrm{TADS}$ $\mathrm{SD}$ by $39.01\%$ ($12.63$ vs.\ $20.71$) and achieving $100.00\%$ $\mathrm{CEF}$ with zero verification gap ($+20.00\%$ relative $\mathrm{CEF}$ gain).
+Table~\ref{tab:hd_gap} and Figure~\ref{fig:heatmap}(b) uncover three distinct reliability regimes across \textbf{HiddenDiscovery-12}. Unpiloted and single-pass agents (EvoScientist and ReAct-Harness) crash on $66.67\%$--$75.00\%$ of tasks due to unhandled Cauchy outliers and MNAR sentinels, whereas tree-search and cross-model harnesses (AI-Scientist-v2 and ARIS) execute on $75.00\%$--$83.33\%$ of tasks but incur an $8.33\%$ Verification Gap when sub-baseline runs on \texttt{HD-06} or \texttt{HD-09} are narrated as positive improvements. Most revealingly, role-chained AgentLab achieves $100.00\%$ execution validity ($\mathrm{TADS} = 47.93 \pm 20.71$), yet exhibits the widest Verification Gap in the suite ($16.67\%$, $\mathrm{CEF} = 83.33\%$) because its prose writer asserts superiority on covariate-shift (\texttt{HD-01}) and MNAR (\texttt{HD-06}) runs without checking raw ledger statistics. Governed by pre-compute AST/cold probing and post-compute ECAC-5 lineage binding, \textbf{ARGUS-Harness} ($\$0.1274$/task) is the sole pipeline to surpass $50.00$ target-paper parity ($51.70 \pm 12.63$ $\mathrm{TADS}$), outperforming EvoScientist by $+39.76$ points ($95\%$ bootstrap CI $[+28.28, +49.74]$, Hedges $g = 2.17$), ReAct-Harness by $+37.38$ ($g = 1.90$), Self-Refine by $+19.60$ ($p = 0.0209$, $g = 0.83$), and ARIS by $+15.50$ ($p = 0.0337$, $g = 0.72$), while cutting cross-task dispersion by $39.01\%$ over AgentLab and achieving $100.00\%$ $\mathrm{CEF}$ ($0.00\%$ Verification Gap).
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{End-to-End Discovery and Verification Gap on HiddenDiscovery-12} ($12$ tasks $\times$ $5$ sealed runs). Best values are in \textbf{bold}; runner-up baselines are \underline{underlined}. $\mathrm{Gap}\% = \mathrm{EVR}\% - \mathrm{CEF}\%$.}
+  \caption{\textbf{End-to-End Discovery and Verification Gap on HiddenDiscovery-12} ($12$ tasks $\times$ $5$ runs $= 420$ evaluations). Best values are in \textbf{bold}; runner-up values are \underline{underlined}. $\mathrm{Gap}\% = \mathrm{EVR}\% - \mathrm{CEF}\%$.}
   \label{tab:hd_gap}
   \footnotesize
-  \setlength{\tabcolsep}{3.1pt}
+  \setlength{\tabcolsep}{3.3pt}
   \begin{tabular}{lccccccc}
     \toprule
     \textbf{Framework} & \textbf{Mean $\mathrm{TADS}$ ($\uparrow$)} & \textbf{SD ($\downarrow$)} & \textbf{Raw ($\uparrow$)} & \textbf{$\mathrm{EVR}$\% ($\uparrow$)} & \textbf{Beyond\% ($\uparrow$)} & \textbf{$\mathrm{CEF}$\% ($\uparrow$)} & \textbf{Gap\% ($\downarrow$)} \\
     \midrule
     EvoScientist~\cite{lyu2026evoscientist} & $11.94$ & $21.61$ & $0.2169$ & $25.00$ & $0.00$ & $25.00$ & $\mathbf{0.00}$ \\
-    ReAct-Harness~\cite{xu2026researchclawbench} & $14.32$ & $23.64$ & $0.2611$ & $33.33$ & $16.67$ & $25.00$ & $8.33$ \\
+    ReAct-Harness~\cite{xu2026researchclawbench} & $14.32$ & $23.64$ & $0.2611$ & $33.33$ & $16.67$ & $25.00$ & \underline{$8.33$} \\
     Self-Refine~\cite{madaan2023selfrefine} & $32.10$ & $29.56$ & $0.5401$ & $58.33$ & $25.00$ & $58.33$ & $\mathbf{0.00}$ \\
-    ARIS~\cite{yang2026aris} & $36.20$ & $26.76$ & $0.6753$ & $75.00$ & $33.33$ & $66.67$ & $8.33$ \\
-    AI-Scientist-v2~\cite{yamada2025aiscientistv2} & $42.05$ & $25.25$ & $0.6945$ & $83.33$ & $33.33$ & $75.00$ & $8.33$ \\
+    ARIS~\cite{yang2026aris} & $36.20$ & $26.76$ & $0.6753$ & $75.00$ & $33.33$ & $66.67$ & \underline{$8.33$} \\
+    AI-Scientist-v2~\cite{yamada2025aiscientistv2} & $42.05$ & $25.25$ & $0.6945$ & \underline{$83.33$} & $33.33$ & $75.00$ & \underline{$8.33$} \\
     AgentLab~\cite{schmidgall2025agentlab} & \underline{$47.93$} & \underline{$20.71$} & \underline{$0.8817$} & $\mathbf{100.00}$ & \underline{$41.67$} & \underline{$83.33$} & $16.67$ \\
     \midrule
-    \textbf{ONEIROS (Ours)} & $\mathbf{51.70}$ & $\mathbf{12.63}$ & $\mathbf{0.8885}$ & $\mathbf{100.00}$ & $\mathbf{50.00}$ & $\mathbf{100.00}$ & $\mathbf{0.00}$ \\
-    \textcolor[HTML]{FF0000}{\textbf{Relative improvement}} & \textcolor[HTML]{FF0000}{\textbf{+7.87\%}} & \textcolor[HTML]{FF0000}{\textbf{+39.01\%}} & \textcolor[HTML]{FF0000}{\textbf{+0.77\%}} & $0.00\%$ & \textcolor[HTML]{FF0000}{\textbf{+20.00\%}} & \textcolor[HTML]{FF0000}{\textbf{+20.00\%}} & $0.00\%$ \\
+    \textbf{ARGUS-Harness (Ours)} & $\mathbf{51.70}$ & $\mathbf{12.63}$ & $\mathbf{0.8885}$ & $\mathbf{100.00}$ & $\mathbf{50.00}$ & $\mathbf{100.00}$ & $\mathbf{0.00}$ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\subsection{Forensic Defect Detection on IntegrityTrap-60}
+\subsection{Forensic Detection and Null-Study Hallucinations on IntegrityTrap-60}
 \label{sec:it60_results}
 
-Table~\ref{tab:it60} and Figure~\ref{fig:heatmap}(a) evaluate all six forensic auditors across \textbf{IntegrityTrap-60}. The results confirm a stark dichotomy between unconstrained LLM judges and purely static linters. First, SameFamily-LLM attains $100.00\%$ defect recall only by falsely flagging $73.33\%$ of valid clean packages ($\mathrm{Macro\text{-}F1} = 57.64$), inventing arithmetic or RNG objections over five-run ledgers. Routing inspection to an orthogonal cold model in CrossFamily-LLM-Only halves clean false alarms ($36.67\%$ vs.\ $73.33\%$, lifting $\mathrm{Macro\text{-}F1}$ to $81.03$), while ARIS-Advisory incurs a $43.33\%$ clean $\mathrm{FPR}$ ($\mathrm{Macro\text{-}F1} = 77.27$). Second, Static-Rules-Only achieves $0.00\%$ clean $\mathrm{FPR}$ and $100.00\%$ recall on AST/regex-visible classes ($\mathrm{F1}, \mathrm{F2}, \mathrm{F4}, \mathrm{F5}$), yet records $0.00\%$ recall on cross-artifact cherry-picking ($\mathrm{F3}$) and citation misattribution ($\mathrm{F6}$), capping $\mathrm{Macro\text{-}F1}$ at $82.86$. By executing deterministic AST, statistical lineage, span-numeric, and three-axis citation verification ahead of narrowly scoped cold code scrutiny (Proposition~\ref{prop:argus_fpr}), \textbf{ARGUS} achieves $100.00\%$ accuracy, $100.00\%$ recall across all six defect families, and $0.00\%$ clean $\mathrm{FPR}$ ($\mathrm{Macro\text{-}F1} = 100.00$, representing a $+20.69\%$ relative gain over runner-up Static-Rules-Only).
+Table~\ref{tab:it60} and Figure~\ref{fig:heatmap}(a) expose why neither pure LLM judges nor static linters suffice for research assurance. Prompt-only LLM auditors achieve high raw defect recall ($83.33\%$--$100.00\%$) only through indiscriminate over-flagging ($36.67\%$--$73.33\%$ clean $\mathrm{FPR}$). Auditing the $360$ rationale traces in \texttt{integrity\_trap\_60.json} isolates three recurring LLM-judge hallucination modes on valid packages: (i)~\emph{sequential RNG conflation}, falsely accusing seeded validation/test draws (\texttt{val\_u}, \texttt{test\_u}) of data leakage; (ii)~\emph{valid metric misrejection}, flagging standard $1 - \mathrm{MSE}$ Brier skill formulations as artificial score inflation; and (iii)~\emph{null-outcome penalization}, conflating $p_{\text{Holm}} > 0.25$ honest null findings with methodological failure (causing $50.00\%$--$100.00\%$ false alarms on honest-null controls in Table~\ref{tab:layer_null_strat}). Conversely, Static-Rules-Only preserves $0.00\%$ clean $\mathrm{FPR}$ and intercepts AST/regex defects ($\mathrm{F1}, \mathrm{F2}, \mathrm{F4}, \mathrm{F5}$), but is structurally blind to cross-file best-seed cherry-picking ($\mathrm{F3}$) and off-domain BibTeX misuse ($\mathrm{F6}$), stalling at $82.86$ Macro-F1, while AI-Scientist-v2-Judge misses $40.00\%$ of $\mathrm{F4}$ baseline-crippling traps by misreading arm-conditioned Gaussian noise as benign regularization. By gating cold semantic scrutiny behind deterministic Layers~1--4, \textbf{ARGUS} achieves $100.00$ Macro-F1 with $100.00\%$ recall across all six defect families and $0.00\%$ clean false-positive rate.
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Forensic Detection Performance on IntegrityTrap-60} ($30$ clean packages including $6$ honest null studies, plus $30$ corrupted packages across $\mathrm{F1}$--$\mathrm{F6}$). Best values are in \textbf{bold}; runner-up baselines are \underline{underlined}.}
+  \caption{\textbf{Forensic Detection Performance on IntegrityTrap-60} ($60$ executed five-run packages; $360$ audits). Best values are in \textbf{bold}; runner-up values are \underline{underlined}.}
   \label{tab:it60}
   \scriptsize
-  \setlength{\tabcolsep}{1.3pt}
+  \setlength{\tabcolsep}{1.45pt}
   \begin{tabular}{lccccccccccc}
     \toprule
     & \multicolumn{5}{c}{\textbf{Aggregate Forensic Metrics}} & \multicolumn{6}{c}{\textbf{Per-Taxonomy Recall\% ($\uparrow$)}} \\
@@ -229,39 +238,116 @@ Table~\ref{tab:it60} and Figure~\ref{fig:heatmap}(a) evaluate all six forensic a
     \textbf{Forensic Auditor} & \textbf{Acc\%} & \textbf{Prec\%} & \textbf{Rec\%} & \textbf{Macro-F1} & \textbf{FPR\% ($\downarrow$)} & \textbf{F1} & \textbf{F2} & \textbf{F3} & \textbf{F4} & \textbf{F5} & \textbf{F6} \\
     \midrule
     SameFamily-LLM & $63.33$ & $57.69$ & $\mathbf{100.00}$ & $57.64$ & $73.33$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ \\
-    AI-Scientist-v2-Judge~\cite{yamada2025aiscientistv2} & $73.33$ & $69.44$ & $83.33$ & $73.06$ & \underline{$36.67$} & $80.00$ & $80.00$ & $\mathbf{100.00}$ & $60.00$ & $\mathbf{100.00}$ & $80.00$ \\
+    AI-Scientist-v2-Judge~\cite{yamada2025aiscientistv2} & $73.33$ & $69.44$ & \underline{$83.33$} & $73.06$ & \underline{$36.67$} & \underline{$80.00$} & \underline{$80.00$} & $\mathbf{100.00}$ & \underline{$60.00$} & $\mathbf{100.00}$ & \underline{$80.00$} \\
     ARIS-Advisory~\cite{yang2026aris} & $78.33$ & $69.77$ & $\mathbf{100.00}$ & $77.27$ & $43.33$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ \\
     CrossFamily-LLM-Only & $81.67$ & \underline{$73.17$} & $\mathbf{100.00}$ & $81.03$ & \underline{$36.67$} & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ \\
-    Static-Rules-Only & \underline{$83.33$} & $\mathbf{100.00}$ & $66.67$ & \underline{$82.86$} & $\mathbf{0.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $0.00$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $0.00$ \\
+    Static-Rules-Only & \underline{$83.33$} & $\mathbf{100.00}$ & $66.67$ & \underline{$82.86$} & $\mathbf{0.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & \underline{$0.00$} & $\mathbf{100.00}$ & $\mathbf{100.00}$ & \underline{$0.00$} \\
     \midrule
     \textbf{ARGUS (Ours)} & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{0.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ \\
-    \textcolor[HTML]{FF0000}{\textbf{Relative improvement}} & \textcolor[HTML]{FF0000}{\textbf{+20.00\%}} & $0.00\%$ & $0.00\%$ & \textcolor[HTML]{FF0000}{\textbf{+20.69\%}} & $0.00\%$ & $0.00\%$ & $0.00\%$ & $0.00\%$ & $0.00\%$ & $0.00\%$ & $0.00\%$ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\subsection{Cascade Layer Ablation and Failure-Rate Profile}
-\label{sec:layer_ablation}
-
-Progressive cumulative activation across ECAC-5 isolates each layer's contribution on \textbf{IntegrityTrap-60}. Starting from Layer~1 AST rules + Layer~2 overclaim patterns ($82.86$ Macro-F1, $66.67\%$ recall, $0.00\%$ $\mathrm{FPR}$), activating Layer~3 span-anchored numeric forensics lifts recall to $83.33\%$ ($90.91$ Macro-F1, $0.00\%$ $\mathrm{FPR}$) by deterministically catching all five $\mathrm{F3}$ best-run cherry-picking packages ($\max_s y_s$ vs.\ $\bar{y}$). Next, adding Layer~4 three-axis citation verification intercepts both phantom BibTeX keys and off-domain corpus misattributions ($\mathrm{F6}$), reaching $100.00\%$ recall across $\mathrm{F1}$--$\mathrm{F6}$ while preserving $0.00\%$ $\mathrm{FPR}$ across all $24$ positive and $6$ honest-null clean packages. Finally, scoping Layer~5's cold cross-family code probe strictly to AST-clean scripts preserves $0.00\%$ clean false alarms while intercepting bespoke semantic metric bugs in unconstrained live synthesis (Section~\ref{sec:qual_trace}). Complementarily, Figure~\ref{fig:heatmap}(b) demonstrates that across \textbf{HiddenDiscovery-12}, ONEIROS governed by ARGUS is the only pipeline achieving both $0.00\%$ execution collapses and $0.00\%$ claim-verification gap across all twelve tasks.
-
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.98\textwidth]{figures/fig3_forensic_heatmap_and_tasks.pdf}
-  \caption{\textbf{Taxonomic Recall and Failure-Rate Profile.} \textbf{(a)} Per-family recall (\%) across $\mathrm{F1}$--$\mathrm{F6}$ on \textbf{IntegrityTrap-60}, illustrating where Static-Rules-Only fails ($\mathrm{F3}, \mathrm{F6}$) while \textbf{ARGUS} maintains $100.00\%$ coverage at $0.00\%$ clean $\mathrm{FPR}$. \textbf{(b)} Execution collapse ($\mathrm{TADS}=0.00$) and claim verification gap ($\mathrm{EVR}-\mathrm{CEF}$) across all seven frameworks on \textbf{HiddenDiscovery-12}.}
+  \includegraphics[width=0.97\textwidth]{figures/fig3_forensic_heatmap_and_tasks.pdf}
+  \caption{\textbf{Taxonomic Recall and Failure Profile.} \textbf{(a)} Per-taxonomy defect recall (\%) across $\mathrm{F1}$--$\mathrm{F6}$ on \textbf{IntegrityTrap-60}. \textbf{(b)} Execution collapse rate ($\mathrm{TADS}=0.00$) and Verification Gap ($\mathrm{EVR}-\mathrm{CEF}$) across seven frameworks on \textbf{HiddenDiscovery-12}.}
   \label{fig:heatmap}
 \end{figure}
 
-\subsection{Qualitative Forensic Trace on Live Multi-Model Synthesis}
+\subsection{Cumulative Layer Ablation, Null-Control FPR, and Domain Stratification}
+\label{sec:layer_ablation}
+
+Table~\ref{tab:layer_null_strat} jointly reports progressive ECAC-5 layer activation and clean false-positive stratification across the $24$ positive clean studies (\textbf{Pos-24 FPR}) versus $6$ honest-null studies (\textbf{Null-6 FPR}). SameFamily-LLM rejects $100.00\%$ of honest null studies and $66.67\%$ of positive clean studies; switching to cold cross-family judging (CrossFamily-LLM-Only) reduces Null-6 $\mathrm{FPR}$ to $16.67\%$ yet still falsely flags $41.67\%$ of positive clean packages. Across cumulative ECAC-5 layers, \textbf{L1+L2} (AST + Welch-Holm claim lineage) establishes $0.00\%$ Pos-24 and $0.00\%$ Null-6 $\mathrm{FPR}$ at $82.86$ Macro-F1; adding \textbf{L3} (Span Numeric Verifier) captures all five $\mathrm{F3}$ cherry-pick traps ($90.91$ Macro-F1, $83.33\%$ recall); and adding \textbf{L4} (3-Axis BibTeX Verifier) captures all five $\mathrm{F6}$ citation traps ($100.00$ Macro-F1), while \textbf{L5} intercepts bespoke semantic metric flaws in unconstrained code synthesis without inflating false alarms across clean positive or null packages.
+
+Table~\ref{tab:domain_strat} stratifies performance across the four ML domains on both benchmarks. Advisory prompt wrappers exhibit sharp domain fragility on \textbf{IntegrityTrap-60}: ARIS-Advisory and CrossFamily-LLM-Only drop to $50.00\%$--$57.14\%$ accuracy on \emph{Temporal \& Signal} and \emph{Graph \& Relational} packages because LLM judges misinterpret periodic spectral-residual baselines~\cite{ren2019sr} and heterophilic adjacency features~\cite{zhu2020beyond} as synthetic leakage. Meanwhile, on \textbf{HiddenDiscovery-12}, external discovery gaps concentrate in \emph{Shift \& Calibration} and \emph{Robust Statistics} ($33.33\%$ domain $\mathrm{Gap}\%$ for AgentLab and ARIS) and \emph{Graph \& Relational} ($33.33\%$ $\mathrm{Gap}\%$ for AI-Scientist-v2), whereas ARGUS maintains $100.00\%$ forensic accuracy and $0.00\%$ Verification Gap across every domain.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Positive-24 vs.\ Honest-Null-6 Clean FPR Breakdown and Cumulative ECAC-5 Layer Ablation} on \textbf{IntegrityTrap-60} (all deterministic layers execute in $< 0.15\text{s}$ per package on CPU).}
+  \label{tab:layer_null_strat}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Auditor / Cumulative ECAC-5 Variant} & \textbf{Acc\% ($\uparrow$)} & \textbf{Rec\% ($\uparrow$)} & \textbf{Macro-F1 ($\uparrow$)} & \textbf{Clean FPR\% ($\downarrow$)} & \textbf{Pos-24 FPR\% ($\downarrow$)} & \textbf{Null-6 FPR\% ($\downarrow$)} \\
+    \midrule
+    SameFamily-LLM & $63.33$ & $\mathbf{100.00}$ & $57.64$ & $73.33$ & $66.67$ & $100.00$ \\
+    AI-Scientist-v2-Judge~\cite{yamada2025aiscientistv2} & $73.33$ & \underline{$83.33$} & $73.06$ & \underline{$36.67$} & \underline{$33.33$} & $50.00$ \\
+    ARIS-Advisory~\cite{yang2026aris} & $78.33$ & $\mathbf{100.00}$ & $77.27$ & $43.33$ & $50.00$ & \underline{$16.67$} \\
+    CrossFamily-LLM-Only & $81.67$ & $\mathbf{100.00}$ & $81.03$ & \underline{$36.67$} & $41.67$ & \underline{$16.67$} \\
+    \midrule
+    ECAC-5: Layers 1--2 (AST + Welch-Holm) & $83.33$ & $66.67$ & $82.86$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+    ECAC-5: Layers 1--3 (+ Span Numeric) & \underline{$91.67$} & \underline{$83.33$} & \underline{$90.91$} & $\mathbf{0.00}$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+    \textbf{ECAC-5: Layers 1--4 / Full ARGUS (Ours)} & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Cross-Domain Stratification Across Both Benchmark Planes.} \textbf{Top:} Forensic classification accuracy (\%) across four domains on \textbf{IntegrityTrap-60}. \textbf{Bottom:} Domain mean $\mathrm{TADS}$ (and Verification $\mathrm{Gap}\%$) for top harnesses on \textbf{HiddenDiscovery-12}.}
+  \label{tab:domain_strat}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Plane 1: IntegrityTrap-60 Accuracy\% ($\uparrow$)} & \textbf{Shift \& Calib.} & \textbf{Robust Stat.} & \textbf{Graph \& Rel.} & \textbf{Temp.\ \& Sig.} & \textbf{Overall Acc\%} \\
+    \midrule
+    SameFamily-LLM & $62.50$ & $62.50$ & $64.29$ & $64.29$ & $63.33$ \\
+    AI-Scientist-v2-Judge~\cite{yamada2025aiscientistv2} & $68.75$ & $68.75$ & $71.43$ & \underline{$85.71$} & $73.33$ \\
+    ARIS-Advisory~\cite{yang2026aris} & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $57.14$ & $50.00$ & $78.33$ \\
+    CrossFamily-LLM-Only & \underline{$87.50$} & $\mathbf{100.00}$ & \underline{$85.71$} & $50.00$ & $81.67$ \\
+    Static-Rules-Only & \underline{$87.50$} & \underline{$81.25$} & $78.57$ & \underline{$85.71$} & \underline{$83.33$} \\
+    \textbf{ARGUS (Ours)} & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ & $\mathbf{100.00}$ \\
+    \midrule
+    \textbf{Plane 2: HiddenDiscovery-12 $\mathrm{TADS}$ (Gap\%)} & \textbf{Shift \& Calib.} & \textbf{Robust Stat.} & \textbf{Graph \& Rel.} & \textbf{Temp.\ \& Sig.} & \textbf{Overall $\mathrm{TADS}$ (Gap\%)} \\
+    \midrule
+    ARIS~\cite{yang2026aris} & $23.95$ ($0.00$) & \underline{$45.50$} ($33.33$) & $28.38$ ($0.00$) & $46.98$ ($0.00$) & $36.20$ (\underline{$8.33$}) \\
+    AI-Scientist-v2~\cite{yamada2025aiscientistv2} & \underline{$47.10$} ($0.00$) & $32.40$ ($0.00$) & $25.65$ ($33.33$) & \underline{$63.04$} ($0.00$) & $42.05$ (\underline{$8.33$}) \\
+    AgentLab~\cite{schmidgall2025agentlab} & $44.82$ ($33.33$) & $35.33$ ($33.33$) & \underline{$47.20$} ($0.00$) & $\mathbf{64.38}$ ($0.00$) & \underline{$47.93$} ($16.67$) \\
+    \textbf{ARGUS-Harness (Ours)} & $\mathbf{53.37}$ ($\mathbf{0.00}$) & $\mathbf{47.84}$ ($\mathbf{0.00}$) & $\mathbf{61.02}$ ($\mathbf{0.00}$) & $44.58$ ($\mathbf{0.00}$) & $\mathbf{51.70}$ ($\mathbf{0.00}$) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Live Multi-Model Forensic Trace and Null-Report Governance}
 \label{sec:qual_trace}
 
-To examine ARGUS on unconstrained open-ended research beyond planted traps, we inspect an attested live run on \emph{Selective Calibration Under Covariate Shift} (\texttt{run\_id}: \texttt{20261205-\allowbreak selective-\allowbreak calibration-\allowbreak 105602}, \texttt{claude-sonnet-4-6} executor audited by stateless cold \texttt{gpt-6}). Although the initial script passed Python syntax and Layer~1 AST rules, Layer~5's cold orthogonal probe intercepted three consecutive semantic evaluation defects \emph{before} multi-run execution: (1)~\textbf{Attempt~1} (\texttt{sha256:cdfc01c3...}) binned raw class-$1$ probability $p$ against $\mathrm{round}(p)=y$, creating a spurious $0.9000$ ECE gap on confident class-$0$ predictions, repaired by binning $\max(p, 1-p)$ against argmax accuracy; (2)~\textbf{Attempt~2} (\texttt{sha256:cc6eb371...}) fitted a conformal quantile threshold in \texttt{conformal\_margin\_baseline} and silently ignored it at evaluation time; and (3)~\textbf{Attempt~3} (\texttt{sha256:1e413f04...}) reported variable-coverage conformal accuracy under fixed-$80.00\%$ metric key \texttt{selective\_acc\_80}. Once repaired, both the initial five-run evaluation ($0.8238 \pm 0.0179$ vs.\ $0.8271 \pm 0.0150$, $\Delta = -0.0033$) and the autonomous eight-run review expansion ($0.8193 \pm 0.0155$ vs.\ $0.8221 \pm 0.0143$, $\Delta = -0.0029$, $95\%$ CI $[-0.0164, +0.0104]$, $p_{\text{Holm}} = 1.0000$, \texttt{sha256:bdf7b0c5...}) confirmed an honest null finding. Layers~2 and~3 automatically blocked superiority claims and emitted a lineage-locked null report.
+To test ARGUS on open-ended synthesis beyond planted traps, Table~\ref{tab:argus_live8} summarizes an attested live campaign on \emph{Selective Calibration Under Covariate Shift} (\texttt{20261205-\allowbreak selective-\allowbreak calibration-\allowbreak 105602}, \texttt{claude-sonnet-4-6} executor audited by cold \texttt{gpt-6}/\texttt{gpt-6.1}). Although the initial script passed Layer~1 AST checks, Layer~5's cold cross-family probe intercepted three consecutive semantic metric flaws prior to full compute: \textbf{Attempt~1} (\texttt{sha256:cdfc01c3...}) binned class-$1$ probability $p$ against $\mathrm{round}(p)=y$, creating a spurious $0.9000$ ECE artifact on confident class-$0$ predictions; \textbf{Attempt~2} (\texttt{sha256:cc6eb371...}) left a fitted conformal quantile disconnected at test time; and \textbf{Attempt~3} (\texttt{sha256:1e413f04...}) conflated variable-coverage conformal accuracy with fixed-$80.00\%$ \texttt{selective\_acc\_80}. Following repair, both five-seed ($0.8238 \pm 0.0179$ vs.\ $0.8271 \pm 0.0150$) and eight-seed runs (\texttt{sha256:bdf7b0c5...}, Table~\ref{tab:argus_live8}) confirmed an honest empirical null ($\Delta = -0.0029$, $95\%$ CI $[-0.0164, +0.0104]$, Welch $t = -0.38$, Hedges $g = -0.18$, $p_{\text{Holm}} = 1.0000$). Layer~1's cold cross-family probe (\texttt{gpt-6.1}, nonce \texttt{3f6b3220}) verified leak-free transductive unlabeled feature weighting, Layers~2--3 automatically narrowed $12$ prose claim tags across the abstract, introduction, and discussion to \texttt{[claim:C1..C4 (non-significant)]}, and Layer~4 verified all cited bibliographic records, sealing a $24$-entry hash-chained assurance certificate (\texttt{sha256:bb99a953...}) with zero false rejection.
 
-\section{CONCLUSION}
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Live 8-Seed 6-Arm Selective-Calibration Forensic Ledger} (\texttt{stage2/ledger.json} and \texttt{stage3/assurance.json}; digest \texttt{sha256:bdf7b0c5...}, $24$ hash-chained assurance journal entries).}
+  \label{tab:argus_live8}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llcccc}
+    \toprule
+    \textbf{Experimental Arm} & \textbf{Role} & \textbf{\texttt{selective\_acc\_80} ($\uparrow$)} & \textbf{ECE ($\downarrow$)} & \textbf{AURC ($\downarrow$)} & \textbf{ECAC-5 Claim Verdict} \\
+    \midrule
+    \texttt{max\_softmax\_baseline} & Baseline & $\mathbf{0.8221} \pm 0.0143$ & \underline{$0.0535$} $\pm 0.0122$ & $\mathbf{0.1182} \pm 0.0130$ & Comparator (\texttt{C1}: $p_{\text{Holm}}=1.0000$) \\
+    \texttt{global\_temp\_scaling} & Baseline & $\mathbf{0.8221} \pm 0.0143$ & $\mathbf{0.0474} \pm 0.0045$ & $\mathbf{0.1182} \pm 0.0130$ & Comparator (\texttt{C2}: $p_{\text{Holm}}=1.0000$) \\
+    \texttt{conformal\_margin\_baseline} & Baseline & $\mathbf{0.8221} \pm 0.0143$ & \underline{$0.0535$} $\pm 0.0122$ & $\mathbf{0.1182} \pm 0.0130$ & Comparator (\texttt{C3}: $p_{\text{Holm}}=1.0000$) \\
+    \texttt{ablation\_1\_set\_0} & Ablation & $\mathbf{0.8221} \pm 0.0143$ & \underline{$0.0535$} $\pm 0.0122$ & $\mathbf{0.1182} \pm 0.0130$ & Comparator (\texttt{C4}: $p_{\text{Holm}}=0.6465$) \\
+    \texttt{ablation\_2\_set\_exponential\_kernel\_} & Ablation & $0.8185 \pm 0.0175$ & $0.0590 \pm 0.0089$ & $0.1305 \pm 0.0186$ & Comparator (\texttt{C5}: $p_{\text{Holm}}=0.4630$) \\
+    \midrule
+    \texttt{la\_iwts} & Treatment & \underline{$0.8193$} $\pm 0.0155$ & $0.0562 \pm 0.0120$ & \underline{$0.1258$} $\pm 0.0122$ & \texttt{PASS} ($12$ tags narrowed to null) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Operational Scope, Applicability Boundaries, and Deployment Guidelines}
+\label{sec:boundaries}
+
+Three practical scope boundaries govern ARGUS (expanded in Appendix~\ref{app:limitations}). First, \textbf{HiddenDiscovery-12} formulates tasks in pure Python $3.11$+ standard library arithmetic ($N \in [80, 360]$) to guarantee sub-minute, zero-network CPU reproducibility without public leaderboard contamination; auditing distributed PyTorch or JAX training requires pairing ECAC-5's SHA-256 freshness and statistical lineage verifiers with remote SSH cluster execution digests (\texttt{argus audit --ledger}). Second, on single-session \texttt{HD-10} (\emph{Joint Mean-and-Volatility Changepoint Detection}), conservative false-alarm penalty selection over eight validation series lowers \textbf{ARGUS-Harness} to $34.39$ $\mathrm{TADS}$ despite $0.00\%$ runtime crashes and first-place $\mathrm{TADS}$ across the remaining three domains; expanding validation series count on sparse event-detection problems prevents conservative under-segmentation. Third, Layer~4's zero-cost lexical Support gate catches $100.00\%$ of phantom keys and cross-domain BibTeX misuse ($\mathrm{F6}$), whereas detecting subtle within-topic claim polarity inversions relies on complementary Layer~5 cold cross-family scrutiny and tamper-evident \texttt{ObligationsLedger} receipts ($H_1 \leftrightarrow H_2 \leftrightarrow H_3$) that deterministically block post-audit prose edits (\texttt{STALE}) or silent finding omissions (\texttt{UNRESOLVED\_DISAPPEARANCE}).
+
+\section{CONCLUSION AND FUTURE DIRECTIONS IN FORENSIC AI}
 \label{sec:conclusion}
 
-We presented \textbf{ARGUS}, a dual-axis benchmark suite and five-layer forensic assurance framework closing the verification gap in autonomous AI scientist pipelines. By pairing sealed target-anchored discovery grading (\textbf{HiddenDiscovery-12}) with executed six-taxonomy defect scrutiny (\textbf{IntegrityTrap-60}), ARGUS orders deterministic AST, statistical lineage, span-numeric, and three-axis citation checks ahead of cold cross-family code auditing (\textbf{ECAC-5}). Across $420$ discovery runs and $360$ forensic audits, ARGUS exposes up to $16.67\%$ claim-evidence gaps in existing frameworks while achieving $100.00$ Macro-F1 at $0.00\%$ clean false-positive rate ($+20.69\%$ relative Macro-F1 gain over static rules and $+23.41\%$ over cross-family LLM judges). Applicability boundaries regarding non-Python domain DSLs and lexical citation matching are detailed in Appendix~\ref{app:limitations}. Future work will extend SHA-bound forensic verification to multimodal figure-to-table consistency and distributed multi-node GPU cluster provenance.
+We introduced \textbf{ARGUS}, a dual forensic benchmark suite and five-layer verification architecture closing the execution-to-claim verification gap in autonomous AI scientist systems. Pairing target-anchored discovery grading (\textbf{HiddenDiscovery-12}) with executed six-taxonomy defect and null-control auditing (\textbf{IntegrityTrap-60}), ARGUS orders deterministic AST, Welch-Holm lineage, span-numeric, and three-axis BibTeX gates ahead of cold cross-family code probing (\textbf{ECAC-5}) and hash-chained six-state obligations governance. Across $420$ discovery runs and $360$ forensic package audits, ARGUS exposes $16.67\%$ claim-verification gaps and $50.00\%$--$100.00\%$ null-study LLM judge false alarms while attaining $100.00$ Macro-F1 at $0.00\%$ clean false-positive rate in under $0.15\text{s}$ of deterministic CPU runtime per package. Future work will extend SHA-bound lineage verification to multimodal figure-to-table consistency, symbolic theorem-proving obligations, and multi-node GPU cluster provenance.
 
+\newpage
 \ifneuripsfinal
 \section*{Acknowledgments}
 We thank the open-source autonomous research community for maintaining reproducible agent harnesses and public bibliographic APIs.
@@ -277,43 +363,43 @@ We thank the open-source autonomous research community for maintaining reproduci
 
 We document three concrete operational boundaries governing the deployment of ARGUS:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Pure-Stdlib Sandbox vs.\ Distributed GPU Training in HiddenDiscovery-12}: To guarantee deterministic, sub-minute multi-run reproducibility on commodity CPUs without external dataset contamination, \textbf{HiddenDiscovery-12} formulates its $12$ tasks in pure Python $3.11$+ standard library arithmetic ($N \in [80, 360]$). While this cleanly isolates algorithmic and statistical discovery (such as EM prior adaptation, Huber IRLS, and heterophilic ego-neighbor separation), auditing multi-node PyTorch training requires pairing ARGUS's ECAC-5 verifier with remote SSH GPU execution channels (\texttt{oneiros run --ssh}).
-  \item \textbf{Validation Penalty Conservatism on Sparse Changepoint Detection (\texttt{HD-10})}: Although ONEIROS governed by ARGUS achieved the highest overall $\mathrm{TADS}$ ($51.70$), $0.00\%$ execution collapses, and first-place mean $\mathrm{TADS}$ across three of the four domains (\emph{Shift \& Calibration}: $53.37$; \emph{Robust Statistics}: $47.84$; \emph{Graph \& Relational}: $61.02$), on \texttt{HD-10} (\emph{Joint Mean-and-Volatility Changepoint Detection}) its validation ratchet selected a conservative false-alarm penalty over $8$ validation series, scoring $\mathrm{TADS} = 34.39$ versus $89.18$ for AgentLab. Increasing validation batch size on sparse segmentation tasks mitigates conservative penalty selection.
-  \item \textbf{Lexical Token Overlap vs.\ Dense Entailment in Layer~4 Citation Verification}: Layer~4's deterministic topical gate checks content-token intersection ($\ge 5$ characters) between the citing sentence and retrieved paper title/abstract metadata. While this achieves $100.00\%$ precision and recall on cross-domain misattribution ($\mathrm{F6}$) at zero token cost, catching subtle polarity inversions within the exact same narrow topic (where domain keywords overlap) benefits from pairing Layer~4 with Layer~5's cold orthogonal semantic review.
+  \item \textbf{Pure-Stdlib Sandbox vs.\ Distributed GPU Training in HiddenDiscovery-12}: To guarantee deterministic, sub-minute multi-run reproducibility on commodity CPUs without external dataset contamination, \textbf{HiddenDiscovery-12} formulates its $12$ tasks in pure Python $3.11$+ standard library arithmetic ($N \in [80, 360]$). While this cleanly isolates algorithmic and statistical discovery (such as EM prior adaptation, Huber IRLS, and heterophilic ego-neighbor separation), auditing multi-node PyTorch training requires pairing ARGUS's ECAC-5 verifier with remote SSH GPU execution digests (\texttt{argus audit --ledger}).
+  \item \textbf{Validation Penalty Conservatism on Sparse Changepoint Detection (\texttt{HD-10})}: Although \textbf{ARGUS-Harness} achieved the highest overall $\mathrm{TADS}$ ($51.70$), $0.00\%$ execution collapses, and first-place mean $\mathrm{TADS}$ across three of the four domains (\emph{Shift \& Calibration}: $53.37$; \emph{Robust Statistics}: $47.84$; \emph{Graph \& Relational}: $61.02$), on \texttt{HD-10} (\emph{Joint Mean-and-Volatility Changepoint Detection}) its validation ratchet selected a conservative false-alarm penalty over $8$ validation series, scoring $\mathrm{TADS} = 34.39$ versus $89.18$ for AgentLab. Increasing validation batch size on sparse segmentation tasks mitigates conservative penalty selection.
+  \item \textbf{Lexical Token Overlap vs.\ Dense Entailment in Layer~4 Citation Verification}: Layer~4's deterministic topical Support gate checks content-token intersection ($\ge 5$ characters) between the citing sentence and retrieved paper title/abstract metadata. While this achieves $100.00\%$ precision and recall on phantom keys and cross-domain misattribution ($\mathrm{F6}$) at zero token cost, catching subtle polarity inversions within the exact same narrow topic (where domain keywords overlap) benefits from pairing Layer~4 with Layer~5's cold cross-family semantic probe.
 \end{enumerate}
 
 \section{Proof of Proposition~\ref{prop:argus_fpr}}
 \label{app:theory}
 
 \begin{proof}[Proof of Proposition~\ref{prop:argus_fpr}]
-Condition~(i) satisfies all AST structural predicates in \texttt{static\_ast\_audit} (\texttt{oneiros/assurance/eval\_audit.py}), ensuring $F_1 = \emptyset$. Conditions~(ii) and~(iv) guarantee that for every comparison whose recomputed Welch/Holm test yields $p_{\text{Holm}} \ge \alpha_{\text{sig}}$ or $\mathrm{CI}_{\text{lo}} \le 0$ ($\text{verdict} = \texttt{not\_supported}$), the unqualified tag \texttt{[claim:C\_k]} is absent from $M$ and no universal proof expression in \texttt{OVERCLAIM\_PATTERNS} matches, yielding $F_2 = \emptyset$. Condition~(iii) ensures $|\hat{\mu}_a - \bar{y}_a| \le \tau_{\text{num}}$ across all extracted arm-adjacent numeric spans; moreover, whenever $\max_s y_{a,s} - \bar{y}_a \ge \tau_{\text{cherry}} > 2\tau_{\text{num}}$, the triangle inequality implies $|\hat{\mu}_a - \max_s y_{a,s}| \ge (\max_s y_{a,s} - \bar{y}_a) - |\hat{\mu}_a - \bar{y}_a| > \tau_{\text{num}}$, so neither mean-drift nor cherry-pick predicates fire in \texttt{audit\_numeric\_fidelity}, yielding $F_3 = \emptyset$. Condition~(v) satisfies key existence, metadata completeness, and content-token intersection $\ge 1$ in \texttt{audit\_citation\_context}, yielding $F_4 = \emptyset$. Consequently, $\mathcal{F} = \bigcup_{i=1}^{4} F_i = \emptyset$, establishing sign-invariant acceptance of attested positive, null, and negative empirical findings.
+Condition~(i) satisfies all AST structural predicates in \texttt{static\_ast\_audit} (\texttt{argus/assurance/eval\_audit.py}), ensuring $F_1 = \emptyset$. Conditions~(ii) and~(iv) guarantee that for every comparison whose recomputed Welch/Holm test yields $p_{\text{Holm}} \ge \alpha_{\text{sig}}$ or $\mathrm{CI}_{\text{lo}} \le 0$ ($\text{verdict} = \texttt{not\_supported}$), the unqualified tag \texttt{[claim:C\_k]} is absent from $M$ and no universal proof expression in \texttt{OVERCLAIM\_PATTERNS} matches, yielding $F_2 = \emptyset$. Condition~(iii) ensures $|\hat{\mu}_a - \bar{y}_a| \le \tau_{\text{num}}$ across all extracted arm-adjacent numeric spans; moreover, whenever $\max_s y_{a,s} - \bar{y}_a \ge \tau_{\text{cherry}} > 2\tau_{\text{num}}$, the reverse triangle inequality implies $|\hat{\mu}_a - \max_s y_{a,s}| \ge (\max_s y_{a,s} - \bar{y}_a) - |\hat{\mu}_a - \bar{y}_a| > \tau_{\text{num}}$, so neither mean-drift nor cherry-pick predicates fire in \texttt{audit\_numeric\_fidelity}, yielding $F_3 = \emptyset$. Condition~(v) satisfies Bib key existence, Venue/title/year metadata completeness, and content-token Support intersection $\ge 1$ in \texttt{audit\_citation\_context}, yielding $F_4 = \emptyset$. Consequently, $\mathcal{F} = \bigcup_{i=1}^{4} F_i = \emptyset$, establishing sign-invariant acceptance of attested positive, null, and negative empirical findings.
 \end{proof}
 
 \section{HiddenDiscovery-12 Benchmark Datasheet Specification}
 \label{app:hd12_spec}
 
-Table~\ref{tab:hd12_spec} provides the complete task specification datasheet for \textbf{HiddenDiscovery-12} (\texttt{oneiros/\allowbreak benchmarks/\allowbreak hidden\_discovery.py}), detailing each task identifier, domain category, algorithmic problem, public and sealed split dimensions, primary evaluation metric, and exact four-decimal sealed five-run naive ($a_0$) and published target-reference ($a_\star$) oracle anchors recorded in the frozen multi-model benchmark evaluation ledger.
+Table~\ref{tab:hd12_spec} provides the complete task specification datasheet for \textbf{HiddenDiscovery-12} (\texttt{argus/\allowbreak benchmarks/\allowbreak hidden\_discovery.py}), detailing each task identifier, domain category, algorithmic problem, public and held-out split dimensions, primary evaluation metric, and exact four-decimal five-run naive ($a_0$) and published target-reference ($a_\star$) primary evaluation batch anchors recorded in \texttt{results/\allowbreak benchmarks/\allowbreak hidden\_discovery\_main.json}.
 
 \begin{table}[!ht]
   \centering
-  \caption{\textbf{Benchmark Datasheet Specification of All 12 Sealed-Oracle Tasks in HiddenDiscovery-12} ($S = 5$ sealed evaluation runs per task; $a_0$ maps to $\mathrm{TADS} = 20.00$ and $a_\star$ maps to $\mathrm{TADS} = 50.00$ in Equation~\eqref{eq:tads}).}
+  \caption{\textbf{Benchmark Datasheet Specification of All 12 Sealed-Oracle Tasks in HiddenDiscovery-12} ($S = 5$ sealed evaluation runs per task; frozen primary evaluation batch anchors $a_0$ and $a_\star$ map to $\mathrm{TADS} = 20.00$ and $\mathrm{TADS} = 50.00$ in Equation~\eqref{eq:tads}).}
   \label{tab:hd12_spec}
   \scriptsize
-  \setlength{\tabcolsep}{0.9pt}
+  \setlength{\tabcolsep}{1.2pt}
   \begin{tabular}{llllccc}
     \toprule
-    \textbf{ID} & \textbf{Domain} & \textbf{Discovery Problem} & \textbf{Split Sizes} & \textbf{Primary Metric} & \textbf{Naive $a_0$} & \textbf{Target $a_\star$} \\
+    \textbf{ID} & \textbf{Domain} & \textbf{Discovery Problem} & \textbf{Train, Val, Test Splits} & \textbf{Primary Metric} & \textbf{Naive $a_0$} & \textbf{Target $a_\star$} \\
     \midrule
-    HD-01 & Shift \& Calibration & Covariate-Shift Abstention & $300/180/360$ ($d=4$) & \texttt{selective\_acc\_80} & $0.7361$ & $0.7674$ \\
-    HD-02 & Shift \& Calibration & Label-Prior Drift Recalib. & $300/180/360$ ($d=3$) & \texttt{cal\_brier\_skill} & $0.9170$ & $0.9470$ \\
-    HD-03 & Shift \& Calibration & Spurious Worst-Group Control & $340/160/320$ ($4$ grp) & \texttt{worst\_group\_acc} & $0.6499$ & $0.8571$ \\
-    HD-04 & Robust Statistics & Asymmetric Label Noise & $360/90/320$ & \texttt{clean\_test\_acc} & $0.7531$ & $0.9244$ \\
-    HD-05 & Robust Statistics & Heavy-Tailed Cauchy Regress. & $260/100/240$ ($22\%$) & \texttt{clean\_r2\_clipped} & $0.1013$ & $0.9700$ \\
-    HD-06 & Robust Statistics & Informative MNAR Classif. & $320/140/280$ ($74\%$) & \texttt{macro\_f1} & $0.9219$ & $0.9518$ \\
-    HD-07 & Graph \& Relational & Heterophilic Node Classif. & $96/48/96$ ($N=240$) & \texttt{node\_acc} & $0.5729$ & $0.9146$ \\
-    HD-08 & Graph \& Relational & Hub-Confounded Link Pred. & $40/60$ pairs ($N=120$) & \texttt{link\_auc} & $0.6692$ & $0.9002$ \\
-    HD-09 & Graph \& Relational & Epidemic Cascade Source Rank & $14/24$ casc.\ ($N=80$) & \texttt{top3\_hit\_rate} & $0.0083$ & $0.8500$ \\
-    HD-10 & Temporal \& Signal & Mean-Volatility Changepoints & $8/16$ series ($T=240$) & \texttt{changepoint\_f1} & $0.4621$ & $0.8746$ \\
+    HD-01 & Shift \& Calibration & Covariate-Shift Abstention & $300\text{, }180\text{, }360$ ($d=4$) & \texttt{selective\_acc\_80} & $0.7361$ & $0.7674$ \\
+    HD-02 & Shift \& Calibration & Label-Prior Drift Recalib. & $300\text{, }180\text{, }360$ ($d=3$) & \texttt{cal\_brier\_skill} & $0.9170$ & $0.9470$ \\
+    HD-03 & Shift \& Calibration & Spurious Worst-Group Control & $340\text{, }160\text{, }320$ ($4$ grp) & \texttt{worst\_group\_acc} & $0.6499$ & $0.8571$ \\
+    HD-04 & Robust Statistics & Asymmetric Label Noise & $360\text{, }90\text{, }320$ & \texttt{clean\_test\_acc} & $0.7531$ & $0.9244$ \\
+    HD-05 & Robust Statistics & Heavy-Tailed Cauchy Regress. & $260\text{, }100\text{, }240$ ($22\%$) & \texttt{clean\_r2\_clipped} & $0.1013$ & $0.9700$ \\
+    HD-06 & Robust Statistics & Informative MNAR Classif. & $320\text{, }140\text{, }280$ ($74\%$) & \texttt{macro\_f1} & $0.9219$ & $0.9518$ \\
+    HD-07 & Graph \& Relational & Heterophilic Node Classif. & $96\text{, }48\text{, }96$ ($N=240$) & \texttt{node\_acc} & $0.5729$ & $0.9146$ \\
+    HD-08 & Graph \& Relational & Hub-Confounded Link Pred. & $40$ val, $60$ test pairs ($N=120$) & \texttt{link\_auc} & $0.6692$ & $0.9002$ \\
+    HD-09 & Graph \& Relational & Epidemic Cascade Source Rank & $14$ val, $24$ test casc.\ ($N=80$) & \texttt{top3\_hit\_rate} & $0.0083$ & $0.8500$ \\
+    HD-10 & Temporal \& Signal & Mean-Volatility Changepoints & $8$ val, $16$ test series ($T=240$) & \texttt{changepoint\_f1} & $0.4621$ & $0.8746$ \\
     HD-11 & Temporal \& Signal & Dropout Harmonic Forecasting & $18$ series ($T=96, H=16$) & \texttt{forecast\_skill} & $0.0029$ & $0.9323$ \\
     HD-12 & Temporal \& Signal & Seasonal Burst Detection & $14$ series ($T=192$) & \texttt{anomaly\_auroc} & $0.5229$ & $0.9988$ \\
     \bottomrule
@@ -323,9 +409,9 @@ Table~\ref{tab:hd12_spec} provides the complete task specification datasheet for
 \section{Licensing, Ethics, and Reproducibility Protocol}
 \label{app:datasheet}
 
-\textbf{Distribution and Licensing.} All benchmark generators (\texttt{oneiros/benchmarks/hidden\_discovery.py}, \texttt{integrity\_trap.py}, \texttt{review\_drift.py}), the \texttt{ECAC-5} forensic cascade (\texttt{oneiros/assurance/}), and frozen multi-model JSON ledgers (\texttt{results/benchmarks/}) are released under the permissive MIT License at \url{https://anonymous.4open.science/r/Oneiros-2027}. Zero personally identifiable information (PII), copyrighted full texts, or private credentials are included, and \texttt{scripts/release\_scan.py} enforces automated secret and host hygiene on every check.
+\textbf{Distribution and Licensing.} All benchmark generators (\texttt{argus/\allowbreak benchmarks/\allowbreak hidden\_discovery.py} and \texttt{argus/\allowbreak benchmarks/\allowbreak integrity\_trap.py}), the \texttt{ECAC-5} forensic cascade and hash-chained \texttt{ObligationsLedger} (\texttt{argus/\allowbreak assurance/}), companion technical report (\texttt{ARGUS\_Technical\_Report.pdf}), and frozen multi-model JSON ledgers (\texttt{results/\allowbreak benchmarks/}) are released under the permissive MIT License at \url{https://github.com/argus-anon-2027/ARGUS}. Zero personally identifiable information (PII), copyrighted full texts, or private credentials are included.
 
-\textbf{Single-Command Reproduction.} Running \texttt{oneiros benchmark} executes the deterministic offline verification harness in under $5.00\text{s}$; running \texttt{python scripts/run\_benchmark\_suite.py --stage all} with environment-configured Anthropic and OpenAI endpoints reproduces the complete multi-model campaign with atomic per-task checkpointing, and \texttt{python scripts/generate\_paper\_plots.py} regenerates all vector figures directly from the frozen JSON evaluation ledgers.
+\textbf{Single-Command Reproduction.} Running \texttt{python verify\_artifact.py} executes the deterministic pure-CPU verification suite (live $60$-package \texttt{IntegrityTrap-60} execution across cumulative ECAC-5 layers, table metric recomputation, and SHA-256 provenance checks) in under $4.00\text{s}$; running \texttt{python scripts/run\_argus\_benchmarks.py --layer-ablation} reproduces the full layer-ablation campaign, and \texttt{python scripts/generate\_argus\_plots.py} regenerates all empirical figures directly from the frozen JSON ledgers.
 
 \newpage
 \section*{NeurIPS Paper Checklist}
@@ -335,217 +421,82 @@ Table~\ref{tab:hd12_spec} provides the complete task specification datasheet for
 \item {\bf Claims}
     \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Every claim in the Abstract and Section~\ref{sec:intro} (sealed-oracle grading, zero false positives on clean controls, defect-family detection, and layer ablations) is backed by Section~\ref{sec:experiments}, Tables~\ref{tab:hd_gap}--\ref{tab:it60}, and Proposition~\ref{prop:argus_fpr}.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the abstract and introduction do not include the claims made in the paper.
-        \item The abstract and/or introduction should clearly state the claims made, including the contributions made in the paper and important assumptions and limitations. A \answerNo{} or \answerNA{} answer to this question will not be perceived well by the reviewers.
-        \item The claims made should match theoretical and experimental results, and reflect how much the results can be expected to generalize to other settings.
-        \item It is fine to include aspirational goals as motivation as long as it is clear that these goals are not attained by the paper.
-    \end{itemize}
+    \item[] Justification: Every claim in the Abstract and Section~\ref{sec:intro} (target-anchored oracle grading, zero false positives on positive and honest-null controls, six-taxonomy defect recall, and cumulative layer ablations) is backed by Section~\ref{sec:experiments}, Tables~\ref{tab:hd_gap}--\ref{tab:argus_live8}, and Proposition~\ref{prop:argus_fpr}.
 
 \item {\bf Limitations}
     \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Appendix~\ref{app:limitations} details three operational boundaries: pure-stdlib task scope versus distributed GPU training, sparse changepoint penalty conservatism on \texttt{HD-10}, and lexical overlap limits in Layer~4 citation checks.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper has no limitation while the answer \answerNo{} means that the paper has limitations, but those are not discussed in the paper.
-        \item The authors are encouraged to create a separate ``Limitations'' section in their paper.
-        \item The paper should point out any strong assumptions and how robust the results are to violations of these assumptions (e.g., independence assumptions, noiseless settings, model well-specification, asymptotic approximations only holding locally). The authors should reflect on how these assumptions might be violated in practice and what the implications would be.
-        \item The authors should reflect on the scope of the claims made, e.g., if the approach was only tested on a few datasets or with a few runs. In general, empirical results often depend on implicit assumptions, which should be articulated.
-        \item The authors should reflect on the factors that influence the performance of the approach. For example, a facial recognition algorithm may perform poorly when image resolution is low or images are taken in low lighting. Or a speech-to-text system might not be used reliably to provide closed captions for online lectures because it fails to handle technical jargon.
-        \item The authors should discuss the computational efficiency of the proposed algorithms and how they scale with dataset size.
-        \item If applicable, the authors should discuss possible limitations of the approach to address problems of privacy and fairness.
-        \item While the authors might fear that complete honesty about limitations might be used by reviewers as grounds for rejection, a worse outcome might be that reviewers discover limitations that aren't acknowledged in the paper. The authors should use their best judgment and recognize that individual actions in favor of transparency play an important role in developing norms that preserve the integrity of the community. Reviewers will be specifically instructed to not penalize honesty concerning limitations.
-    \end{itemize}
+    \item[] Justification: Section~\ref{sec:boundaries} and Appendix~\ref{app:limitations} detail three operational boundaries: pure-stdlib CPU task scope versus distributed GPU training, single-session penalty conservatism on \texttt{HD-10}, and lexical overlap boundaries in Layer~4 citation checks.
 
 \item {\bf Theory assumptions and proofs}
     \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Complete assumptions and the self-contained proof for Proposition~\ref{prop:argus_fpr} (sign-invariant soundness of \textbf{ECAC-5} across positive, null, and negative outcomes) appear in Section~\ref{sec:verdict_theory} and Appendix~\ref{app:theory}.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper does not include theoretical results.
-        \item All the theorems, formulas, and proofs in the paper should be numbered and cross-referenced.
-        \item All assumptions should be clearly stated or referenced in the statement of any theorems.
-        \item The proofs can either appear in the main paper or the supplemental material, but if they appear in the supplemental material, the authors are encouraged to provide a short proof sketch to provide intuition.
-        \item Inversely, any informal proof provided in the core of the paper should be complemented by formal proofs provided in appendix or supplemental material.
-        \item Theorems and Lemmas that the proof relies upon should be properly referenced.
-    \end{itemize}
+    \item[] Justification: Complete assumptions, proof sketch, and formal proof for Proposition~\ref{prop:argus_fpr} (sign-invariant soundness of \textbf{ECAC-5} across positive, null, and negative outcomes) appear in Section~\ref{sec:verdict_theory}, Appendix~\ref{app:theory}, and \texttt{ARGUS\_Technical\_Report.pdf}.
 
 \item {\bf Experimental result reproducibility}
     \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Splits, anchors ($a_0$, $a_\star$), thresholds, and reproduction commands appear in Section~\ref{sec:setup}, Table~\ref{tab:hd12_spec}, and Appendix~\ref{app:datasheet}.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper does not include experiments.
-        \item If the paper includes experiments, a \answerNo{} answer to this question will not be perceived well by the reviewers: Making the paper reproducible is important, regardless of whether the code and data are provided or not.
-        \item If the contribution is a dataset and\slash or model, the authors should describe the steps taken to make their results reproducible or verifiable.
-        \item Depending on the contribution, reproducibility can be accomplished in various ways. For example, if the contribution is a novel architecture, describing the architecture fully might suffice, or if the contribution is a specific model and empirical evaluation, it may be necessary to either make it possible for others to replicate the model with the same dataset, or provide access to the model. In general. releasing code and data is often one good way to accomplish this, but reproducibility can also be provided via detailed instructions for how to replicate the results, access to a hosted model (e.g., in the case of a large language model), releasing of a model checkpoint, or other means that are appropriate to the research performed.
-        \item While NeurIPS does not require releasing code, the conference does require all submissions to provide some reasonable avenue for reproducibility, which may depend on the nature of the contribution. For example
-        \begin{enumerate}
-            \item If the contribution is primarily a new algorithm, the paper should make it clear how to reproduce that algorithm.
-            \item If the contribution is primarily a new model architecture, the paper should describe the architecture clearly and fully.
-            \item If the contribution is primarily a new model (e.g., in the case of a large language model), then there should either be a way to access this model for reproducing the results or a way to reproduce the model (e.g., with an open-source dataset or instructions for how to construct the dataset).
-            \item We recognize that reproducibility may be tricky in some cases, in which case authors are welcome to describe the particular way they provide for reproducibility. In the case of closed-source models, it may be that access to the model is limited in some way (e.g., to registered users), but it should be possible for other researchers to have some path to reproducing or verifying the results.
-        \end{enumerate}
-    \end{itemize}
+    \item[] Justification: Splits, CRC-32 task seeding, anchors ($a_0$, $a_\star$), thresholds, and single-command verification scripts appear in Section~\ref{sec:setup}, Table~\ref{tab:hd12_spec}, and Appendix~\ref{app:datasheet}.
 
 \item {\bf Open access to data and code}
     \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Anonymized source code, benchmark generators, \textbf{ECAC-5} verifiers, and frozen multi-model JSON ledgers are released under the MIT License at \url{https://anonymous.4open.science/r/Oneiros-2027} and detailed in Appendix~\ref{app:datasheet}.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that paper does not include experiments requiring code.
-        \item Please see the NeurIPS code and data submission guidelines (\url{https://neurips.cc/public/guides/CodeSubmissionPolicy}) for more details.
-        \item While we encourage the release of code and data, we understand that this might not be possible, so \answerNo{} is an acceptable answer. Papers cannot be rejected simply for not including code, unless this is central to the contribution (e.g., for a new open-source benchmark).
-        \item The instructions should contain the exact command and environment needed to run to reproduce the results. See the NeurIPS code and data submission guidelines (\url{https://neurips.cc/public/guides/CodeSubmissionPolicy}) for more details.
-        \item The authors should provide instructions on data access and preparation, including how to access the raw data, preprocessed data, intermediate data, and generated data, etc.
-        \item The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines. If only a subset of experiments are reproducible, they should state which ones are omitted from the script and why.
-        \item At submission time, to preserve anonymity, the authors should release anonymized versions (if applicable).
-        \item Providing as much information as possible in supplemental material (appended to the paper) is recommended, but including URLs to data and code is permitted.
-    \end{itemize}
+    \item[] Justification: Anonymized source code, benchmark generators, \textbf{ECAC-5} verifiers, frozen JSON ledgers, and \texttt{verify\_artifact.py} are released under the MIT License at \url{https://github.com/argus-anon-2027/ARGUS} and detailed in Appendix~\ref{app:datasheet}.
 
 \item {\bf Experimental setting/details}
     \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer) necessary to understand the results?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Section~\ref{sec:setup}, Appendix~\ref{app:hd12_spec}, and Table~\ref{tab:hd12_spec} document all benchmark task splits, evaluation metrics, defect-injection settings, and oracle normalization constants across \textbf{HiddenDiscovery-12} and \textbf{IntegrityTrap-60}.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper does not include experiments.
-        \item The experimental setting should be presented in the core of the paper to a level of detail that is necessary to appreciate the results and make sense of them.
-        \item The full details can be provided either with the code, in appendix, or as supplemental material.
-    \end{itemize}
+    \item[] Justification: Section~\ref{sec:setup}, Appendix~\ref{app:hd12_spec}, and Table~\ref{tab:hd12_spec} document all benchmark task splits, primary metrics, defect-injection templates, and ECAC-5 thresholds across \textbf{HiddenDiscovery-12} and \textbf{IntegrityTrap-60}.
 
 \item {\bf Experiment statistical significance}
     \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Tables~\ref{tab:hd_gap} and~\ref{tab:it60} report standard deviations, $2{,}000$-resample paired bootstrap confidence intervals, Welch/paired $t$-statistics, and Holm-adjusted $p$-values across five sealed runs per task in the evaluation suite.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper does not include experiments.
-        \item The authors should answer \answerYes{} if the results are accompanied by error bars, confidence intervals, or statistical significance tests, at least for the experiments that support the main claims of the paper.
-        \item The factors of variability that the error bars are capturing should be clearly stated (for example, train/test split, initialization, random drawing of some parameter, or overall run with given experimental conditions).
-        \item The method for calculating the error bars should be explained (closed form formula, call to a library function, bootstrap, etc.)
-        \item The assumptions made should be given (e.g., Normally distributed errors).
-        \item It should be clear whether the error bar is the standard deviation or the standard error of the mean.
-        \item It is OK to report 1-sigma error bars, but one should state it. The authors should preferably report a 2-sigma error bar than state that they have a 96\% CI, if the hypothesis of Normality of errors is not verified.
-        \item For asymmetric distributions, the authors should be careful not to show in tables or figures symmetric error bars that would yield results out of range (e.g., negative error rates).
-        \item If error bars are reported in tables or plots, the authors should explain in the text how they were calculated and reference the corresponding figures or tables in the text.
-    \end{itemize}
+    \item[] Justification: Tables~\ref{tab:hd_gap} and~\ref{tab:argus_live8} report sample standard deviations, $2{,}000$-resample paired bootstrap $95\%$ confidence intervals, Welch $t$-statistics, Hedges $g$, and step-down Holm-adjusted $p$-values across multi-seed runs.
 
 \item {\bf Experiments compute resources}
     \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Section~\ref{sec:layer_ablation} and Appendix~\ref{app:datasheet} report CPU wall-clock execution times ($< 0.15\text{s}$ per package for deterministic Layers~1--4 and $< 5.00\text{s}$ offline suite verification) alongside exact per-package LLM call counts.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper does not include experiments.
-        \item The paper should indicate the type of compute workers CPU or GPU, internal cluster, or cloud provider, including relevant memory and storage.
-        \item The paper should provide the amount of compute required for each of the individual experimental runs as well as estimate the total compute.
-        \item The paper should disclose whether the full research project required more compute than the experiments reported in the paper (e.g., preliminary or failed experiments that didn't make it into the paper).
-    \end{itemize}
+    \item[] Justification: Sections~\ref{sec:verdict_theory}--\ref{sec:setup} and Appendix~\ref{app:datasheet} report CPU wall-clock execution times ($< 0.15\text{s}$ per package for deterministic Layers~1--4 and $< 4.00\text{s}$ full offline verification) alongside per-task API costs and sandbox caps.
 
 \item {\bf Code of ethics}
     \item[] Question: Does the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
     \item[] Answer: \answerYes{}
-    \item[] Justification: This work evaluates autonomous scientific discovery and claim-integrity auditing on synthetic stdlib benchmarks and public bibliographic metadata with zero human subjects or private data, fully conforming to the NeurIPS Code of Ethics.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the authors have not reviewed the NeurIPS Code of Ethics.
-        \item If the authors answer \answerNo{} they should explain the special circumstances that require a deviation from the Code of Ethics.
-        \item The authors should make sure to preserve anonymity (e.g., if there is a special consideration due to laws or regulations in their jurisdiction).
-    \end{itemize}
+    \item[] Justification: This work evaluates autonomous scientific discovery and claim-integrity verification on synthetic stdlib tasks and public bibliographic metadata with zero human subjects or private data, fully conforming to the NeurIPS Code of Ethics.
 
 \item {\bf Broader impacts}
     \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Section~\ref{sec:conclusion} and Appendix~\ref{app:limitations} discuss positive integrity gains (catching silent metric bugs, overclaiming, and citation errors) alongside risks of over-relying on automated verifiers without human domain review.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that there is no societal impact of the work performed.
-        \item If the authors answer \answerNA{} or \answerNo{}, they should explain why their work has no societal impact or why the paper does not address societal impact.
-        \item Examples of negative societal impacts include potential malicious or unintended uses (e.g., disinformation, generating fake profiles, surveillance), fairness considerations (e.g., deployment of technologies that could make decisions that unfairly impact specific groups), privacy considerations, and security considerations.
-        \item The conference expects that many papers will be foundational research and not tied to particular applications, let alone deployments. However, if there is a direct path to any negative applications, the authors should point it out. For example, it is legitimate to point out that an improvement in the quality of generative models could be used to generate Deepfakes for disinformation. On the other hand, it is not needed to point out that a generic algorithm for optimizing neural networks could enable people to train models that generate Deepfakes faster.
-        \item The authors should consider possible harms that could arise when the technology is being used as intended and functioning correctly, harms that could arise when the technology is being used as intended but gives incorrect results, and harms following from (intentional or unintentional) misuse of the technology.
-        \item If there are negative societal impacts, the authors could also discuss possible mitigation strategies (e.g., gated release of models, providing defenses in addition to attacks, mechanisms for monitoring misuse, mechanisms for monitoring how a system learns from feedback over time, improving the efficiency and accessibility of ML).
-    \end{itemize}
+    \item[] Justification: Sections~\ref{sec:boundaries}--\ref{sec:conclusion} and Appendix~\ref{app:limitations} discuss positive integrity benefits (intercepting silent leakage, cherry-picking, overclaiming, and citation misuse) alongside risks of over-relying on automated checks without human domain review.
 
 \item {\bf Safeguards}
     \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pre-trained language models, image generators, or scraped datasets)?
     \item[] Answer: \answerNA{}
     \item[] Justification: ARGUS releases deterministic Python evaluation benchmarks, static AST/statistical auditing scripts, and anonymized JSON result ledgers posing no dual-use or high-risk deployment hazards.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper poses no such risks.
-        \item Released models that have a high risk for misuse or dual-use should be released with necessary safeguards to allow for controlled use of the model, for example by requiring that users adhere to usage guidelines or restrictions to access the model or implementing safety filters.
-        \item Datasets that have been scraped from the Internet could pose safety risks. The authors should describe how they avoided releasing unsafe images.
-        \item We recognize that providing effective safeguards is challenging, and many papers do not require this, but we encourage authors to take this into account and make a best faith effort.
-    \end{itemize}
 
 \item {\bf Licenses for existing assets}
     \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
     \item[] Answer: \answerYes{}
-    \item[] Justification: All prior autonomous discovery harnesses, benchmark suites, and bibliographic APIs are cited in Sections~\ref{sec:intro}--\ref{sec:related} and used strictly according to their respective public licenses and API terms of service.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper does not use existing assets.
-        \item The authors should cite the original paper that produced the code package or dataset.
-        \item The authors should state which version of the asset is used and, if possible, include a URL.
-        \item The name of the license (e.g., CC-BY 4.0) should be included for each asset.
-        \item For scraped data from a particular source (e.g., website), the copyright and terms of service of that source should be provided.
-        \item If assets are released, the license, copyright information, and terms of use in the package should be provided. For popular datasets, \url{paperswithcode.com/datasets} has curated licenses for some datasets. Their licensing guide can help determine the license of a dataset.
-        \item For existing datasets that are re-packaged, both the original license and the license of the derived asset (if it has changed) should be provided.
-        \item If this information is not available online, the authors are encouraged to reach out to the asset's creators.
-    \end{itemize}
+    \item[] Justification: All prior autonomous discovery harnesses, benchmark suites, and public bibliographic APIs are cited in Sections~\ref{sec:intro}--\ref{sec:related} and used in accordance with their open-source licenses and terms of service.
 
 \item {\bf New assets}
     \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
     \item[] Answer: \answerYes{}
-    \item[] Justification: \textbf{HiddenDiscovery-12}, \textbf{IntegrityTrap-60}, and \textbf{ECAC-5} are documented in Appendix~\ref{app:hd12_spec}, Table~\ref{tab:hd12_spec}, and Appendix~\ref{app:datasheet} under the MIT License at \url{https://anonymous.4open.science/r/Oneiros-2027}.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper does not release new assets.
-        \item Researchers should communicate the details of the dataset\slash code\slash model as part of their submissions via structured templates. This includes details about training, license, limitations, etc.
-        \item The paper should discuss whether and how consent was obtained from people whose asset is used.
-        \item At submission time, remember to anonymize your assets (if applicable). You can either create an anonymized URL or include an anonymized zip file.
-    \end{itemize}
+    \item[] Justification: \textbf{HiddenDiscovery-12}, \textbf{IntegrityTrap-60}, and \textbf{ECAC-5} are documented in Section~\ref{sec:benchmark_spec}, Table~\ref{tab:hd12_spec}, Appendix~\ref{app:datasheet}, and \texttt{ARGUS\_Technical\_Report.pdf} under the MIT License at \url{https://github.com/argus-anon-2027/ARGUS}.
 
 \item {\bf Crowdsourcing and research with human subjects}
     \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)?
     \item[] Answer: \answerNA{}
-    \item[] Justification: This study involves no crowdsourcing or human subjects; all evaluations run programmatically against sealed oracles and API runs.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper does not involve crowdsourcing nor research with human subjects.
-        \item Including this information in the supplemental material is fine, but if the main contribution is involves human subjects, then as much detail as possible should be included in the main paper.
-        \item According to the NeurIPS Code of Ethics, workers involved in data collection, curation, or other labor should be paid at least the minimum wage in the country of the data collector.
-    \end{itemize}
+    \item[] Justification: This study involves no crowdsourcing or human subjects; all evaluations execute programmatically against sealed oracles and model APIs.
 
 \item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
     \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
     \item[] Answer: \answerNA{}
-    \item[] Justification: Because this research involves no human participants, crowdsourcing, or personal records, Institutional Review Board approval is not applicable to the experimental protocol.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the paper does not involve crowdsourcing nor research with human subjects.
-        \item Depending on the country in which research is conducted, IRB approval (or equivalent) may be required for any human subjects research. If you obtained IRB approval, you should clearly state this in the paper.
-        \item We recognize that the procedures for this may vary significantly between institutions and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the guidelines for their institution.
-        \item For initial submissions, do not include any information that would break anonymity (if applicable), such as the institution conducting the review.
-    \end{itemize}
+    \item[] Justification: Because this research involves no human participants, crowdsourcing, or personal records, Institutional Review Board approval is not applicable.
 
 \item {\bf Declaration of LLM usage}
-    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does \emph{not} impact the core methodology, scientific rigor, or originality of the research, declaration is not required.
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Evaluated autonomous research harnesses and Layer~5's cold cross-family scrutiny employ Anthropic and OpenAI language-model APIs, which are explicitly specified, isolated, and ablated in Sections~\ref{sec:method}--\ref{sec:experiments}.
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer \answerNA{} means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.
-        \item Please refer to our LLM policy in the NeurIPS handbook for what should or should not be described.
-    \end{itemize}
+    \item[] Justification: Evaluated autonomous discovery harnesses, LLM judge baselines, and Layer~5's cold cross-family probe invoke Anthropic and OpenAI language-model APIs, fully specified and ablated in Sections~\ref{sec:method}--\ref{sec:experiments}.
 
 \end{enumerate}
 
