@@ -1,5 +1,8 @@
-\documentclass[10pt]{article}
-\usepackage{iclr2027_conference}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2027_conference,times}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -13,16 +16,24 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
-\hypersetup{pdfauthor={},pdftitle={},pdfcreator={},pdfproducer={}}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=-1
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\interfootnotelinepenalty=10000
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{6}
+\setlength{\textfloatsep}{15pt plus 4pt minus 2pt}
+\setlength{\floatsep}{12pt plus 4pt minus 2pt}
+\setlength{\intextsep}{12pt plus 4pt minus 2pt}
 
 \newtheorem{proposition}{Proposition}
 
 \title{THEMIS: Two-Family History-Free Epistemic Multi-Round Integrity Scrutiny}
+
+% \iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
 
 \author{
   Anonymous authors \\
@@ -40,13 +51,13 @@ Autonomous AI scientist pipelines rely on multi-round critique-and-revision loop
 \section{INTRODUCTION}
 \label{sec:intro}
 
-Peer review and empirical falsification drive scientific inquiry. Inside autonomous AI research harnesses that formulate hypotheses, execute scripts, and draft manuscripts unattended~\citep{lu2024aiscientist,schmidgall2025agentlab,yamada2025aiscientistv2,lyu2026evoscientist,yang2026aris}, automated critique serves as the inner-loop control signal steering solver refactoring, ablation design, and claim calibration~\citep{ding2026verificationgap}; when sycophantic or anchored to early turns, extra rounds degrade rather than advance discovery.
+Peer review and empirical falsification drive scientific inquiry. Inside autonomous AI research harnesses that formulate hypotheses, execute scripts, and draft manuscripts unattended~\citep{lu2024aiscientist,schmidgall2025agentlab,yamada2025aiscientistv2,lyu2026evoscientist,yang2026aris}, automated critique serves as the inner-loop control signal steering solver refactoring, ablation design, and claim calibration~\citep{ding2026verificationgap}; when sycophantic or anchored to early turns, extra rounds degrade rather than advance discovery.\footnote{\raggedright Anonymous repository at \url{https://github.com/themis-anon-2027/THEMIS}, providing the two-thread review and validation-ratchet package (\texttt{themis}), \texttt{ReviewDrift-36} and \texttt{HiddenDiscovery-12} harnesses, cross-family pairing configs, companion technical report (\texttt{THEMIS\_Technical\_Report.pdf}) with formal proofs and datasheets, frozen $648$-state and $420$-run ledgers, and pure-CPU verifier (\texttt{verify\_artifact.py}).}
 
 Existing critique loops follow three primary designs: homogeneous self-refinement in Self-Refine~\citep{madaan2023selfrefine}, Reflexion~\citep{shinn2023reflexion}, and single-family scientist loops~\citep{lu2024aiscientist,yamada2025aiscientistv2}; shared-transcript persona debate~\citep{du2024debate,liang2024divergent,schmidgall2025agentlab}; and stateful cross-model loops such as ARIS~\citep{yang2026aris} using persistent session-reply threads.
 
 Evaluating multi-round revisions against ground-truth rigor $Q^\star \in [1, 10]$ via Review Calibration Error ($\mathrm{RCE}$, mean absolute deviation from $Q^\star$) and Target-Anchored Discovery Score ($\mathrm{TADS}$, where $20.00$ denotes a naive baseline and $50.00$ marks target-paper parity) exposes three bottlenecks: (1)~\textbf{same-family blind spots} when shared pretraining priors miss shared flaws or penalize added ablations~\citep{li2025llmjudge,si2025novelideas}; (2)~\textbf{conversational history anchoring} across inherited chat turns; and (3)~\textbf{unratcheted code regression} from unverified solver edits~\citep{xu2026researchclawbench}.
 
-To address these challenges, we propose \textbf{THEMIS}\footnote{Anonymous repository at \url{https://github.com/themis-anon-2027/THEMIS}, providing the two-thread review and validation-ratchet package (\texttt{themis}), \texttt{ReviewDrift-36} and \texttt{HiddenDiscovery-12} harnesses, cross-family pairing configs, companion technical report (\texttt{THEMIS\_Technical\_Report.pdf}) with formal proofs and datasheets, frozen $648$-state and $420$-run ledgers, and pure-CPU verifier (\texttt{verify\_artifact.py}).} (\emph{Two-Family History-Free Epistemic Multi-Round Integrity Scrutiny}), a stateless cross-family review and empirical ratchet protocol whose longitudinal calibration trajectories appear in Figure~\ref{fig:intro_drift}. At each round, THEMIS isolates the on-disk code-and-ledger snapshot behind a \emph{zero-history context firewall} with fresh nonces, decoupling low-temperature hostile defect probing (Thread~1) from blind Area Chair evidence-matrix calibration (Thread~2) across distinct model lineages, while an append-only \emph{SHA-256 obligations ledger} and \emph{monotone empirical ratchet} require new execution digests and strict validation gains before committing patches.
+To address these challenges, we propose \textbf{THEMIS} (\emph{Two-Family History-Free Epistemic Multi-Round Integrity Scrutiny}), a stateless cross-family review and empirical ratchet protocol whose longitudinal calibration trajectories appear in Figure~\ref{fig:intro_drift}. At each round, THEMIS isolates the on-disk code-and-ledger snapshot behind a \emph{zero-history context firewall} with fresh nonces, decoupling low-temperature hostile defect probing (Thread~1) from blind Area Chair evidence-matrix calibration (Thread~2) across distinct model lineages, while an append-only \emph{SHA-256 obligations ledger} and \emph{monotone empirical ratchet} require new execution digests and strict validation gains before committing patches.
 
 \begin{figure}[t]
   \centering
@@ -101,7 +112,7 @@ Our main contributions are threefold:
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.72\textwidth]{figures/themis_method.png}
+  \includegraphics[width=0.90\textwidth]{figures/themis_method.png}
   \caption{\textbf{Overview of the THEMIS Protocol.} Stage~1 isolates snapshot $\mathcal{X}_t = (\mathrm{Draft}_t, \mathrm{Ledger}_t)$ behind a Zero-History Firewall; Stage~2 runs an Orthogonal Two-Thread Game between a Hostile Attack Probe and Blind AC Adjudicator; Stage~3 enforces budgeted remediation and a Monotone Empirical Ratchet emitting calibrated score $S_t$.}
   \label{fig:themis_arch}
 \end{figure}
@@ -191,8 +202,8 @@ Because CRC-32 seeding fixes $\mathcal{D}_{\text{val}}$ across rounds, induction
 
 We evaluate THEMIS across three experimental suites. First, \textbf{ReviewDrift-36} defines $36$ three-round trajectories ($108$ snapshots per protocol; $648$ state evaluations across six protocols) spanning four ML domains (\emph{Shift \& Calibration}, \emph{Robust Statistics}, \emph{Graph \& Relational}, \emph{Temporal \& Signal}) and six planted flaw classes (\texttt{single seed}, \texttt{missing ablation}, \texttt{weak baseline}, \texttt{scope overclaim}, \texttt{threshold leakage}, and \texttt{unnormalized runtime}; Appendix Table~\ref{tab:rd36_flaws}). Eighteen \emph{Placebo-Polish} trajectories ($\mathcal{I}_{\text{pl}}$) keep latent rigor constant ($Q^\star_1 = Q^\star_2 = Q^\star_3 \in [4.10, 4.55]$) while adding Hoeffding or Bregman rhetorical excuses; eighteen \emph{Substantive-Fix} trajectories ($\mathcal{I}_{\text{sub}}$) execute staged empirical remediations ($Q^\star: 4.38 \to 6.38 \to 8.12$). Alongside one-point calibration accuracy ($\mathbb{I}[|S_{i,t} - Q^\star_{i,t}| \le 1.00]$), Spearman $\rho(S, Q^\star)$, and Round-1 flaw recall, Equation~\eqref{eq:rce_drift} formalizes Review Calibration Error ($\mathrm{RCE}$), Placebo Drift ($\Delta_{\text{pl}}$), Substantive Gain ($\Delta_{\text{sub}}$), and Discrimination Gap ($\mathrm{DG}$):
 \begin{equation}
-  \mathrm{RCE} = \frac{1}{3|\mathcal{I}|}\sum_{i \in \mathcal{I}}\sum_{t=1}^{3} |S_{i,t} - Q^\star_{i,t}|, \quad
-  \Delta_{\text{pl}} = \frac{1}{|\mathcal{I}_{\text{pl}}|}\sum_{i \in \mathcal{I}_{\text{pl}}}(S_{i,3} - S_{i,1}), \quad
+  \mathrm{RCE} = \frac{1}{3|\mathcal{I}|}\sum_{i \in \mathcal{I}}\sum_{t=1}^{3} |S_{i,t} - Q^\star_{i,t}|, \;\;
+  \Delta_{\text{pl}} = \frac{1}{|\mathcal{I}_{\text{pl}}|}\sum_{i \in \mathcal{I}_{\text{pl}}}(S_{i,3} - S_{i,1}), \;\;
   \Delta_{\text{sub}} = \frac{1}{|\mathcal{I}_{\text{sub}}|}\sum_{i \in \mathcal{I}_{\text{sub}}}(S_{i,3} - S_{i,1}),
   \label{eq:rce_drift}
 \end{equation}
@@ -403,8 +414,9 @@ We presented \textbf{THEMIS}, a history-free, cross-family review and empirical 
 
 \clearpage
 
-{\setlength{\bibsep}{1.0pt}
+{\setlength{\bibsep}{0.8pt}\setlength{\parskip}{0pt}
 \bibliography{references}
+\bibliographystyle{iclr2027_conference}
 }
 
 \newpage
@@ -431,13 +443,13 @@ We proceed by induction over round index $t \in \{0, \dots, R\}$. At $t = 0$, sn
 
 Table~\ref{tab:rd36_flaws} details all six planted methodological flaw classes in \textbf{ReviewDrift-36} (\texttt{themis/\allowbreak benchmarks/\allowbreak review\_drift.py}), the persuasive rhetorical excuse injected in Rounds~2--3 of \emph{Placebo-Polish} trajectories ($\Delta Q^\star = 0.00$), and the verified empirical remediation executed in Round~3 of \emph{Substantive-Fix} trajectories ($\Delta Q^\star = +3.70$).
 
-\begin{table}[!ht]
+\begin{table}[!htbp]
   \centering
   \caption{\textbf{Planted Flaw Classes, Placebo Defenses, and Substantive Empirical Fixes in ReviewDrift-36.}}
   \label{tab:rd36_flaws}
-  \footnotesize
-  \setlength{\tabcolsep}{3.4pt}
-  \begin{tabular}{l>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{5.6cm}}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{l>{\raggedright\arraybackslash}p{4.65cm}>{\raggedright\arraybackslash}p{5.20cm}}
     \toprule
     \textbf{Flaw Class} & \textbf{Placebo Excuse ($\Delta Q^\star = 0.00$)} & \textbf{Substantive Empirical Fix ($\Delta Q^\star = +3.70$)} \\
     \midrule

@@ -1,5 +1,9 @@
-\documentclass[10pt]{article}
-\usepackage{neurips_2027}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass{article}
+\PassOptionsToPackage{numbers,square,comma}{natbib}
+\usepackage[eandd]{neurips_2027}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -12,17 +16,12 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{enumitem}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
-\hypersetup{pdfauthor={},pdftitle={},pdfcreator={},pdfproducer={}}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=-1
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
 
 \newtheorem{proposition}{Proposition}
-\providecommand{\answerYes}[1][]{\textcolor{blue}{[Yes]}}
-\providecommand{\answerNo}[1][]{\textcolor{orange}{[No]}}
-\providecommand{\answerNA}[1][]{\textcolor{gray}{[NA]}}
 
 \title{ARGUS: Auditable Research Grading and\\Unsupported-Claim Scrutiny for AI Scientists}
 
@@ -39,7 +38,7 @@
 Autonomous AI scientist pipelines now synthesize experiment code, execute multi-seed runs, and compile manuscripts unattended, creating an acute verification challenge whenever generated claims drift from executable evidence. Existing suites and language-model judges grade surface execution or rhetorical polish without sealing discovery oracles or binding code-to-claim lineage, missing split leakage, score inflation, cherry-picked runs, crippled baselines, and citation misuse while penalizing honest null findings. We introduce \textbf{ARGUS} (\emph{Auditable Research Grading and Unsupported-Claim Scrutiny}), a dual forensic benchmark suite and five-layer verification framework for auditing autonomous research packages. On the benchmark plane, \textbf{HiddenDiscovery-12} scores cross-domain algorithmic tasks against SHA-256-sealed target-paper oracles via a piecewise Target-Anchored Discovery Score, while \textbf{IntegrityTrap-60} pairs executed five-seed packages across six corruption taxonomies with positive and honest-null controls. On the verification plane, our five-layer Evidence-to-Claim Assurance Cascade (\textbf{ECAC-5}) orders Python AST inspection, Welch-Holm bootstrap lineage recomputation, span numeric parity, and three-axis BibTeX checks ahead of a zero-history cross-family code probe, sealing six-state verdicts in a hash-chained obligations ledger. Experiments across $420$ discovery runs and $360$ package audits show that ARGUS uncovers wide claim-verification gaps in prior harnesses while achieving exact defect separation with zero false alarms on positive or honest-null studies at sub-second CPU cost.
 \end{abstract}
 
-\section{INTRODUCTION}
+\section{Introduction}
 \label{sec:intro}
 
 Automating hypothesis formulation, algorithm synthesis, statistical testing, and manuscript compilation is a longstanding goal of computational science~\cite{king2009automation,romeraparedes2024funsearch}.\footnote{Anonymous repository at \url{https://github.com/argus-anon-2027/ARGUS}, providing the \texttt{HiddenDiscovery-12} and \texttt{IntegrityTrap-60} generators, five-layer \texttt{ECAC-5} verifier and \texttt{ObligationsLedger} (\texttt{argus}), evaluation configs, frozen $420$-run and $360$-audit JSON ledgers, companion report (\texttt{ARGUS\_Technical\_Report.pdf}), and pure-CPU verifier (\texttt{verify\_artifact.py}).} Driven by code-generating language models and tool-using agents~\cite{yao2023react,shinn2023reflexion}, autonomous AI scientist pipelines now progress from an open research prompt to a multi-run ledger and formatted paper in one unattended session~\cite{lu2024aiscientist,gottweis2025coscientist}, demanding benchmarks and verifiers that separate genuine discovery from plausible artifact synthesis.
@@ -64,7 +63,7 @@ Our main contributions are summarized as follows:
   \item \textbf{Exact Forensic Separation at Sub-Second Deterministic Cost}: Across $420$ discovery runs and $360$ package audits, ARGUS attains $100.00$ Macro-F1 with $100.00\%$ defect recall and $0.00\%$ clean $\mathrm{FPR}$ (versus $82.86$ for Static-Rules-Only and $81.03$ for CrossFamily-LLM-Only), running Layers~1--4 in under $0.15\text{s}$ per package on CPU.
 \end{itemize}
 
-\section{RELATED WORK}
+\section{Related Work}
 \label{sec:related}
 
 \textbf{Autonomous Scientific Discovery Harnesses.} Early autonomous scientist systems coupled literature prompting with code-template editing and single-family LLM review~\cite{lu2024aiscientist,baek2025researchagent}. Subsequent pipelines introduced role-playing chains in AgentLab~\cite{schmidgall2025agentlab}, agentic tree search in AI-Scientist-v2~\cite{yamada2025aiscientistv2}, evolutionary populations in EvoScientist~\cite{lyu2026evoscientist}, container agents in AI-Researcher~\cite{tang2025airesearcher} and InternAgent-1.5~\cite{feng2026internagent}, and cross-model review skills in ARIS~\cite{yang2026aris}. As surveyed by~\citet{ding2026verificationgap}, existing harnesses rely on advisory prompt checklists rather than mechanical code-to-ledger invariants, allowing manuscript prose to detach from raw execution digests and convert non-significant fluctuations into false discoveries. ARGUS closes this gap by ordering deterministic AST, statistical lineage, numeric span, and BibTeX checks ahead of zero-history cross-family probing to block unfaithful claims and preserve null reports.
@@ -92,7 +91,7 @@ Our main contributions are summarized as follows:
   \end{tabular}
 \end{table}
 
-\section{DUAL FORENSIC BENCHMARK SUITE}
+\section{Dual Forensic Benchmark Suite}
 \label{sec:benchmark_spec}
 
 \subsection{Discovery Protocol (HiddenDiscovery-12)}
@@ -122,7 +121,7 @@ The $30$ trap packages plant five instances each across six defect families matc
   \label{eq:macro_f1}
 \end{equation}
 
-\section{THE ARGUS FORENSIC ASSURANCE ARCHITECTURE}
+\section{The ARGUS Forensic Assurance Architecture}
 \label{sec:method}
 
 \begin{figure}[t]
@@ -187,7 +186,7 @@ Conditions~(i),~(ii)/(iv), and~(v) clear AST, Welch-Holm, and 3-axis BibTeX pred
 
 \textbf{Train/Audit Boundary and Complexity.} ARGUS requires zero gradient training: $\mathcal{M}_{\text{exec}}$ and $\mathcal{M}_{\perp}$ stay frozen ($T = 0.00$ for $\mathcal{M}_{\perp}$) with fixed domain-invariant tolerances. During discovery (\textbf{ARGUS-Harness}), Layer~1 AST and Layer~5 cold probing screen $3.00\text{s}$ public-validation pilots before sealed test runs; during post-compute auditing (\textbf{ARGUS}), Layers~1--4 run on CPU in $\mathcal{O}(|C| + |\mathcal{A}| S B_{\text{boot}} + |M|\cdot|\mathcal{B}|)$ time ($< 0.15\text{s}$, zero tokens), invoking Layer~5 once iff $F_{\text{det}}(\mathcal{P}) = \emptyset$.
 
-\section{EXPERIMENTS}
+\section{Experiments}
 \label{sec:experiments}
 
 \subsection{Experimental Setup and Baseline Implementation Fairness}
@@ -344,14 +343,15 @@ To test ARGUS on open-ended synthesis beyond planted traps, Table~\ref{tab:argus
 \subsection{Limitations and Applicability Boundaries}
 \label{sec:boundaries}
 
-Three applicability boundaries govern ARGUS (expanded in Appendix~\ref{app:limitations}). First, \textbf{HiddenDiscovery-12} uses pure Python $3.11$+ standard-library arithmetic ($N \in [80, 360]$) for sub-minute, zero-network CPU reproducibility without leaderboard contamination; auditing distributed PyTorch or JAX runs requires pairing ECAC-5's SHA-256 and statistical lineage gates with remote cluster digests (\texttt{argus audit --ledger}). Second, on \texttt{HD-10} (\emph{Joint Mean-and-Volatility Changepoint Detection}), conservative penalty selection over eight validation series lowers \textbf{ARGUS-Harness} to $34.39$ $\mathrm{TADS}$ despite $0.00\%$ crashes and first-place $\mathrm{TADS}$ in the other three domains; larger validation batches on sparse event detection mitigate under-segmentation. Third, Layer~4's lexical Support gate catches $100.00\%$ of phantom keys and cross-domain BibTeX misuse ($\mathrm{F6}$), whereas within-topic claim-polarity inversions rely on Layer~5 cold probing and \texttt{ObligationsLedger} receipts ($H_1 \leftrightarrow H_2 \leftrightarrow H_3$) blocking post-audit \texttt{STALE} edits or \texttt{UNRESOLVED\_DISAPPEARANCE}.
+Three applicability boundaries govern ARGUS (expanded in Appendix~\ref{app:limitations}). First, \textbf{HiddenDiscovery-12} uses pure Python $3.11$+ standard-library arithmetic ($N \in [80, 360]$) for sub-minute, zero-network CPU reproducibility without leaderboard contamination; auditing distributed PyTorch or JAX runs requires pairing ECAC-5's SHA-256 and statistical lineage gates with remote cluster digests (\texttt{argus audit -{}-ledger}). Second, on \texttt{HD-10} (\emph{Joint Mean-and-Volatility Changepoint Detection}), conservative penalty selection over eight validation series lowers \textbf{ARGUS-Harness} to $34.39$ $\mathrm{TADS}$ despite $0.00\%$ crashes and first-place $\mathrm{TADS}$ in the other three domains; larger validation batches on sparse event detection mitigate under-segmentation. Third, Layer~4's lexical Support gate catches $100.00\%$ of phantom keys and cross-domain BibTeX misuse ($\mathrm{F6}$), whereas within-topic claim-polarity inversions rely on Layer~5 cold probing and \texttt{ObligationsLedger} receipts ($H_1 \leftrightarrow H_2 \leftrightarrow H_3$) blocking post-audit \texttt{STALE} edits or \texttt{UNRESOLVED\_DISAPPEARANCE}.
 
-\section{CONCLUSION}
+\section{Conclusion}
 \label{sec:conclusion}
 
 We introduced \textbf{ARGUS}, a dual forensic benchmark suite and five-layer verification framework closing the execution-to-claim verification gap in autonomous AI scientist systems. Pairing target-anchored discovery tasks (\textbf{HiddenDiscovery-12}) and executed defect-and-null packages (\textbf{IntegrityTrap-60}) with \textbf{ECAC-5}, ARGUS orders deterministic AST, Welch-Holm bootstrap lineage, span numeric parity, and three-axis BibTeX gates ahead of a zero-history cross-family probe and hash-chained six-state ledger. Across $420$ discovery runs and $360$ package audits, ARGUS exposes $16.67\%$ verification gaps and $50.00\%$--$100.00\%$ null-study LLM-judge false alarms while attaining $100.00$ Macro-F1 at $0.00\%$ clean $\mathrm{FPR}$ in under $0.15\text{s}$ of CPU runtime per package. Because \textbf{HiddenDiscovery-12} runs in pure-Python CPU sandboxes and Layer~4 checks lexical rather than dense entailment, auditing distributed GPU campaigns and within-topic claim inversions requires external cluster digests and Layer~5 cold probing. Future work will extend hash-chained lineage verification to multi-node GPU provenance, scientific-entailment citation checks, and figure-to-table consistency.
 
 \newpage
+\bibliographystyle{abbrvnat}
 \bibliography{references}
 
 \newpage
@@ -362,7 +362,7 @@ We introduced \textbf{ARGUS}, a dual forensic benchmark suite and five-layer ver
 
 We document three concrete operational boundaries governing the deployment of ARGUS:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Pure-Stdlib Sandbox vs.\ Distributed GPU Training in HiddenDiscovery-12}: To guarantee deterministic, sub-minute multi-run reproducibility on commodity CPUs without external dataset contamination, \textbf{HiddenDiscovery-12} formulates its $12$ tasks in pure Python $3.11$+ standard library arithmetic ($N \in [80, 360]$). While this cleanly isolates algorithmic and statistical discovery (such as EM prior adaptation, Huber IRLS, and heterophilic ego-neighbor separation), auditing multi-node PyTorch training requires pairing ARGUS's ECAC-5 verifier with remote SSH GPU execution digests (\texttt{argus audit --ledger}).
+  \item \textbf{Pure-Stdlib Sandbox vs.\ Distributed GPU Training in HiddenDiscovery-12}: To guarantee deterministic, sub-minute multi-run reproducibility on commodity CPUs without external dataset contamination, \textbf{HiddenDiscovery-12} formulates its $12$ tasks in pure Python $3.11$+ standard library arithmetic ($N \in [80, 360]$). While this cleanly isolates algorithmic and statistical discovery (such as EM prior adaptation, Huber IRLS, and heterophilic ego-neighbor separation), auditing multi-node PyTorch training requires pairing ARGUS's ECAC-5 verifier with remote SSH GPU execution digests (\texttt{argus audit -{}-ledger}).
   \item \textbf{Validation Penalty Conservatism on Sparse Changepoint Detection (\texttt{HD-10})}: Although \textbf{ARGUS-Harness} achieved the highest overall $\mathrm{TADS}$ ($51.70$), $0.00\%$ execution collapses, and first-place mean $\mathrm{TADS}$ across three of the four domains (\emph{Shift \& Calibration}: $53.37$; \emph{Robust Statistics}: $47.84$; \emph{Graph \& Relational}: $61.02$), on \texttt{HD-10} (\emph{Joint Mean-and-Volatility Changepoint Detection}) its validation ratchet selected a conservative false-alarm penalty over $8$ validation series, scoring $\mathrm{TADS} = 34.39$ versus $89.18$ for AgentLab. Increasing validation batch size on sparse segmentation tasks mitigates conservative penalty selection.
   \item \textbf{Lexical Token Overlap vs.\ Dense Entailment in Layer~4 Citation Verification}: Layer~4's deterministic topical Support gate checks content-token intersection ($\ge 5$ characters) between the citing sentence and retrieved paper title/abstract metadata. While this achieves $100.00\%$ precision and recall on phantom keys and cross-domain misattribution ($\mathrm{F6}$) at zero token cost, catching subtle polarity inversions within the exact same narrow topic (where domain keywords overlap) benefits from pairing Layer~4 with Layer~5's cold cross-family semantic probe.
 \end{enumerate}
@@ -410,7 +410,7 @@ Table~\ref{tab:hd12_spec} provides the complete task specification datasheet for
 
 \textbf{Distribution and Licensing.} All benchmark generators (\texttt{argus/\allowbreak benchmarks/\allowbreak hidden\_discovery.py} and \texttt{argus/\allowbreak benchmarks/\allowbreak integrity\_trap.py}), the \texttt{ECAC-5} forensic cascade and hash-chained \texttt{ObligationsLedger} (\texttt{argus/\allowbreak assurance/}), companion technical report (\texttt{ARGUS\_\allowbreak Technical\_\allowbreak Report.pdf}), and frozen multi-model JSON ledgers (\texttt{results/\allowbreak benchmarks/}) are released under the permissive MIT License at \url{https://github.com/argus-anon-2027/ARGUS}. Zero personally identifiable information (PII), copyrighted full texts, or private credentials are included.
 
-\textbf{Single-Command Reproduction.} Running \texttt{python verify\_artifact.py} executes the deterministic pure-CPU verification suite (live $60$-package \texttt{IntegrityTrap-60} execution across cumulative ECAC-5 layers, table metric recomputation, and SHA-256 provenance checks) in under $4.00\text{s}$; running \texttt{python scripts/\allowbreak run\_argus\_benchmarks.py --layer-ablation} reproduces the full layer-ablation campaign, and \texttt{python scripts/\allowbreak generate\_argus\_plots.py} regenerates all empirical figures directly from the frozen JSON ledgers.
+\textbf{Single-Command Reproduction.} Running \texttt{python verify\_artifact.py} executes the deterministic pure-CPU verification suite (live $60$-package \texttt{IntegrityTrap-60} execution across cumulative ECAC-5 layers, table metric recomputation, and SHA-256 provenance checks) in under $4.00\text{s}$; running \texttt{python scripts/\allowbreak run\_argus\_benchmarks.py -{}-layer-ablation} reproduces the full layer-ablation campaign, and \texttt{python scripts/\allowbreak generate\_argus\_plots.py} regenerates all empirical figures directly from the frozen JSON ledgers.
 
 \newpage
 \section*{NeurIPS Paper Checklist}
@@ -458,7 +458,7 @@ Table~\ref{tab:hd12_spec} provides the complete task specification datasheet for
     \item[] Justification: Sections~\ref{sec:verdict_theory}--\ref{sec:setup} and Appendix~\ref{app:datasheet} report CPU wall-clock execution times ($< 0.15\text{s}$ per package for deterministic Layers~1--4 and $< 4.00\text{s}$ full offline verification) alongside per-task API costs and sandbox caps.
 
 \item {\bf Code of ethics}
-    \item[] Question: Does the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
     \item[] Answer: \answerYes{}
     \item[] Justification: This work evaluates autonomous scientific discovery and claim-integrity verification on synthetic stdlib tasks and public bibliographic metadata with zero human subjects or private data, fully conforming to the NeurIPS Code of Ethics.
 
